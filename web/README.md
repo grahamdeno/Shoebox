@@ -5,9 +5,9 @@ The public website: the home page, privacy, terms, support, the beta and Android
 
 ## Hosting
 
-Cloudflare Pages, project `inmyshoebox` (connected to `grahamdeno/Shoebox` since November 15, 2026), built from this repo's `main` branch with `web` as the output folder and no
+Cloudflare Pages, project `inmyshoebox-site` (from `grahamdeno/Shoebox`, since November 15, 2026; the old project `inmyshoebox` is paused as a rollback), built from this repo's `main` branch with `web` as the output folder and no
 build command. A change under `web/` on `main` goes live in about a minute; other branches get a preview address on
-`pages.dev` (for example `site-move.inmyshoebox.pages.dev`). Only changes under `web/` start a build.
+`pages.dev` (for example `site-move.inmyshoebox-site.pages.dev`). Only changes under `web/` start a build.
 
 Addresses work without `.html` (`/privacy` serves `privacy.html`). The App Store listing and the app link to `/`,
 `/privacy`, `/terms` and `/support`, so those four must never move or break.
@@ -31,7 +31,7 @@ Never put anything private here: the whole folder is public on the web.
 
 Moved from GitHub Pages (`grahamdeno/edition`, now off) to Cloudflare Pages. Only the apex and `www` records changed.
 
-Now: `CNAME inmyshoebox.com -> inmyshoebox.pages.dev` and `CNAME www -> inmyshoebox.pages.dev`, both proxied.
+Now: `CNAME inmyshoebox.com -> inmyshoebox-site.pages.dev` and `CNAME www -> inmyshoebox-site.pages.dev`, both proxied (moved November 15, 2026).
 
 To go back to GitHub Pages (also turn Pages back on in `edition` with the custom domain), the old records, none proxied:
 - `A inmyshoebox.com` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
