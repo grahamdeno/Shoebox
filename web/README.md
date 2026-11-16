@@ -5,7 +5,7 @@ The public website: the home page, privacy, terms, support, the beta and Android
 
 ## Hosting
 
-Cloudflare Pages, project `inmyshoebox`, built from this repo's `main` branch with `web` as the output folder and no
+Cloudflare Pages, project `inmyshoebox` (connected to `grahamdeno/Shoebox` since November 15, 2026), built from this repo's `main` branch with `web` as the output folder and no
 build command. A change under `web/` on `main` goes live in about a minute; other branches get a preview address on
 `pages.dev` (for example `site-move.inmyshoebox.pages.dev`). Only changes under `web/` start a build.
 
