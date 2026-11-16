@@ -1,0 +1,154 @@
+# Shoebox 1.0 (App Store), native. `xcodegen generate` makes Shoebox.xcodeproj (not checked in).
+# Same bundle ids as the TestFlight builds (2.0.x), so 1.0.0 replaces them and reads their backups.
+name: Shoebox
+options:
+  bundleIdPrefix: com.grahamdeno
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  ShoeboxCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 7MHDTK68M2
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Shoebox:
+    type: application
+    platform: iOS
+    sources:
+      - App/Shoebox
+      - Shared
+    dependencies:
+      - package: ShoeboxCore
+      - target: ShoeboxShare
+      - target: ShoeboxWidget
+    entitlements:
+      path: App/Shoebox.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.grahamdeno.shoebox]
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.grahamdeno.shoebox]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.com.grahamdeno.shoebox]
+        com.apple.developer.icloud-services: [CloudDocuments]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.shoebox
+        GENERATE_INFOPLIST_FILE: YES
+        # Merged with the generated keys: only the launch screen's ground, so it opens on Wheat or Plum Night.
+        INFOPLIST_FILE: App/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Shoebox
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "To keep a photo you pick."
+        INFOPLIST_KEY_NSCameraUsageDescription: "To take a photo and keep it."
+  ShoeboxShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Share
+      - Shared
+    dependencies:
+      - package: ShoeboxCore
+    entitlements:
+      path: Share/Share.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.grahamdeno.shoebox]
+    info:
+      path: Share/Info.plist
+      properties:
+        CFBundleDisplayName: Shoebox
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsWebPageWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsImageWithMaxCount: 10
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.shoebox.share
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  ShoeboxWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - path: Shared/WidgetSnapshot.swift
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.grahamdeno.shoebox]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Shoebox
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.shoebox.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  ShoeboxTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - App/ShoeboxTests
+    dependencies:
+      - target: Shoebox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.shoebox.tests
+        GENERATE_INFOPLIST_FILE: YES
+  ShoeboxUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - App/ShoeboxUITests
+    dependencies:
+      - target: Shoebox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.shoebox.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Shoebox
+schemes:
+  # The UX audit (docs/audit/08-ux-audit.md): the journeys through the real app in the simulator. Run by ux-audit.yml only.
+  ShoeboxAudit:
+    build:
+      targets:
+        Shoebox: all
+    test:
+      config: Debug
+      targets:
+        - ShoeboxUITests
+  Shoebox:
+    build:
+      targets:
+        Shoebox: all
+    test:
+      targets:
+        - ShoeboxTests
