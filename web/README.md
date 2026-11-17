@@ -1,6 +1,6 @@
 # inmyshoebox.com
 
-The public website: the home page, privacy, terms, support, the beta and Android request forms. Moved here from
+The public website: the home page, privacy, terms, support, the closed beta page and the Android request form. Moved here from
 `grahamdeno/edition` (Nov 2026) so everything Shoebox uses lives in one repo.
 
 ## Hosting
@@ -19,7 +19,8 @@ Addresses work without `.html` (`/privacy` serves `privacy.html`). The App Store
 | `index.html` | Home page |
 | `privacy.html`, `terms.html` | The published privacy policy and terms. These files are the source. |
 | `support.html` | Support page, linked from Settings and the App Store |
-| `beta.html`, `android.html` | Request forms; they post to `api.inmyshoebox.com` |
+| `beta.html` | Closed since 1.0 (Nov 16, 2026): says Shoebox is on the App Store |
+| `android.html` | Android request form; posts to `api.inmyshoebox.com` |
 | `welcome.html` | Old address; sends visitors to the home page |
 | `sw.js` | Removes the retired web app from browsers that installed it. Keep it at the root. |
 | `site/` | Pictures, videos and CSS the pages use |
