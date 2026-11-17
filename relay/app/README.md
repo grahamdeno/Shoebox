@@ -70,6 +70,6 @@ Not by hand from this workspace: Grok deploys, asking Graham first.
 1. **Report the live version first** (Cloudflare › Workers › `shoebox-app-relay` › Deployments). That is the rollback point.
 2. `cd relay/app && npm ci && node --test test/*.test.mjs`. Every test must pass.
 3. `npx wrangler deploy` (the dashboard paste no longer works, because sealed mail uses npm packages).
-4. Report the new version, then check `https://api.inmyshoebox.com/version`.
+4. Report the new version, then check the relay is up: a plain request to `https://api.inmyshoebox.com/` answers 403 "This relay only serves Shoebox.", and the same request with `Origin: https://inmyshoebox.com` answers 404 "Not found." (`/version` is a retired route and also answers 404.)
 
 Never paste secret values (`PIXABAY_API_KEY`) into a chat, a file or a screenshot. Leave `ALLOW_SANDBOX` unset: App Review buys in the sandbox.

@@ -49,8 +49,9 @@ These decide every design and engineering question. If a feature breaks one, the
 | Date | What |
 |---|---|
 | Nov 15, 2026 | 1.0 (build 1691) and Shoebox Plus ($9.99 once, Family Sharing on) submitted to App Review. This repo started fresh, private; earlier history is in `grahamdeno/shoebox-archive`. |
+| Nov 16, 2026 | Apple approved 1.0 and Shoebox Plus. Graham released 1.0 (build 1691, built from `grahamdeno/shoebox-archive`) at 10:22 PM ET; status Ready for Distribution. Price Free; Shoebox Plus approved at $9.99 once, Family Sharing on. Phased release off. Apple ID 6827411421. |
 
-Next, in order: launch marketing (`docs/marketing/pitch.md` and the launch plan doc), then 1.1 (SPEC section 7): AI newsletter summaries with names masked, the richer planner, screenshots as saves, more Shortcuts, Plus extras, Spanish and French screens and reading.
+Next, in order: launch-day website and tangomike.app updates (each on Graham's ship go), the relay settings after approval (`docs/audit/05-release-checklist.md`), first-week ratings, reviews and crash checks (days 1, 3 and 7), then launch marketing (`docs/marketing/pitch.md` and the launch plan doc), then 1.1 (SPEC section 7): AI newsletter summaries with names masked, the richer planner, screenshots as saves, more Shortcuts, Plus extras, Spanish and French screens and reading.
 
 ## 5. How we work
 

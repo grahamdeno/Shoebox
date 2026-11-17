@@ -2,6 +2,8 @@
 
 **Graham presses Submit for Review. Agents stop at an uploaded build with everything below filled in.**
 
+**Released November 16, 2026, 10:22 PM ET: 1.0 (build 1691), Free, with Shoebox Plus approved. Items still open below were not confirmed at release; the live store check confirms the listing.**
+
 ## Before external TestFlight
 
 - [x] Privacy policy at `https://inmyshoebox.com/privacy`, set in App Store Connect
@@ -13,7 +15,7 @@
 - [ ] Beta App Description and What to Test written
 - [ ] Beta App Review contact and demo notes (same as review notes below)
 - [ ] Relay split (written in `relay/app`, PR beta/batch-1) and deployed (steps in `relay/app/README.md`); `/stock` and `/me/delete` answer correctly
-- [ ] Workers Paid plan on. **Unknown on November 15 (Grok had no billing access) while Friends and Family already has a public link.** Check now
+- [x] Workers plan decided: Graham chose to stay on Workers Free for now and upgrade later (November 15). Was: **Unknown on November 15 (Grok had no billing access) while Friends and Family already has a public link.** Check now
 
 ## Metadata
 
@@ -29,7 +31,7 @@
 - [x] Price set to Free in Pricing
 - [x] Small Business Program submitted (November 2); approval email pending
 - [x] Paid Apps Agreement active (W-9 and bank account), confirmed November 15
-- [ ] In-app purchase "Shoebox Plus" (non-consumable) created, priced, with review screenshot. **Decided Nov 15: $9.99, Family Sharing on.** Product ID `com.grahamdeno.shoebox.plus` is permanent; Grok creates it only after Graham's yes
+- [x] In-app purchase "Shoebox Plus" (non-consumable) created, priced, with review screenshot. Approved with 1.0 (checked November 16). **Decided Nov 15: $9.99, Family Sharing on.** Product ID `com.grahamdeno.shoebox.plus` is permanent; Grok creates it only after Graham's yes
 
 - [ ] Description, promotional text and review notes replaced with the November 15 text (widgets, notification buttons, Shortcuts, "No subscription")
 
