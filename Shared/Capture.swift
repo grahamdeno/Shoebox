@@ -53,19 +53,20 @@ enum Capture {
         return s
     }
 
-    /// A new save is put away until your reason says, or tomorrow morning. A save whose words name a date
-    /// still ahead is dated: it is seen now, then back 5 days before and every day until put away, unless your reason names a time.
+    /// Where a new save goes (SPEC 3, rules 1 and 6; 1.0.1 item D, November 19).
+    /// - A reason that names a time ("weekend", "Monday"): it waits until then, as the return line said.
+    /// - Otherwise it is on Today now, the day it is kept. A dated one is then back 5 days before and every day until
+    ///   put away; an undated one is back tomorrow once flicked up.
     static func place(_ s: Save, note: String, now: Date) {
         let planner = LaterPlanner()
         DateReader.apply(to: s)
-        if s.eventDate != nil, planner.match(words: note, now: now) == nil {
-            // Seen once now; flicked up, it waits for 5 days before, then is back every day until put away.
-            s.status = .today
-            s.returnDate = nil
+        if let when = planner.match(words: note, now: now) {
+            s.status = .away
+            s.returnDate = when.date
             return
         }
-        s.status = .away
-        s.returnDate = planner.firstReturn(note: note, now: now)
+        s.status = .today
+        s.returnDate = nil
     }
 
     /// A page's own text arrived after the save was made: read its dates now. A save that is waiting

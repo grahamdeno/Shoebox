@@ -9,13 +9,33 @@ enum Plus {
     /// A product id can never be reused or changed once it exists in App Store Connect.
     static let productID = "com.grahamdeno.shoebox.plus"
 
-    /// Plus is offered a week after the first run, never in it (SPEC 9), except in the sandbox (`inSandbox`).
-    static let offerAfter: TimeInterval = 7 * 86_400
-    /// Under every Buy row, so it is plain that Plus is bought once.
+    /// Plus is offered in Settings from the first day, never in the first run and never by a prompt on Today (SPEC 9;
+    /// 1.0.1 item B, November 19: the listing sells the address, so a week with no way to buy or restore it only lost
+    /// people). Under every Buy row, so it is plain that Plus is bought once.
     static let oneTimeLine = "One payment. No subscription."
 
-    /// Builds from TestFlight, App Review and Xcode run in the App Store sandbox. There Plus is offered at once, because a
-    /// reviewer or a tester can't wait a week. Customers on the App Store still see it after 7 days. False until checked.
+    /// What Shoebox Plus gets you, on the Email screen above the Buy row, so the price is never the first thing said.
+    static let offerLines = [
+        "A school newsletter becomes one post for each date, back before the day.",
+        "Mail is sealed so only your phone can read it.",
+        "Bought once and shared with your family.",
+    ]
+
+    /// Settings › Email before it is opened: the row's answer and the one line under the group. Honest before buying:
+    /// forwarding needs Shoebox Plus, so the row says so instead of "Set up".
+    static func emailRow(hasAddress: Bool, owned: Bool) -> (answer: String, note: String) {
+        if hasAddress { return ("On", "Forward an email to keep it. Only your phone can read it.") }
+        if owned { return ("Set up", "Get your address, then forward an email to keep it.") }
+        return ("Shoebox Plus", "Forward school email to your own address, with Shoebox Plus.")
+    }
+
+    /// After buying, if the address could not be made, the purchase itself is never in doubt.
+    static func addressProblem(_ message: String, bought: Bool) -> String {
+        bought ? "Your purchase is safe. " + message : message
+    }
+
+    /// Builds from TestFlight, App Review and Xcode run in the App Store sandbox. There the address is free (`freeInBeta`)
+    /// and Buy Shoebox Plus stays as a second row so App Review can find the purchase. False until checked.
     private(set) static var inSandbox = false
 
     /// TestFlight and App Review: Shoebox Plus is free, no purchase needed (decided November 5). True only when StoreKit
@@ -89,16 +109,8 @@ enum Plus {
         return nil
     }
 
-    /// Has this install been open for a week? A phone that already has an address is past it, and so is a review or
-    /// TestFlight build.
-    static func isOffered(now: Date = Clock.now, firstOpened: Date? = Prefs.firstOpened, hasAddress: Bool = Prefs.inboxAddress != nil, sandbox: Bool? = nil) -> Bool {
-        // `sandbox` nil means this build's own answer (a default argument can't read a main-actor value).
-        if hasAddress || (sandbox ?? inSandbox) { return true }
-        guard let firstOpened else { return false }
-        return now.timeIntervalSince(firstOpened) >= offerAfter
-    }
-
-    /// Records the first run. An install already in use before this was recorded counts as old.
+    /// Records the first run. An install already in use before this was recorded counts as old. Kept for the record and
+    /// the audit's demo states; nothing waits on it since 1.0.1.
     static func noteFirstOpen() {
         if Prefs.firstOpened == nil { Prefs.firstOpened = Prefs.onboarded ? .distantPast : Clock.now }
     }

@@ -210,6 +210,13 @@ enum Prefs {
         set { d.set(newValue, forKey: "importReport") }
     }
 
+    /// The welcome post on an empty Today has been flicked up or pulled down (or this install has kept something), so it
+    /// never shows again (SPEC 2.6; 1.0.1 item C). A setting, not a save: it is in no list, count or backup.
+    static var welcomeSeen: Bool {
+        get { d.bool(forKey: "welcomeSeen") }
+        set { d.set(newValue, forKey: "welcomeSeen") }
+    }
+
     /// Today's pick: the day it was made and the ids on it.
     static var pickDay: String? {
         get { d.string(forKey: "pickDay") }

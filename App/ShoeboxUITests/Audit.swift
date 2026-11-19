@@ -230,11 +230,11 @@ final class Audit {
         return e.exists ? e.label : nil
     }
 
-    /// The count on the box ("Your Shoebox, 9" reads 9).
+    /// The count on the box ("9 in your Shoebox" reads 9, "Nothing in your Shoebox" reads 0).
     var boxCount: Int? {
-        var e = app.buttons["today.box"]
-        if !e.exists { e = button(startingWith: "Your Shoebox") }
+        let e = app.buttons["today.box"]
         guard e.exists else { return nil }
-        return Int(e.label.components(separatedBy: ", ").last ?? "")
+        if e.label.hasPrefix("Nothing") { return 0 }
+        return Int(e.label.split(separator: " ").first ?? "")
     }
 }

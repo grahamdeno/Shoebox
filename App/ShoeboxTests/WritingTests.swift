@@ -6,7 +6,7 @@ final class WritingTests: XCTestCase {
 
     func testAutomaticLetsTheWordsDecide() {
         XCTAssertNil(ReturnChoice.auto.start(now: now))
-        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "Back tomorrow")
+        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "On Today now")
     }
 
     func testChoicesStartInTheMorning() throws {

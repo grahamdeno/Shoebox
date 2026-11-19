@@ -27,6 +27,10 @@ jobs:
             || { grep -E "error:" build.log | sort -u | head -30 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
       - name: Screenshots
         run: Scripts/screens.sh "$SIM"
+      - name: App Store pictures (five captioned 6.9-inch screenshots, docs/appstore/1.0.1-text.md)
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 Scripts/appstore_shots.py screens
       - name: Publish to the ci-screens branch
         run: |
           cd screens

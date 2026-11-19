@@ -43,7 +43,7 @@ Agreed November 4, 2026 (mock: the "Shoebox box: six glass directions" canvas, b
 
 - **The glass.** The lower 150 pt of the screen, ending just above the lid and clear of the post's panel, blurs the post and tints it Plum (lighter Plum `#6A4F73` in dark): clear at the top, nearly solid at the bottom edge, so the post's panel sits partly in its glow. No edge, no outline.
 - **The lid.** Sunflower, 44 pt tall, 12 pt in from each screen edge, 8 pt corners, resting canted 2° up to the right on a hinge at its left end, like the logo. A lighter top face (the upper 56%) over a deeper lip (`#D4A21E`) and a 1 pt highlight along the top. One smooth shape: no side flaps or end pieces. It casts a soft plum-shade shadow down onto the glass. No glow at rest. The faces and highlight are separate smooth shapes, so a tilted lid never shows stair-step lines.
-- Bare: the count of posts not put away at the right, just under the lid, and "Let go to put it away" in Sunflower at the left while a post is pulled down past the threshold.
+- Bare: what is in the box at the right, just under the lid, as "7 in your Shoebox" ("Nothing in your Shoebox" when empty; VoiceOver reads the same; 1.0.1, November 19), and "Let go to put it away" in Sunflower at the left while a post is pulled down past the threshold.
 - Pulling a post down leans the lid 1.5° further open once it has moved 40 pt. Past the threshold it tips 5° further and glows Sunflower, and the words appear. Let go and the post drops in, shrinking toward the lid.
 - After a flick up, the next post rises out of the lid.
 - Flicking a post up or dropping one in makes the lid and glass shake, with a rustling haptic: quick knocks that spread out and fade over a low rumble (light for a flick, strong for a drop).
@@ -101,27 +101,27 @@ Every screen where you write is the post you are making. What you see while you 
 
 ### 2.6 Today's clear
 
-At the top: the app logo, **Shoebox** and "Keep it. It comes back to you." Then "That's N for today." or "That's all for today." When posts remain in the Shoebox, one row: **Go through your Shoebox**. It brings the rest out one at a time, soonest first, each once, with Today's moves; when they are done the screen returns. When nothing remains it says when the next one comes back. With nothing kept yet, Today shows one welcome post on the same full-screen card as any post: "Pull me down to put me away. Flick up to see the next one." It teaches the moves by doing them once and is gone after either move. No "Keep something" row (+ New is low on the right).
+At the top: the app logo, **Shoebox** and "Keep it. It comes back to you.", with a quiet **Settings** at the top right (1.0.1). Then "That's N for today." or "That's all for today." When posts remain in the Shoebox, one row: **Go through your Shoebox**. It brings the rest out one at a time, soonest first, each once, with Today's moves; when they are done the screen returns. When nothing remains it says when the next one comes back. With nothing kept yet, Today shows one welcome post on the same full-screen card as any post: "Pull me down to put me away. Flick up to see the next one." It teaches the moves by doing them once and is gone after either move, with Undo for 5 seconds. A tap or a swipe left does nothing on it. It is a setting, not a save: never in the Shoebox, search, the count, backups, the widget or the notification, and never shown on an install that has kept anything (built in 1.0.1). No "Keep something" row (+ New is low on the right).
 
 ### 2.7 First run
 
 One idea per screen, one clear choice. The words sit along the bottom on the ground, a quiet word on the left and the action on the right, with no bar behind them.
 
 1. **Welcome.** The app logo, "Keep it. It comes back to you.", one line on how it works. If Shoebox 1's saves were found, it says so in a Pistachio tint. Start.
-2. **Save from anywhere.** Three numbered steps for the share sheet. Skip, Next. (The email address is not offered here; it comes with Shoebox Plus, offered after the first week.)
+2. **Save from anywhere.** Three numbered steps for the share sheet. Skip, Next. (The email address is never offered here; it comes with Shoebox Plus, in Settings.)
 3. **When should they come out?** A time wheel and one line about the daily notification. Not now, Turn on.
-4. **Three moves. That's the whole app.** Swipe up: Next, it comes back when your why says, or tomorrow. Pull down: Put it away, done, kept, and search finds it. Tap it: Open it, Edit is there too.
+4. **Three moves. That's the whole app.** Swipe up: Next, it comes back when your why says, or tomorrow. Pull down: Put it away, done, kept, and search finds it. Tap it: Open it, Edit is there too. Then one quiet line: "Tap the lid: everything you kept, and search." (1.0.1)
 
-Settings › How Shoebox works shows the moves again.
+Settings › How Shoebox works shows the moves again, and the lid line.
 
 ### 2.8 Settings
 
 Reached from Today and the Box. Laid out like Scales' Settings: a few short groups, each under a small quiet title. The sheet is the same glass as the Shoebox (2.4) over the blurred Today post; the groups are glass cards (a faint Bone fill in dark, a faint Plum Ink fill in light, a 1 pt highlight along the top), no outline. No lid here: the lid appears only where the box is. Each row shows its answer on the right. At most one quiet line under a group. A row opens one small screen: a title, its question, the choices as words.
 
 - **Your day:** Each day (How many: 5, 10 or All, default 10; Remind me: the time or Off), Look (Automatic, Light or Dark; then Colors: Pistachio, the default, or Stone; the share sheet follows both), Pictures (On or Off).
-- **Email** (when Plus is offered, section 9): Your Shoebox address. Under it: "Forward an email to keep it. Only your phone can read it." The screen has the address and Copy, or a first name and Get address, and "Who it's about".
+- **Email** (from the first day, section 9): Your Shoebox address, answered **Shoebox Plus** before buying, **Set up** once bought, **On** with an address. The line under it says the same plainly. The screen has the address and Copy, or a first name and Get address, or, before buying, what Plus does (a newsletter becomes one post per date, sealed so only your phone can read it, bought once and shared with family), the Buy row with the price, "One payment. No subscription." and that email posts read best with Apple Intelligence. Then "Who it's about".
 - **Back up:** Backups, answered **Automatic**, with one line saying when and where the last copy went. The screen says there is nothing to do (a copy once a day, the last 7 kept), then Back up now (Save a file) and Restore from a backup (Choose a file; only adds, takes any Shoebox 1 or 2 file).
-- **Help and about:** How Shoebox works (each move as a small looping picture, then how your reason sets when a post comes back), Send feedback (mail to support), Support (inmyshoebox.com/support), Privacy (three short lines and the policy), Restore purchases (when Plus is offered), Version.
+- **Help and about:** How Shoebox works (each move as a small looping picture, then how your reason sets when a post comes back), Send feedback (mail to support), Support (inmyshoebox.com/support), Privacy (three short lines and the policy), Restore purchases (always), Version.
 - A quiet word below: **Delete everything** (one question, a copy saved first; it also asks the relay to delete your email address and waiting mail, `POST /me/delete`).
 - At the end, the logo and "Your posts stay on your phone."
 
@@ -151,7 +151,7 @@ One a day, at the time you chose, naming the first post and how many more. Tappi
 3. **Pull down = Put away.** Done, kept, and found by search in the Shoebox. **Swipe left, then tap Delete** for something you never wanted (Put away stays the usual way out).
 4. **Every action is instant, with Undo for 5 seconds.** No confirm dialogs, except Delete everything.
 5. **Dated posts** show once when they arrive, then come back on their own 5 days before at 8 AM and stay on Today every day (Next skips a day) until put away. Every save is read for the date it is about (section 4.2). The nearest event comes first. Once the day has gone by, the post moves to Kept on its own (never deleted) and stays searchable.
-6. **A new save** shows on Today the day it is kept (rule 1). After you flick it up, it comes back when your reason says, or tomorrow.
+6. **A new save** shows on Today the day it is kept (rule 1), and the return line says "On Today now". If your reason names a time, or you pick a day on the return line, it waits until then instead, as the return line said (decided November 19, 1.0.1). After you flick it up, it comes back when your reason says, or tomorrow.
 7. **Never delete on its own.** Shoebox never removes a save without you saying so.
 
 ### 3.1 Reasons to times (plain rules, on the phone)
@@ -296,7 +296,7 @@ The decisions 1.0 shipped with.
 - Settings › Email shows "Get your address with Shoebox Plus" until bought, with "One payment. No subscription." under it; Settings gets **Restore purchases** as a quiet word.
 - Family Sharing is on (decided November 15). The purchase display name is "Shoebox Plus (one-time)".
 - The phone sends the signed purchase to the relay when it asks for an address; the relay checks it before minting.
-- Offered after the first week of use, never in the first run.
+- Offered in Settings from the first day (decided November 19, 1.0.1; it was after the first week). Never in the first run and never by a prompt on Today. A later quiet row on Today's end screen waits for the 30-day check: add it if two or more people ask where email is, or if fewer than 2 in 100 first-time downloads buy Plus once there are 100.
 - **TestFlight and App Review get it free** (decided November 5). When StoreKit verifies the install came from the App Store sandbox, Settings › Email offers the first name and Get address at once, with no purchase. The phone sends the signed app transaction (`AppTransaction`) as `beta`; the relay accepts it only for this app and only in Sandbox, up to five phones per Apple Account. "Buy Shoebox Plus" stays as a quiet second row so App Review can find the purchase. The same build on the App Store reads Production, so the free path ends at launch with no code change. Testers' addresses keep working after launch; collecting is never gated.
 
 ## 10. How we work

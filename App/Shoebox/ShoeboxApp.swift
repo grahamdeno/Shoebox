@@ -26,7 +26,9 @@ struct ShoeboxApp: App {
         if !demo { SharedStore.container = opened }
         #if DEBUG
         if demo, let opened {
-            SampleData.seed(opened.mainContext)
+            // `-dataset empty`: nothing kept yet, for the welcome post (1.0.1 item C). It shows again every demo launch.
+            if (UserDefaults.standard.string(forKey: "dataset") ?? "") != "empty" { SampleData.seed(opened.mainContext) }
+            Prefs.welcomeSeen = false
             let screen = UserDefaults.standard.string(forKey: "screen") ?? ""
             Prefs.onboarded = !["welcome", "share", "time", "learn"].contains(screen)
             Prefs.pickDay = nil
@@ -41,10 +43,10 @@ struct ShoeboxApp: App {
             Prefs.perDay = Prefs.defaultPerDay
             // Stock pictures on, except in the audit's no-photos run.
             Prefs.stockPictures = (UserDefaults.standard.string(forKey: "dataset") ?? "") != "nophotos"
-            // Plus in the audit (`-plusState store` or `beta`): the store's offer after the first week, or a tester's
+            // Plus in the audit (`-plusState store` or `beta`): the store's offer (shown from the first day since 1.0.1), or a tester's
             // free address. Never touches StoreKit's real state or the relay.
             switch UserDefaults.standard.string(forKey: "plusState") ?? "" {
-            case "store": Prefs.firstOpened = Clock.now - 8 * 86_400; Plus.demo(sandbox: false)
+            case "store": Prefs.firstOpened = Clock.now; Plus.demo(sandbox: false)
             case "beta": Plus.demo(sandbox: true)
             default: Prefs.firstOpened = nil
             }

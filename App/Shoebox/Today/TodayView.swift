@@ -57,6 +57,8 @@ struct TodayView: View {
     /// This drag's direction, settled once it has moved: true sideways (Delete), false up or down, nil not yet.
     @State private var sideways: Bool?
     @State private var revealed = false
+    /// The welcome post (SPEC 2.6, 1.0.1 item C) has been moved once, or this install has kept something.
+    @State private var welcomeSeen = Prefs.welcomeSeen
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let rules = TodayRules()
@@ -87,6 +89,9 @@ struct TodayView: View {
     /// Everything in the Shoebox that is not put away.
     private var boxCount: Int { rules.library(all, now: now).count }
     private var anyKept: Bool { all.contains { $0.deletedAt == nil } }
+    /// Nothing ever kept: one welcome post teaches the moves by doing them once. Not a save.
+    private var showWelcome: Bool { all.isEmpty && !welcomeSeen && browseIds.isEmpty }
+    static let welcomeID = UUID(uuidString: "5E1C0DE0-0000-4000-8000-000000000001")!
     private var moving: Bool { drag != 0 || fly != 0 }
 
     var body: some View {
@@ -123,6 +128,21 @@ struct TodayView: View {
                     if slide < 0 {
                         deleteWord(current, width: geo.size.width)
                     }
+                    hints
+                    topBar(onPhoto: true)
+                        .accessibilityHidden(pull.progress >= 0.98)
+                } else if showWelcome {
+                    welcomeCard(geo)
+                        .contentShape(Rectangle())
+                        .scaleEffect(cardScale * (reduceMotion ? 1 : 1 - 0.08 * rise), anchor: .bottom)
+                        .offset(y: resisted(drag) + fly + (reduceMotion ? 0 : 180 * rise))
+                        .opacity(flyOpacity * (1 - Double(rise)))
+                        .gesture(welcomeGesture(height: height))
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAction(named: "Next one") { welcomeMove(up: true, height: height) }
+                        .accessibilityAction(named: "Put away") { welcomeMove(up: false, height: height) }
+                        .accessibilityIdentifier("today.welcome")
+                        .accessibilityHidden(pull.progress >= 0.98)
                     hints
                     topBar(onPhoto: true)
                         .accessibilityHidden(pull.progress >= 0.98)
@@ -187,7 +207,7 @@ struct TodayView: View {
             )
         }
         .sheet(isPresented: $showAdd) {
-            AddSheet()
+            AddSheet(onKept: showKept)
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -357,15 +377,21 @@ struct TodayView: View {
             Spacer()
             ZStack(alignment: .top) {
                 HStack(alignment: .center, spacing: 12) {
-                    // Bare: the lid says what it is. Only the drop hint speaks, and the count.
-                    Text(ready ? "Let go to put it away" : "")
-                        .scaledFont(size: 17, weight: .semibold)
-                        .foregroundStyle(Theme.lid)
-                    Spacer()
-                    Text("\(boxCount)")
-                        .scaledFont(size: 17)
-                        .monospacedDigit()
-                        .foregroundStyle(Theme.boxText.opacity(0.85))
+                    // The drop hint, or what is in the box ("7 in your Shoebox"), never both at once so neither clips.
+                    if ready {
+                        Text("Let go to put it away")
+                            .scaledFont(size: 17, weight: .semibold)
+                            .foregroundStyle(Theme.lid)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                        Spacer()
+                    } else {
+                        Spacer()
+                        Text(TodayRules.boxLine(boxCount))
+                            .scaledFont(size: 17)
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.boxText.opacity(0.85))
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                    }
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, Self.lidTop + BoxLid.height + 14)
@@ -387,7 +413,7 @@ struct TodayView: View {
             } keyframes: { _ in boxShakeKeyframes }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
-            .accessibilityLabel("Your Shoebox, \(boxCount)")
+            .accessibilityLabel(TodayRules.boxLine(boxCount))
             .accessibilityIdentifier("today.box")
             .accessibilityHint("Opens everything you are not done with")
         }
@@ -456,19 +482,33 @@ struct TodayView: View {
             sub = nextBackText
         }
         return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 14) {
-                AppLogo(size: 52)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Shoebox")
-                        .scaledFont(size: 22, weight: .bold)
-                        .foregroundStyle(Theme.ink)
-                    Text("Keep it. It comes back to you.")
-                        .scaledFont(size: 15)
-                        .foregroundStyle(Theme.quiet)
+            HStack(alignment: .top, spacing: 0) {
+                HStack(spacing: 14) {
+                    AppLogo(size: 52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Shoebox")
+                            .scaledFont(size: 22, weight: .bold)
+                            .foregroundStyle(Theme.ink)
+                        Text("Keep it. It comes back to you.")
+                            .scaledFont(size: 15)
+                            .foregroundStyle(Theme.quiet)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Shoebox. Keep it. It comes back to you.")
+                Spacer(minLength: 12)
+                // A quiet word at the top right (1.0.1 item E). The route from the Shoebox stays.
+                Button { showSettings = true } label: {
+                    Text("Settings")
+                        .scaledFont(size: 16, weight: .medium)
+                        .foregroundStyle(Theme.quiet)
+                        .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin, alignment: .trailing)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("today.settings")
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Shoebox. Keep it. It comes back to you.")
             .padding(.bottom, 88)
             Text(head)
                 .scaledFont(size: 22, weight: .semibold)
@@ -544,6 +584,94 @@ struct TodayView: View {
             }
         }
         .transition(.opacity.combined(with: .move(edge: aboveNew ? .bottom : .top)))
+    }
+
+    // MARK: The welcome post
+
+    /// The same full-screen card as any post with no photo: Plum lit warm with Sunflower, the words on one glass panel.
+    /// No stock picture is looked up for it.
+    private func welcomeCard(_ geo: GeometryProxy) -> some View {
+        let insets = geo.safeAreaInsets
+        return ZStack(alignment: .bottom) {
+            PostPhoto(id: Self.welcomeID, data: nil,
+                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 16 + 270)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Pull me down to put me away.")
+                    .scaledFont(size: 34, weight: .bold)
+                    .tracking(-0.6)
+                    .foregroundStyle(Theme.onPhoto)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
+                Text("Flick up to see the next one.")
+                    .scaledFont(size: 17)
+                    .foregroundStyle(Theme.onPhoto.opacity(0.95))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+            .glassEffect(.regular.tint(Theme.shade.opacity(PhotoGrade.none.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.horizontal, 12)
+            .padding(.bottom, insets.bottom + Self.stripHeight + 16)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.plumNight)
+        .environment(\.colorScheme, .dark)
+        .ignoresSafeArea()
+        .clipShape(RoundedRectangle(cornerRadius: moving ? 44 : 0, style: .continuous))
+        .ignoresSafeArea()
+    }
+
+    /// Up and down only. A swipe left and a tap do nothing on the welcome post.
+    private func welcomeGesture(height: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 0)
+            .onChanged { v in
+                guard !busy, pull.progress < 0.02 else { return }
+                if !dragging { dragging = true; dragStart = Clock.now }
+                let dx = v.translation.width, dy = v.translation.height
+                guard abs(dy) >= 6, abs(dy) >= abs(dx) else { return }
+                drag = dy
+                let c = -dy >= Self.upDistance ? 1 : (dy >= Self.downDistance ? -1 : 0)
+                if c != crossed {
+                    if c != 0 { UISelectionFeedbackGenerator().selectionChanged() }
+                    crossed = c
+                }
+            }
+            .onEnded { _ in
+                guard !busy else { return }
+                dragging = false
+                crossed = 0
+                if drag <= -Self.upDistance { welcomeMove(up: true, height: height) }
+                else if drag >= Self.downDistance { welcomeMove(up: false, height: height) }
+                else { withAnimation(.spring(response: 0.4, dampingFraction: 0.72)) { drag = 0 } }
+            }
+    }
+
+    /// The move's usual feel (tick, rattle, drop), then Undo for 5 seconds. After that it never comes back.
+    private func welcomeMove(up: Bool, height: CGFloat) {
+        guard !busy else { return }
+        if up {
+            rattleBox(strong: false)
+        } else {
+            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+            rattleBox(strong: true, after: 0.18)
+        }
+        flyOff(up: up, height: height) {
+            welcomeSeen = true
+            Prefs.welcomeSeen = true
+            show(Toast(text: up ? "Next" : "Put away", undo: { welcomeSeen = false; Prefs.welcomeSeen = false }))
+        }
+    }
+
+    /// + New kept something: "Kept" with where it went, and Undo for 5 seconds, as the share sheet says it (item D).
+    /// Undo takes the new posts out again, as if Keep had not been tapped.
+    private func showKept(_ saves: [Save]) {
+        guard let first = saves.first else { return }
+        refreshPick()
+        show(Toast(text: "Kept. " + ReturnLine.kept(first, now: now), undo: {
+            for s in saves { context.delete(s) }
+            try? context.save()
+            WidgetFeed.update(context)
+        }))
     }
 
     // MARK: The gesture
@@ -760,6 +888,7 @@ struct TodayView: View {
     // MARK: The day's pick
 
     private func refreshPick() {
+        if !all.isEmpty && !welcomeSeen { welcomeSeen = true; Prefs.welcomeSeen = true }
         backfillDates()
         if rules.retirePast(all, now: now) > 0 { try? context.save() }
         let ids = rules.pick(all, now: now, previousDay: Prefs.pickDay, previousIds: Prefs.pickIds, perDay: Prefs.perDay)
