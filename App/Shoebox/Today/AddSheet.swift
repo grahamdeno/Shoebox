@@ -33,7 +33,7 @@ struct AddSheet: View {
     @FocusState private var whyFocused: Bool
 
     var body: some View {
-        WritingSurface(canKeep: canKeep, onLeading: { dismiss() }, onTrailing: keep) {
+        WritingSurface(onLeading: { dismiss() }) {
             PostPhoto(id: groundID, data: photoData, topClear: 110, bottomClear: 330)
         } panel: {
             if let note = readNote {
@@ -82,17 +82,23 @@ struct AddSheet: View {
                     .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
             }
 
-            HStack {
+            SurfaceWhen(text: returnText) { focused = false; whyFocused = false; showReturn = true }
+
+            HStack(spacing: 18) {
                 leftWord
-                Spacer()
-                Button { focused = false; showReturn = true } label: {
-                    Text(returnText)
-                        .scaledFont(size: 15)
-                        .foregroundStyle(Theme.onPhoto.opacity(0.85))
-                        .frame(minHeight: Metrics.touchMin)
-                        .contentShape(Rectangle())
+                if !hasSomething {
+                    // Paste without press and hold, and without the paste prompt (GD-13).
+                    PasteButton(payloadType: String.self) { strings in
+                        guard let first = strings.first else { return }
+                        Task { @MainActor in text = first; error = "" }
+                    }
+                    .labelStyle(.titleOnly)
+                    .buttonBorderShape(.roundedRectangle(radius: Metrics.wordRadius))
+                    .tint(Theme.onPhoto.opacity(0.22))
+                    .accessibilityIdentifier("write.paste")
                 }
-                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+                SurfaceKeep(enabled: canKeep, action: keep)
             }
         }
         .presentationDetents([.large])

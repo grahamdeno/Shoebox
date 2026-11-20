@@ -66,6 +66,8 @@ struct TodayView: View {
     private let planner = LaterPlanner()
 
     static let upDistance: CGFloat = 100
+    /// The least a fast flick up must travel to count as Next.
+    static let flickMin: CGFloat = 36
     static let downDistance: CGFloat = 160
     static let deleteWidth: CGFloat = 112
     static let stripHeight: CGFloat = 120
@@ -245,7 +247,7 @@ struct TodayView: View {
             .clipShape(UnevenRoundedRectangle(topLeadingRadius: Metrics.sheetRadius, topTrailingRadius: Metrics.sheetRadius, style: .continuous))
 
             // The open lid along the sheet's top edge, where a grab handle would be. Pull it down to close; a tap does nothing.
-            BoxSheetLid(pull: pull)
+            BoxSheetLid(pull: pull, onClose: { closeBox() })
                 .padding(.horizontal, BoxLid.inset)
                 .offset(y: -Self.sheetLidRise)
                 .contentShape(Rectangle())
@@ -739,7 +741,11 @@ struct TodayView: View {
                     if opened == nil { opened = OpenedPost(save: current) }
                     return
                 }
-                if dy <= -Self.upDistance { goNext(current, height: height) }
+                // A short, fast flick counts: Next looks at where the throw would end, as the box pull does (GD-26).
+                // Put away still needs the full pull, because it ends the post's day.
+                if dy <= -Self.upDistance || (dy <= -Self.flickMin && v.predictedEndTranslation.height <= -Self.upDistance * 1.6) {
+                    goNext(current, height: height)
+                }
                 else if dy >= Self.downDistance { goAway(current, height: height) }
                 else { withAnimation(.spring(response: 0.4, dampingFraction: 0.72)) { drag = 0 } }
             }
@@ -1000,9 +1006,10 @@ struct BoxShake {
     var lift: CGFloat = 0
 }
 
-/// Where Today's Undo sits. Over a post: top right, under the count. On the day's end screen: above + New. With the
-/// Shoebox open: bottom right above its search, where the Shoebox's own Undo sits, so it never covers the Shoebox's
-/// Today and Settings words (UX-12). Its own view, so only it redraws while the sheet moves.
+/// Where Today's Undo sits. Over a post: low on the left, under the lid, where "Let go to put it away" shows and in
+/// reach of the thumb (GD-11; it was top right). On the day's end screen: above + New. With the Shoebox open: bottom
+/// right above its search, where the Shoebox's own Undo sits, so it never covers the Shoebox's Today and Settings words
+/// (UX-12). Its own view, so only it redraws while the sheet moves.
 private struct UndoSpot<Content: View>: View {
     let pull: BoxPull
     let aboveNew: Bool
@@ -1011,17 +1018,15 @@ private struct UndoSpot<Content: View>: View {
 
     var body: some View {
         let inBox = pull.progress > 0.5
-        let low = aboveNew || inBox
         VStack {
-            if low { Spacer() }
+            Spacer()
             HStack {
-                Spacer()
+                if inBox || aboveNew { Spacer() }
                 content
+                if !(inBox || aboveNew) { Spacer() }
             }
-            .padding(.trailing, 16)
-            .padding(.top, low ? 0 : 52)
-            .padding(.bottom, inBox ? 92 : (aboveNew ? endPadding : 0))
-            if !low { Spacer() }
+            .padding(.horizontal, 16)
+            .padding(.bottom, inBox ? 92 : (aboveNew ? endPadding : 18))
         }
         .animation(.snappy, value: inBox)
     }

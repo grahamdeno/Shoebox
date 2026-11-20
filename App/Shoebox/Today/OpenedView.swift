@@ -59,6 +59,12 @@ struct OpenedView: View {
                             .tracking(-0.6)
                             .multilineTextAlignment(.center)
                             .textSelection(.enabled)
+                        // The day it is about, right under the headline (GD-9).
+                        if let when = save.whenLine {
+                            Text(when)
+                                .scaledFont(size: 19, weight: .semibold)
+                                .multilineTextAlignment(.center)
+                        }
                         Text(save.byline())
                             .scaledFont(size: 15)
                             .opacity(0.8)
@@ -125,6 +131,16 @@ struct OpenedView: View {
                 .padding(.bottom, 32)
             }
             .scrollIndicators(.hidden)
+            // Pull down from the top to close, as in Photos (GD-10). Close at the top left stays.
+            .onScrollGeometryChange(for: CGFloat.self) { geo in
+                geo.contentOffset.y + geo.contentInsets.top
+            } action: { _, pulled in
+                if pulled < -Metrics.pullToClose, !closing {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    close()
+                }
+            }
+            .accessibilityAction(.escape) { close() }
             .safeAreaInset(edge: .bottom, spacing: 0) { strip }
 
             topWords

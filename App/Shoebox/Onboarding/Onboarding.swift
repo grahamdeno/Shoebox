@@ -157,7 +157,7 @@ struct ThreeMoves: View {
                 .scaledFont(size: 34, weight: .semibold)
                 .tracking(-0.8)
                 .foregroundStyle(Theme.ink)
-            NumberedStep(n: 1, head: "Swipe up", text: "Next one. It comes back when your why says, or tomorrow.")
+            NumberedStep(n: 1, head: "Flick up", text: "Next one. It comes back when your why says, or tomorrow.")
             NumberedStep(n: 2, head: "Pull down", text: "Put it away. You're done with it. It's kept, and search finds it.")
             NumberedStep(n: 3, head: "Tap it", text: "Open it. Edit is there too.")
             // Not a fourth move: where everything else is (1.0.1 item E).

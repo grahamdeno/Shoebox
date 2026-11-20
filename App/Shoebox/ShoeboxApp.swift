@@ -127,10 +127,9 @@ struct RootView: View {
     }
 }
 
-/// Light, dark or follow the phone, from Settings. Read from the App Group so it
-/// changes the moment it is tapped.
+/// Shoebox is Plum, always: the light half was mostly forced dark already, and the jump to a bright end screen was the
+/// one place it showed (GD-17). Stone stays as a second set of colors.
 private struct AppearanceModifier: ViewModifier {
-    @AppStorage("appearance", store: AppGroup.defaults) private var appearance = 0
     /// Pistachio or Stone, as applied when Settings last closed. The colors read the choice each time they are drawn;
     /// changing this redraws everything. It follows the choice only once Settings is closed, so the redraw (which starts
     /// Today fresh) never happens under an open sheet.
@@ -142,7 +141,7 @@ private struct AppearanceModifier: ViewModifier {
             // Text grows with the person's text size up to the second accessibility size; past that a full-screen post
             // and its panel no longer fit a phone.
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-            .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
+            .preferredColorScheme(.dark)
     }
 }
 

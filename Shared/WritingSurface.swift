@@ -45,35 +45,72 @@ struct SurfacePress: ButtonStyle {
     }
 }
 
-/// Cancel (or Close) at the left, Keep at the right, both words on glass like the opened post.
+/// Cancel (or Close) at the top left, a word on glass like the opened post. Keep lives in the panel's bottom row,
+/// in the thumb's reach with the keyboard up (GD-12), as `SurfaceKeep`.
 struct SurfaceBar: View {
     var leading: String
     var onLeading: () -> Void
-    var trailing: String
-    var trailingEnabled: Bool
-    var onTrailing: () -> Void
 
     var body: some View {
         HStack {
-            Button(action: onLeading) { word(leading, color: Theme.onPhoto, weight: .regular) }
-                .buttonStyle(SurfacePress())
-            Spacer()
-            Button(action: onTrailing) {
-                word(trailing, color: trailingEnabled ? Theme.sunflower : Theme.onPhoto.opacity(0.45), weight: .semibold)
+            Button(action: onLeading) {
+                Text(leading)
+                    .scaledFont(size: 17)
+                    .foregroundStyle(Theme.onPhoto)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: Metrics.touchMin)
+                    .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
             }
             .buttonStyle(SurfacePress())
-            .disabled(!trailingEnabled)
+            Spacer()
         }
     }
+}
 
-    private func word(_ text: String, color: Color, weight: Font.Weight) -> some View {
-        Text(text)
-            .scaledFont(size: 17, weight: weight)
-            .foregroundStyle(color)
-            .padding(.horizontal, 16)
-            .frame(minHeight: Metrics.touchMin)
-            .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+/// Keep, at the right of the panel's bottom row: Sunflower when there is something to keep.
+struct SurfaceKeep: View {
+    var text = "Keep"
+    var enabled = true
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(text)
+                .scaledFont(size: 17, weight: .semibold)
+                .foregroundStyle(enabled ? Theme.lidInk : Theme.onPhoto.opacity(0.45))
+                .padding(.horizontal, 20)
+                .frame(minHeight: Metrics.touchMin)
+                .background(enabled ? Theme.sunflower : Theme.onPhoto.opacity(0.12),
+                            in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+        }
+        .buttonStyle(SurfacePress())
+        .disabled(!enabled)
+        .accessibilityIdentifier("write.keep")
+    }
+}
+
+/// When it comes back, on its own line in the panel: "When  Back Saturday ›". A tap opens the return sheet.
+struct SurfaceWhen: View {
+    var text: String
+    var action: () -> Void
+
+    var body: some View {
+        SurfaceLine(label: "When", tint: Theme.onPhoto) {
+            Button(action: action) {
+                HStack(spacing: 6) {
+                    Text(text).fixedSize(horizontal: false, vertical: true)
+                    Text("\u{203A}").foregroundStyle(Theme.onPhoto.opacity(0.6))
+                    Spacer(minLength: 0)
+                }
+                .frame(minHeight: Metrics.touchMin)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("When it comes back: \(text)")
+            .accessibilityIdentifier("write.when")
+        }
     }
 }
 
@@ -101,10 +138,7 @@ struct SurfacePanel<Content: View>: View {
 /// The whole screen. The ground fills it; the panel sits at the bottom, in thumb reach, and rises with the keyboard.
 struct WritingSurface<Ground: View, Panel: View>: View {
     var leading = "Cancel"
-    var trailing = "Keep"
-    var canKeep = true
     var onLeading: () -> Void
-    var onTrailing: () -> Void
     @ViewBuilder var ground: Ground
     @ViewBuilder var panel: Panel
 
@@ -112,8 +146,7 @@ struct WritingSurface<Ground: View, Panel: View>: View {
         ZStack {
             ground.ignoresSafeArea()
             VStack(spacing: 0) {
-                SurfaceBar(leading: leading, onLeading: onLeading, trailing: trailing,
-                           trailingEnabled: canKeep, onTrailing: onTrailing)
+                SurfaceBar(leading: leading, onLeading: onLeading)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                 Spacer(minLength: 0)

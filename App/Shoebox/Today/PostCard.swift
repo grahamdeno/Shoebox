@@ -50,10 +50,19 @@ struct PostCard: View {
                     .lineLimit(3)
                     .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
             }
-            if let event = save.eventDate {
-                Text(comesBack(event))
-                    .scaledFont(size: 13, weight: .semibold)
-                    .foregroundStyle(Theme.lid)
+            if save.eventDate != nil, let when = save.whenLine {
+                // The day leads, in the post's own words color, because it is what a parent needs most (GD-8).
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(when)
+                        .scaledFont(size: 17, weight: .semibold)
+                        .foregroundStyle(Theme.onPhoto)
+                    if let back = save.returnsLine(now: now) {
+                        Text(back)
+                            .scaledFont(size: 15)
+                            .foregroundStyle(Theme.onPhoto.opacity(0.9))
+                    }
+                }
+                .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
             }
             Text(save.byline(now: now))
                 .scaledFont(size: 13)
@@ -65,16 +74,26 @@ struct PostCard: View {
         .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
-    /// "Oct 30 at 4:00 PM. Back Oct 25, Oct 29 and Oct 30."
-    private func comesBack(_ event: Date) -> String {
-        let when = save.eventHasTime
-            ? event.formatted(.dateTime.month(.abbreviated).day().hour().minute())
-                .replacingOccurrences(of: ", ", with: " at ")
-            : event.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
-        let days = SaveActions().reminders(for: event).filter { $0 > now }
-        guard !days.isEmpty else { return "\(when). The day is here." }
-        let labels = days.map { $0.formatted(.dateTime.month(.abbreviated).day()) }
-        let list = labels.count == 1 ? labels[0] : labels.dropLast().joined(separator: ", ") + " and " + labels[labels.count - 1]
-        return "\(when). Back \(list)."
+}
+
+extension Save {
+    /// The day a dated post is about, leading with the weekday: "Thu, Nov 12 · 5:00 PM", or "Thu, Nov 12" with no time.
+    var whenLine: String? {
+        guard let event = eventDate else { return nil }
+        let day = event.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        guard eventHasTime else { return day }
+        return day + " · " + event.formatted(.dateTime.hour().minute())
+    }
+
+    /// When a dated post shows, as the rules do it: once now, back 5 days before at 8 AM, then every day until put away.
+    /// "Back Nov 7, then every day until you put it away." Inside the 5 days: "Here every day until you put it away."
+    func returnsLine(now: Date, calendar: Calendar = .current) -> String? {
+        guard let event = eventDate else { return nil }
+        if calendar.isDate(event, inSameDayAs: now) { return "Today." }
+        guard event > now else { return nil }
+        if let start = SaveActions().reminders(for: event).first, start > now {
+            return "Back \(start.formatted(.dateTime.month(.abbreviated).day())), then every day until you put it away."
+        }
+        return "Here every day until you put it away."
     }
 }

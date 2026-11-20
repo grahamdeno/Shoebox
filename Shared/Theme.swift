@@ -122,5 +122,9 @@ enum Metrics {
     static let sheetRadius: CGFloat = 28
     static let barRadius: CGFloat = 28
     static let fieldRadius: CGFloat = 16
+    /// Glass words (Close, Edit, Open the page) and small glass pieces.
+    static let wordRadius: CGFloat = 16
     static let touchMin: CGFloat = 44
+    /// How far an opened post is pulled down past its top before it closes.
+    static let pullToClose: CGFloat = 110
 }

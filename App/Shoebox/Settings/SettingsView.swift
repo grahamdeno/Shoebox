@@ -13,7 +13,6 @@ struct SettingsView: View {
 
     @State private var page: Page?
     @State private var perDay = Prefs.perDay
-    @State private var appearance = Prefs.appearance
     @State private var colors = Prefs.colors
     @State private var stock = Prefs.stockPictures
     @State private var time = DailyTime.date(fromMinute: Prefs.dailyMinute)
@@ -95,9 +94,8 @@ struct SettingsView: View {
                 card {
                     link("Each day", dayAnswer, .day)
                     hair
-                    link("Look", (colors == "stone" ? "Stone, " : "") + ["Automatic", "Light", "Dark"][min(max(appearance, 0), 2)], .look)
-                    hair
-                    link("Pictures", stock ? "On" : "Off", .pictures)
+                    // Pictures are part of how posts look, so they live on the Look screen (GD-21).
+                    link("Look", (colors == "stone" ? "Stone" : "Plum") + (stock ? "" : ", no pictures"), .look)
                 }
 
                 // From the first day (1.0.1 item B). Never in the first run, and never a prompt on Today (SPEC 9).
@@ -246,18 +244,22 @@ struct SettingsView: View {
     private var lookScreen: some View {
         VStack(alignment: .leading, spacing: 0) {
             title("Look")
-            choices {
-                ForEach([(0, "Automatic"), (1, "Light"), (2, "Dark")], id: \.0) { value, name in
-                    choice(name, appearance == value) { appearance = value; Prefs.appearance = value }
-                }
-            }
-            .padding(.top, 24)
             question("Colors")
             choices {
-                choice("Pistachio", colors != "stone") { colors = "pistachio"; Prefs.colors = "pistachio" }
+                // The stored value stays "pistachio" so 1.0's choice carries over; the set is Plum (GD-17).
+                choice("Plum", colors != "stone") { colors = "pistachio"; Prefs.colors = "pistachio" }
                 choice("Stone", colors == "stone") { colors = "stone"; Prefs.colors = "stone" }
             }
-            line("Stone is warm grey and graphite, as in Scales.")
+            line("Plum and Sunflower, or graphite and warm grey.")
+            question("Find a picture when a post has none")
+            choices {
+                choice("On", stock) { stock = true; Prefs.stockPictures = true }
+                choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
+            }
+            line("Your words stay on your phone.")
+            if sandbox, let last = pictureSummary {
+                line(last)
+            }
         }
     }
 
@@ -270,7 +272,8 @@ struct SettingsView: View {
                 choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
             }
             line("Your words stay on your phone.")
-            if let last = pictureSummary {
+            // What the last look found is for testers, not customers (GD-19).
+            if sandbox, let last = pictureSummary {
                 line(last)
             }
         }
