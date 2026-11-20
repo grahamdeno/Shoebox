@@ -30,6 +30,17 @@ jobs:
           echo "$files"
           if echo "$files" | grep -qvE '^(docs|web|design|relay|\.github)/|\.md$'; then echo "app=true"; else echo "app=false"; fi >> "$GITHUB_OUTPUT"
 
+  # Linux, seconds: the privacy guard (SPEC 6a R1). Children's names and the people cards never leave the phone.
+  privacy:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[test]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Privacy guard self-test
+        run: python3 Scripts/privacy_guard.py --self-test
+      - name: Privacy guard
+        run: python3 Scripts/privacy_guard.py
+
   relay:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest

@@ -22,6 +22,9 @@ jobs:
       APP_ID: "6827411421"
     steps:
       - uses: actions/checkout@v4
+      # First, before any minute is spent and long before signing: a build that breaks the privacy promise never ships.
+      - name: Privacy guard
+        run: python3 Scripts/privacy_guard.py --self-test && python3 Scripts/privacy_guard.py
       - name: Build number
         # Unique and always rising: the run number, then the attempt, so a re-run of the same push gets a new number.
         # (Rises faster than the old 1000 + run number, so it is above every build already uploaded.)
