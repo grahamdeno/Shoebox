@@ -73,7 +73,7 @@ final class AuditFindingsTests: XCTestCase {
         let far = Save(title: "Concert", createdAt: now)
         far.eventDate = days(10)
         XCTAssertTrue(far.returnsLine(now: now)?.hasPrefix("Back ") == true)
-        XCTAssertTrue(far.returnsLine(now: now)?.hasSuffix("then every day until you put it away.") == true)
+        XCTAssertTrue(far.returnsLine(now: now)?.hasSuffix(", then every day.") == true)
 
         let near = Save(title: "Picture day", createdAt: now)
         near.eventDate = days(2)
