@@ -276,6 +276,8 @@ Built for 1.0 on November 15: Home Screen and Lock Screen widgets (2.10), Next a
 
 ## 6a. Planned for 1.1: each newsletter date for the right person (approved November 20, 2026)
 
+**1.1 scope, frozen November 20, 2026 (Graham):** (1) this email epic; (2) the widget drawn in Plum, matching "Plum always"; (3) severity 3 and 4 problems found in Graham's phone check of 1.0.1 build 2041. New ideas go to 1.2. Spanish and French are out of 1.1. A Fable security check of this epic comes before building. Building starts after Apple approves 1.0.1.
+
 Builds on 1.0.1's one card per person (`Prefs.mailFor`, one line each). Goal: a forwarded school newsletter turns into posts for every date that matters to this family, and only those, each post saying who it is for.
 
 **Decisions:** guided setup runs once, when someone gets their address for the first time (people with an address keep their cards and see one quiet line on the Email screen, "New: teams and levels. Tap a person to add them."; no prompt on Today). "Myself" has only a first name and "Anything to watch for". School is per person, optional. A line that matches two people is one post with both names. Kindergarten is a grade ("K", "Kindergarten"); Pre-K is not.
@@ -326,7 +328,7 @@ The decisions 1.0 shipped with.
 | Who it's for | Busy parents and working adults, about 28 to 50 |
 | Version | 1.0 on the existing record (`MARKETING_VERSION` 1.0.0). Never create a new record or remove the old one |
 | Price | Free download. **Shoebox Plus**, a one-time $9.99 lifetime unlock with Restore Purchases, adds the email address (forwarding, newsletter dates, pictures for email posts). The relay mints an address only for a verified purchase |
-| Language | English for v1.0. v1.1 adds Spanish for Mexico and French for Canada, each as screens plus reading that language's dates, reasons and newsletters |
+| Language | English for v1.0 and 1.1. Spanish for Mexico and French for Canada (screens plus reading that language's dates, reasons and newsletters) moved out of 1.1 to a later release (Graham, Nov 20, 2026) |
 | First save | Shows on Today the day it is kept (section 3, rules 1 and 6) |
 | Empty Today | One welcome post that teaches the moves (section 2.6) |
 | Daily limit | Default 10; new and soon-dated posts always join (section 3, rule 1) |
