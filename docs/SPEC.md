@@ -276,6 +276,8 @@ Built for 1.0 on November 15: Home Screen and Lock Screen widgets (2.10), Next a
 
 ## 6a. Planned for 1.1: each newsletter date for the right person (approved November 20, 2026)
 
+**Built November 20, 2026** (Graham waived the stage gates: no users yet). Version 1.1 also carries everything planned for 1.0.1, which was never submitted. Code: `Core/.../Rules/SchoolPeople.swift` (matching, labels), `App/Shoebox/Services/People.swift` (cards, migration, labels follow cards), `App/Shoebox/Settings/PersonFlow.swift` (guided setup and editor), store version 2 in `Shared/Store.swift`, `Scripts/privacy_guard.py`. The widget already drew in fixed Plum colors (it never followed light mode), so scope item 2 needed no change.
+
 **1.1 scope, frozen November 20, 2026 (Graham):** (1) this email epic; (2) the widget drawn in Plum, matching "Plum always"; (3) severity 3 and 4 problems found in Graham's phone check of 1.0.1 build 2041. New ideas go to 1.2. Spanish and French are out of 1.1. A Fable security check of this epic comes before building. Building starts after Apple approves 1.0.1.
 
 Builds on 1.0.1's one card per person (`Prefs.mailFor`, one line each). Goal: a forwarded school newsletter turns into posts for every date that matters to this family, and only those, each post saying who it is for.

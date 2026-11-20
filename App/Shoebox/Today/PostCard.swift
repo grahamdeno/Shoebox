@@ -28,6 +28,14 @@ struct PostCard: View {
 
     private func words(_ grade: PhotoGrade) -> some View {
         VStack(alignment: .leading, spacing: 8) {
+            // Who it's for, small, above everything (SPEC 6a): Sunflower on Plum, Bone on a photo.
+            if !save.forWhom.isEmpty {
+                Text(save.forWhom)
+                    .scaledFont(size: 15, weight: .semibold)
+                    .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
+                    .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
+                    .accessibilityLabel("For \(save.forWhom)")
+            }
             if !save.note.isEmpty {
                 Text(save.note)
                     .scaledFont(size: 17, weight: .semibold)

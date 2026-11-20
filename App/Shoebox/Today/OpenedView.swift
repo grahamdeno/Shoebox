@@ -54,6 +54,12 @@ struct OpenedView: View {
                     Color.clear.frame(height: save.imageData == nil ? 120 : 330)
 
                     VStack(spacing: 8) {
+                        if !save.forWhom.isEmpty {
+                            Text(save.forWhom)
+                                .scaledFont(size: 15, weight: .semibold)
+                                .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
+                                .accessibilityLabel("For \(save.forWhom)")
+                        }
                         Text(save.headline)
                             .scaledFont(size: 34, weight: .bold)
                             .tracking(-0.6)

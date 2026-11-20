@@ -1,3 +1,4 @@
+import ShoeboxCore
 import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
@@ -32,8 +33,13 @@ struct SettingsView: View {
     @State private var sandbox = Plus.inSandbox || Plus.receiptSaysSandbox
     @State private var freeInBeta = Plus.freeInBeta
     @State private var plusBought = false
-    /// Who a newsletter is read for, one card each (GD-34).
-    @State private var people = MailPerson.people(from: Prefs.mailFor)
+    /// Who a newsletter is read for, one card each, and Whole school (SPEC 6a). Kept on this phone only.
+    @State private var cards = People.load()
+    @State private var editing: SchoolPerson?
+    @State private var setupOpen = false
+    /// A card just deleted: Undo for 5 seconds, then the names on its posts go.
+    @State private var removed: (person: SchoolPerson, index: Int)?
+    @State private var showNewLine = false
     @State private var importing = false
     @State private var importNote = ""
     @State private var exportURL: URL?
@@ -382,7 +388,10 @@ struct SettingsView: View {
                         Button("Get address") {
                             Task {
                                 switch await Inbox.makeAddress(firstName: firstName) {
-                                case .success(let a): address = a; addressNote = ""
+                                case .success(let a):
+                                    address = a; addressNote = ""
+                                    // Guided setup runs once, when the first address arrives (SPEC 6a).
+                                    if cards.people.isEmpty { setupOpen = true }
                                 case .failure(let e): addressNote = Plus.addressProblem(e.localizedDescription, bought: plusBought)
                                 }
                             }
@@ -414,13 +423,31 @@ struct SettingsView: View {
             }
             if !previewOffer {
                 question("Who it's about")
-                ForEach($people) { $person in
-                    personCard($person)
-                        .padding(.top, 10)
+                if showNewLine { line("New: teams and levels. Tap a person to add them.") }
+                if !cards.people.isEmpty {
+                    card {
+                        ForEach(Array(cards.people.enumerated()), id: \.element.id) { i, p in
+                            if i > 0 { hair }
+                            Button { editing = p } label: { rowLabel(Self.personTitle(p), Self.personSummary(p)) }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("email.person.\(i)")
+                        }
+                    }
+                    .padding(.top, 10)
                 }
-                Button {
-                    withAnimation(.snappy) { people.append(MailPerson()) }
-                } label: {
+                if let removed {
+                    card {
+                        row {
+                            Text("Removed \(Self.personTitle(removed.person))").foregroundStyle(Theme.quiet)
+                            Spacer()
+                            Button("Undo") { undoRemove() }
+                                .fontWeight(.semibold).foregroundStyle(Theme.ink)
+                                .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin)
+                        }
+                    }
+                    .padding(.top, 10)
+                }
+                Button { setupOpen = true } label: {
                     Text("Add someone")
                         .scaledFont(size: 17, weight: .semibold)
                         .foregroundStyle(Theme.ink)
@@ -430,9 +457,37 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
                 .padding(.horizontal, 6)
                 .padding(.top, 4)
+                .accessibilityIdentifier("email.addSomeone")
                 line("A newsletter makes posts only for their dates.")
+                question("Whole school")
+                choices {
+                    choice("On", cards.wholeSchool) { cards.wholeSchool = true; People.save(cards) }
+                    choice("Off", !cards.wholeSchool) { cards.wholeSchool = false; People.save(cards) }
+                }
+                line("Picture day, no-school days and other dates for every family.")
             }
             if let unopened = Inbox.unopenedLine() { line(unopened) }
+        }
+        .sheet(item: $editing) { p in
+            PersonFlow(mode: .edit, person: p, onDone: { changed in
+                guard let new = changed.first, let i = cards.people.firstIndex(where: { $0.id == new.id }) else { return }
+                cards.people[i] = new
+                saveCards()
+            }, onDelete: { gone in remove(gone) })
+        }
+        .sheet(isPresented: $setupOpen) {
+            PersonFlow(mode: .setup, onDone: { new in
+                guard !new.isEmpty else { return }
+                cards.people += new
+                saveCards()
+            })
+        }
+        .onAppear {
+            cards = People.load()
+            showNewLine = address != nil && !cards.people.isEmpty && !AppGroup.defaults.bool(forKey: People.newLineSeenKey)
+        }
+        .onDisappear {
+            if showNewLine { AppGroup.defaults.set(true, forKey: People.newLineSeenKey) }
         }
         .task {
             plusBought = await Plus.proof() != nil
@@ -573,8 +628,8 @@ struct SettingsView: View {
         Prefs.pickIds = []
         Prefs.pickDay = nil
         WidgetFeed.clear()
-        Prefs.mailFor = ""
-        people = [MailPerson()]
+        People.clear()
+        cards = .empty
         Prefs.inboxAddress = nil
         Prefs.sealingRegistered = false
         Prefs.unopenedMail = 0
@@ -637,47 +692,57 @@ struct SettingsView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// One person: first name, grade as words, and their teams and activities. Saves as you type.
-    private func personCard(_ person: Binding<MailPerson>) -> some View {
-        card {
-            TextField("First name", text: person.name)
-                .textContentType(.givenName)
-                .foregroundStyle(Theme.ink)
-                .padding(.vertical, 12)
-            hair
-            Menu {
-                Button("No grade") { person.wrappedValue.grade = nil }
-                ForEach(MailPerson.grades, id: \.self) { g in
-                    Button(MailPerson.ordinal(g) + " grade") { person.wrappedValue.grade = g }
-                }
-            } label: {
-                rowLabel("Grade", person.wrappedValue.grade.map { MailPerson.ordinal($0) } ?? "None")
-            }
-            .buttonStyle(.plain)
-            hair
-            TextField("Teams and activities", text: person.activities,
-                      prompt: Text("Teams and activities: boys soccer, band").foregroundStyle(Theme.quiet),
-                      axis: .vertical)
-                .lineLimit(1...4)
-                .foregroundStyle(Theme.ink)
-                .padding(.vertical, 12)
-            if people.count > 1 {
-                hair
-                Button {
-                    let id = person.wrappedValue.id
-                    withAnimation(.snappy) { people.removeAll { $0.id == id } }
-                    Prefs.mailFor = MailPerson.text(people)
-                } label: {
-                    Text("Remove")
-                        .scaledFont(size: 15)
-                        .foregroundStyle(Theme.quiet)
-                        .frame(minHeight: Metrics.touchMin)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+    // MARK: People (SPEC 6a)
+
+    static func personTitle(_ p: SchoolPerson) -> String {
+        if !p.name.isEmpty { return p.isSelf ? "\(p.name) (me)" : p.name }
+        return p.isSelf ? "Me" : "Someone"
+    }
+
+    /// "4th grade · soccer (boys), band", short enough for one row.
+    static func personSummary(_ p: SchoolPerson) -> String {
+        var parts: [String] = []
+        if let g = p.grade { parts.append(g == 0 ? "Kindergarten" : MailPerson.ordinal(g) + " grade") }
+        var things: [String] = []
+        for s in p.sports {
+            if let team = s.team {
+                things.append(s.name + " (" + PersonFlow.teamWord(team).lowercased() + ")")
+            } else {
+                things.append(s.name)
             }
         }
-        .onChange(of: person.wrappedValue) { _, _ in Prefs.mailFor = MailPerson.text(people) }
+        things += p.activities
+        things += p.watch
+        if !things.isEmpty { parts.append(things.prefix(3).joined(separator: ", ")) }
+        return parts.isEmpty ? "Add details" : parts.joined(separator: " · ")
+    }
+
+    private func saveCards() {
+        People.save(cards)
+        cards = People.load()
+        People.refreshLabels(context, people: cards.people)
+    }
+
+    /// Delete with Undo: the card goes now, the names on its posts once Undo has passed.
+    private func remove(_ p: SchoolPerson) {
+        guard let i = cards.people.firstIndex(where: { $0.id == p.id }) else { return }
+        cards.people.remove(at: i)
+        People.save(cards)
+        removed = (p, i)
+        let id = p.id
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(5))
+            guard removed?.person.id == id else { return }
+            removed = nil
+            People.refreshLabels(context, people: cards.people)
+        }
+    }
+
+    private func undoRemove() {
+        guard let r = removed else { return }
+        cards.people.insert(r.person, at: min(r.index, cards.people.count))
+        People.save(cards)
+        removed = nil
     }
 
     private func choices<C: View>(@ViewBuilder _ content: () -> C) -> some View {

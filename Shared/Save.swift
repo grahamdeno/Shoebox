@@ -75,6 +75,13 @@ final class Save {
     /// The id this save had in Shoebox 1, so importing twice adds nothing.
     var oldId: String?
 
+    /// Store version 2 (1.1, SPEC 6a). Who a newsletter date is for, as shown above the headline ("Sam", "Sam and
+    /// Ava", "School"). Comes only from the person's card, never from the newsletter's text. Never written to the
+    /// widget's data or a notification, never used for a picture search, left off a sent picture unless chosen.
+    var forWhom: String = ""
+    /// The cards it was matched to (ids, comma separated) or "school", so the name follows a renamed or deleted card.
+    var forPeople: String = ""
+
     init(
         title: String,
         snippet: String = "",

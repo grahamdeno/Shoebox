@@ -11,11 +11,43 @@ final class StoreTests: XCTestCase {
         return dir
     }
 
-    func testTheSchemaNamesTheSaveModelAtVersionOne() {
+    func testTheSchemaHasVersionOneFrozenAndVersionTwoLive() {
         XCTAssertEqual(ShoeboxSchemaV1.versionIdentifier, Schema.Version(1, 0, 0))
+        XCTAssertEqual(ShoeboxSchemaV2.versionIdentifier, Schema.Version(2, 0, 0))
         XCTAssertEqual(ShoeboxSchemaV1.models.count, 1)
-        XCTAssertEqual(ShoeboxMigrationPlan.schemas.count, 1)
-        XCTAssertTrue(ShoeboxMigrationPlan.stages.isEmpty)
+        XCTAssertEqual(ShoeboxSchemaV2.models.count, 1)
+        XCTAssertEqual(ShoeboxMigrationPlan.schemas.count, 2)
+        XCTAssertEqual(ShoeboxMigrationPlan.stages.count, 1)
+    }
+
+    /// R4 (SPEC 6a): a store made by 1.0.1 (version 1) opens in 1.1 with nothing lost, and the new fields are empty.
+    @MainActor
+    func testAStoreMadeBy101OpensWithEverythingAndEmptyNames() throws {
+        let url = try tempDir().appending(path: "Shoebox.store")
+        do {
+            let old = try ModelContainer(for: Schema(versionedSchema: ShoeboxSchemaV1.self),
+                                         configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+            let a = ShoeboxSchemaV1.Save(title: "Fall band concert")
+            a.note = "Bring the good camera"
+            a.eventDate = Date(timeIntervalSince1970: 1_795_000_000)
+            a.eventHasTime = true
+            a.imageData = Data([1, 2, 3])
+            old.mainContext.insert(a)
+            old.mainContext.insert(ShoeboxSchemaV1.Save(title: "Picture day"))
+            try old.mainContext.save()
+        }
+        let reopened = try Store.make(at: url)
+        let saves = try reopened.mainContext.fetch(FetchDescriptor<Save>(sortBy: [SortDescriptor(\.title)]))
+        XCTAssertEqual(saves.map(\.title), ["Fall band concert", "Picture day"])
+        XCTAssertEqual(saves[0].note, "Bring the good camera")
+        XCTAssertEqual(saves[0].eventDate, Date(timeIntervalSince1970: 1_795_000_000))
+        XCTAssertTrue(saves[0].eventHasTime)
+        XCTAssertEqual(saves[0].imageData, Data([1, 2, 3]))
+        XCTAssertEqual(saves.map(\.forWhom), ["", ""])
+        XCTAssertEqual(saves.map(\.forPeople), ["", ""])
+        // And again: a second opening changes nothing.
+        let again = try Store.make(at: url)
+        XCTAssertEqual(try again.mainContext.fetch(FetchDescriptor<Save>()).count, 2)
     }
 
     @MainActor

@@ -16,6 +16,14 @@ public enum EmailCalendar {
         public var title: String
         public var day: Date
         public var link: URL?
+
+        public init(line: String, section: String?, title: String, day: Date, link: URL?) {
+            self.line = line
+            self.section = section
+            self.title = title
+            self.day = day
+            self.link = link
+        }
     }
 
     /// Who your mail is about, read from your own words in Settings.
@@ -98,7 +106,7 @@ public enum EmailCalendar {
         if profile.words.contains(where: { contains(line, word: $0) }) { return true }
         let sectionGrades = grades(in: section)
         if !sectionGrades.isEmpty { return sectionGrades.contains(where: profile.grades.contains) }
-        if schoolWide.contains(where: { line.contains($0) }) { return true }
+        if schoolWide.contains(where: { contains(line, word: $0) }) { return true }
         if item.section == nil || generalHeadings.contains(where: { section.contains($0) }) { return true }
         return false
     }
@@ -106,10 +114,13 @@ public enum EmailCalendar {
     static let schoolWide = ["no school", "early release", "school closed", "schools closed", "last day", "first day",
                              "winter break", "spring break", "thanksgiving break", "holiday break", "all students",
                              "all grades", "school-wide", "schoolwide", "all families", "report card", "conferences",
-                             "all years", "whole school", "inset day", "half term", "bank holiday", "term starts", "term ends"]
+                             "all years", "whole school", "inset day", "half term", "bank holiday", "term starts", "term ends",
+                             // SPEC 6a (1.1): more dates for every family.
+                             "picture day", "book fair", "spirit week", "pto", "pta", "open house", "testing", "delay",
+                             "early dismissal", "half day", "teacher workday", "festival", "fundraiser"]
     static let generalHeadings = ["all grades", "all students", "everyone", "school-wide", "schoolwide", "general",
                                   "reminders", "important dates", "calendar", "dates to remember", "dear", "upcoming", "families",
-                                  "all years", "all year groups", "whole school"]
+                                  "all years", "all year groups", "whole school", "school news", "this week", "save the date"]
 
     static func grades(in lower: String) -> [Int] {
         var out: [Int] = []
@@ -127,12 +138,14 @@ public enum EmailCalendar {
                 out.append(n)
             }
         }
+        // Kindergarten is grade 0 (SPEC 6a). Pre-K is not a grade.
+        if lower.range(of: #"\b(kindergarten|kinder|grade k)\b"#, options: .regularExpression) != nil { out.append(0) }
         return out
     }
 
     /// Whole words, with hyphens and spaces alike and a plural allowed: "cross-country" finds "Cross country",
     /// "soccer" finds "Soccer:", "game" finds "games".
-    static func contains(_ text: String, word: String) -> Bool {
+    public static func contains(_ text: String, word: String) -> Bool {
         let flat = { (s: String) in s.replacingOccurrences(of: #"[-–—_]+"#, with: " ", options: .regularExpression) }
         let parts = flat(word).split(separator: " ").map { NSRegularExpression.escapedPattern(for: String($0)) }
         guard !parts.isEmpty else { return false }
