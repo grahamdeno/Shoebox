@@ -78,7 +78,7 @@ struct SettingsView: View {
     /// Laid out like Scales' Settings: a few short groups under small titles, each row showing its answer, one quiet
     /// line under a group where it helps, and who we are at the end.
     private var root: some View {
-        let offered = Plus.isOffered(hasAddress: address != nil, sandbox: sandbox)
+        let email = Plus.emailRow(hasAddress: address != nil, owned: plusOwned)
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
@@ -100,12 +100,10 @@ struct SettingsView: View {
                     link("Pictures", stock ? "On" : "Off", .pictures)
                 }
 
-                // Plus is offered after the first week, never in the first run (SPEC 9). A phone with an address always sees it.
-                if offered {
-                    group("Email")
-                    card { link("Your Shoebox address", address == nil ? "Set up" : "On", .email) }
-                    note("Forward an email to keep it. Only your phone can read it.")
-                }
+                // From the first day (1.0.1 item B). Never in the first run, and never a prompt on Today (SPEC 9).
+                group("Email")
+                card { link("Your Shoebox address", email.answer, .email) }
+                note(email.note)
 
                 group("Back up")
                 card { link("Backups", "Automatic", .backups) }
@@ -120,11 +118,10 @@ struct SettingsView: View {
                     outside("Support", "https://inmyshoebox.com/support")
                     hair
                     link("Privacy", nil, .privacy)
-                    if offered {
-                        hair
-                        Button { restorePurchases() } label: { rowLabel("Restore purchases", nil, arrow: false) }
-                            .buttonStyle(.plain)
-                    }
+                    // Always here: a buyer on a new phone, or a family member, can restore on the first day.
+                    hair
+                    Button { restorePurchases() } label: { rowLabel("Restore purchases", nil, arrow: false) }
+                        .buttonStyle(.plain)
                     hair
                     rowLabel("Version", version, arrow: false)
                 }
@@ -149,6 +146,9 @@ struct SettingsView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 40)
         }
+        // Whether Plus is already this Apple Account's (bought, restored or shared by family), so the Email row is honest.
+        // StoreKit answers from the phone; nobody is asked to sign in here.
+        .task { await Plus.checkStore(); plusOwned = await Plus.proof() != nil || Plus.inSandbox }
     }
 
     private var version: String {
@@ -296,7 +296,16 @@ struct SettingsView: View {
 
     /// The store's Plus offer, as a customer sees it before buying.
     @ViewBuilder private var offerCard: some View {
-        line("Forward an email to your own address to keep it.")
+        line("Forward an email to your own Shoebox address to keep it.")
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(Plus.offerLines, id: \.self) { text in
+                Text(text)
+                    .scaledFont(size: 16)
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.top, 14).padding(.horizontal, 6)
         card {
             row {
                 Button("Get your address with Shoebox Plus") { if !previewOffer { buyPlus() } }
@@ -309,6 +318,7 @@ struct SettingsView: View {
         .padding(.top, 22)
         line(Plus.oneTimeLine)
         if !plusNote.isEmpty && !previewOffer { line(plusNote) }
+        line("Posts from email read best on iPhones with Apple Intelligence.")
     }
 
     private var emailScreen: some View {
@@ -351,7 +361,7 @@ struct SettingsView: View {
                             Task {
                                 switch await Inbox.makeAddress(firstName: firstName) {
                                 case .success(let a): address = a; addressNote = ""
-                                case .failure(let e): addressNote = e.localizedDescription
+                                case .failure(let e): addressNote = Plus.addressProblem(e.localizedDescription, bought: plusBought)
                                 }
                             }
                         }
@@ -445,6 +455,8 @@ struct SettingsView: View {
             howLine("**Keep something new:** tap + New, or Share in any app, then Shoebox.",
                     "Not in the row? Swipe to the end, tap More, add Shoebox.")
                 .padding(.top, 14)
+            howLine("**Tap the lid:** everything you kept, and search.", "The yellow lid at the bottom of Today.")
+                .padding(.top, 14)
 
             Text("Your reason decides when it comes back.")
                 .scaledFont(size: 22, weight: .semibold)
@@ -456,7 +468,7 @@ struct SettingsView: View {
                 rule("**tonight** or **dinner:** this evening at 6.")
                 rule("**tomorrow** or a day, like **Monday:** that morning at 8.")
                 rule("**before Monday:** the evening before, at 6.")
-                rule("**Nothing about a time:** tomorrow.")
+                rule("**Nothing about a time:** on Today now; flick it up and it is back tomorrow.")
                 rule("**A date in what you keep:** back 5 days before, every day until you put it away.")
             }
             .padding(.top, 14).padding(.horizontal, 6)

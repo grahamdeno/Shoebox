@@ -9,6 +9,8 @@ import UniformTypeIdentifiers
 struct AddSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    /// What was kept, so Today can say "Kept" with Undo for 5 seconds, as the share sheet does (1.0.1 item D).
+    var onKept: ([Save]) -> Void = { _ in }
 
     @State private var text = ""
     @State private var why = ""
@@ -261,6 +263,7 @@ struct AddSheet: View {
         for s in added where s.url != nil {
             Task { await Relay.enrich(s); try? context.save() }
         }
+        onKept(added)
         dismiss()
     }
 }

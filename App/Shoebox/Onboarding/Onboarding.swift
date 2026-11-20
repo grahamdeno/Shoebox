@@ -9,10 +9,6 @@ struct Onboarding: View {
 
     @State private var step = 0
     @State private var report = Prefs.importReport
-    @State private var firstName = ""
-    @State private var address = Prefs.inboxAddress
-    @State private var addressNote = ""
-    @State private var working = false
     @State private var time = DailyTime.date(fromMinute: Prefs.dailyMinute)
 
     var body: some View {
@@ -64,52 +60,14 @@ struct Onboarding: View {
         }
     }
 
+    /// The three share-sheet steps only. The email address is never offered here: it comes with Shoebox Plus, in
+    /// Settings (SPEC 2.7, 9; 1.0.1 item A).
     private var saveFromAnywhere: some View {
         page(button: "Next", action: next, quiet: ("Skip", next)) {
             title("Save from anywhere.")
             numbered(1, "Tap Share", "In Safari, Photos, or any app.")
             numbered(2, "Tap Shoebox", "Not in the row? Swipe to the end, tap More, then add Shoebox.")
             numbered(3, "Say why, tap Keep", "\"Before Saturday\" brings it back Friday evening.")
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Or forward email").scaledFont(size: 19, weight: .semibold).foregroundStyle(Theme.ink)
-                if let address {
-                    Text(address)
-                        .scaledFont(size: 16, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                        .textSelection(.enabled)
-                    Text("Write a line above the forward to say why. Ads are skipped.")
-                        .scaledFont(size: 15).foregroundStyle(Theme.quiet)
-                } else {
-                    HStack(spacing: 12) {
-                        TextField("Your first name", text: $firstName)
-                            .textContentType(.givenName)
-                            .scaledFont(size: 17)
-                            .padding(12)
-                            .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.line))
-                        Button {
-                            working = true
-                            Task {
-                                switch await Inbox.makeAddress(firstName: firstName) {
-                                case .success(let a): address = a; addressNote = ""
-                                case .failure(let e): addressNote = e.localizedDescription
-                                }
-                                working = false
-                            }
-                        } label: {
-                            // The tap area is the label's, so the label carries the full height (the audit found it short).
-                            Text(working ? "Wait" : "Get my address")
-                                .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin)
-                                .contentShape(Rectangle())
-                        }
-                        .scaledFont(size: 16, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                    }
-                    Text(addressNote.isEmpty ? "Your own address. Anything you forward to it becomes a post." : addressNote)
-                        .scaledFont(size: 15).foregroundStyle(Theme.quiet)
-                }
-            }
-            .padding(.top, 6)
         }
     }
 
@@ -202,6 +160,12 @@ struct ThreeMoves: View {
             NumberedStep(n: 1, head: "Swipe up", text: "Next one. It comes back when your why says, or tomorrow.")
             NumberedStep(n: 2, head: "Pull down", text: "Put it away. You're done with it. It's kept, and search finds it.")
             NumberedStep(n: 3, head: "Tap it", text: "Open it. Edit is there too.")
+            // Not a fourth move: where everything else is (1.0.1 item E).
+            Text("**Tap the lid:** everything you kept, and search.")
+                .scaledFont(size: 17)
+                .foregroundStyle(Theme.quiet)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, 52)
             Spacer()
         }
         .padding(.horizontal, 32)

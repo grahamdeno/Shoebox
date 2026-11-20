@@ -21,6 +21,9 @@ final class Journeys: XCTestCase {
         a.pause(0.8)
         a.shot("save-from-anywhere")
         a.accessibility("save-from-anywhere")
+        // 1.0.1 item A: the email address is never offered in first run.
+        a.check("first run never offers an email address", !a.app.buttons["Get my address"].exists
+                && !a.text(containing: "Or forward email").exists, severity: 3)
         a.tap("Next", a.app.buttons["Next"])
         a.pause(0.8)
         a.shot("when-they-come-out")
@@ -37,7 +40,34 @@ final class Journeys: XCTestCase {
         a.pause(1.5)
         a.shot("today-after-onboarding")
         a.expect("Today shows + New", a.app.buttons["Keep something new"])
-        a.expect("Today shows the box", a.button(startingWith: "Your Shoebox"))
+        a.expect("Today shows the box", a.app.buttons["today.box"])
+        a.check("the box says what it holds", a.app.buttons["today.box"].label.contains("in your Shoebox"), severity: 2,
+                detail: a.app.buttons["today.box"].label)
+    }
+
+    // J1b. Nothing kept yet: the welcome post teaches the moves once, then is gone (SPEC 2.6, 1.0.1 item C).
+    func test01b_WelcomePost() {
+        let a = Audit("J1b-welcome-post")
+        defer { a.finish() }
+        a.launch(["-dataset", "empty"])
+        a.shot("welcome-post")
+        a.accessibility("welcome-post")
+        a.labels("welcome-post")
+        let post = a.text(containing: "Pull me down to put me away")
+        a.expect("an empty Today shows the welcome post", post, severity: 3)
+        a.tapPost()
+        a.pause(0.8)
+        a.check("a tap on the welcome post does nothing", !a.app.buttons["Close"].exists, severity: 2)
+        a.app.swipeLeft()
+        a.pause(0.6)
+        a.check("a swipe left on the welcome post shows no Delete", !a.app.buttons["today.delete"].exists, severity: 2)
+        a.pullDown()
+        a.pause(1)
+        a.shot("welcome-put-away")
+        a.check("pulled down, it leaves with Undo", a.app.buttons["Undo"].waitForExistence(timeout: 2), severity: 3)
+        a.pause(5.5)
+        a.check("after Undo times out it is gone", !a.text(containing: "Pull me down to put me away").exists, severity: 3)
+        a.check("the end screen offers Settings", a.app.buttons["today.settings"].exists, severity: 2)
     }
 
     // J2. Today: the three moves and Undo, each one.
@@ -218,7 +248,7 @@ final class Journeys: XCTestCase {
         let firstTitle = a.app.staticTexts.allElementsBoundByIndex.first { $0.exists && $0.label.count > 8 && !$0.label.contains(" of ") }?.label ?? ""
         a.pullDown()
         a.pause(6.5)
-        a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 4)
+        a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.pause(1.2)
         a.shot("shoebox")
         a.accessibility("shoebox")

@@ -59,7 +59,7 @@ final class Benchmarks: XCTestCase {
         a.pullDown()
         a.pause(6.5)
         a.begin("find what you put away")
-        a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 4)
+        a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.respond("box to the Shoebox") { a.app.buttons["Settings"].exists }
         a.tap("Put away (n)", a.button(startingWith: "Put away ("))
         a.respond("Put away (n) to the list") { a.text(containing: "Just put away").exists }
@@ -69,7 +69,7 @@ final class Benchmarks: XCTestCase {
         // Change how many come out a day.
         a.launch()
         a.begin("change how many a day")
-        a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 4)
+        a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.respond("box to the Shoebox, again") { a.app.buttons["Settings"].exists }
         a.tap("Settings", a.app.buttons["Settings"])
         a.respond("Settings opens") { a.button(startingWith: "Each day").exists }

@@ -45,7 +45,7 @@ final class TimeReplay: XCTestCase {
                 a.launch(args)
             }
 
-            a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 3)
+            a.tap("the box", a.app.buttons["today.box"], severity: 3)
             a.pause(1.2)
             a.shot("day\(day)-shoebox")
             a.labels("day\(day)-shoebox")

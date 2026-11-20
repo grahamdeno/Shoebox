@@ -186,8 +186,8 @@ final class ShareModel {
             return
         }
         problem = nil
-        let back = saves.first?.returnDate.map { LaterPlanner().label(for: $0, now: Clock.now).lowercased() } ?? "tomorrow"
-        keptLabel = added == 0 ? "Already in your Shoebox." : "Kept. It comes back \(back)."
+        // The app's own return-line words, days and months capitalized: "Kept. Back Saturday." (1.0.1 item D)
+        keptLabel = added == 0 ? "Already in your Shoebox." : "Kept. " + (saves.first.map { ReturnLine.kept($0) } ?? "On Today now") + "."
         withAnimation(.snappy) { kept = true }
         Task {
             try? await Task.sleep(for: .seconds(1.2))

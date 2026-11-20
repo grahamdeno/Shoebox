@@ -24,7 +24,7 @@ final class Edges: XCTestCase {
         a.respond("flick up to Undo, 500 posts") { a.app.buttons["Undo"].exists }
         a.pause(0.6)
 
-        a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 4)
+        a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.respond("box to the Shoebox, 500 posts", timeout: 8) { a.app.buttons["Settings"].exists }
         a.pause(0.8)
         a.shot("shoebox", note: "Undo from the flick sits low, above search, not over Settings (UX-12)")
@@ -90,12 +90,12 @@ final class Edges: XCTestCase {
         a.flickUp()
         a.pause(0.9)
         a.shot("next")
-        a.tap("the box", a.button(startingWith: "Your Shoebox"), severity: 3)
+        a.tap("the box", a.app.buttons["today.box"], severity: 3)
         a.pause(1.2)
         a.shot("shoebox", note: "rows with no picture have no empty tile")
     }
 
-    // J10. Shoebox Plus. In the store after the first week, the offer and what happens when the App Store can't be
+    // J10. Shoebox Plus. In the store from the first day (1.0.1 item B), the offer and what happens when the App Store can't be
     // reached (an unsigned simulator build has no product). In TestFlight, free: a first name and Get address.
     // Get address is never tapped: it would ask the live relay for a real address.
     func test10_Plus() {
@@ -106,7 +106,8 @@ final class Edges: XCTestCase {
         a.pause(1)
         a.shot("settings-store")
         a.labels("settings-store")
-        a.expect("Settings offers Email after the first week", a.text(containing: "Email"), severity: 3)
+        a.expect("Settings offers Email on the first day", a.text(containing: "Email"), severity: 3)
+        a.check("before buying the row says Shoebox Plus", a.button(startingWith: "Your Shoebox address").label.contains("Shoebox Plus"), severity: 2)
         if a.tap("Your Shoebox address", a.button(startingWith: "Your Shoebox address"), severity: 3) {
             a.pause(1)
             a.shot("email-store")
@@ -128,7 +129,7 @@ final class Edges: XCTestCase {
             a.pause(0.6)
             a.app.swipeUp()
             a.pause(0.5)
-            a.expect("Restore purchases is offered", a.button(startingWith: "Restore purchases"), timeout: 2, severity: 1)
+            a.expect("Restore purchases is offered on the first day", a.button(startingWith: "Restore purchases"), timeout: 2, severity: 2)
         }
 
         a.launch(["-screen", "settings", "-plusState", "beta"])

@@ -129,6 +129,12 @@ struct TodayRules {
         return calendar.date(byAdding: .hour, value: 8, to: tomorrow) ?? tomorrow
     }
 
+    /// Under the lid on Today, and what VoiceOver reads for it: "7 in your Shoebox" (1.0.1 item E: a bare number said
+    /// nothing to a new person).
+    static func boxLine(_ count: Int) -> String {
+        count == 0 ? "Nothing in your Shoebox" : "\(count) in your Shoebox"
+    }
+
     func kept(_ all: [Save]) -> [Save] {
         all.filter { $0.deletedAt == nil && $0.status == .kept }
             .sorted { $0.updatedAt > $1.updatedAt }

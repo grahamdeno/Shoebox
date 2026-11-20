@@ -218,7 +218,15 @@ enum ReturnLine {
         if let event, let first = SaveActions().reminders(for: event).first(where: { $0 > now }) {
             return back(first, now: now) + " · 5 days before"
         }
-        return "Back tomorrow"
+        // Nothing names a time: it is on Today the day it is kept (SPEC 3, rule 6; 1.0.1 item D).
+        return "On Today now"
+    }
+
+    /// After Keep, for the share sheet's confirmation and Today's Undo: where the save actually went, from the save
+    /// itself. "On Today now", "Back Saturday", "Back Nov 9", "Back tomorrow".
+    static func kept(_ s: Save, now: Date = Clock.now) -> String {
+        if s.status == .away, let r = s.returnDate, r > now { return back(r, now: now) }
+        return "On Today now"
     }
 
     static func back(_ date: Date, now: Date) -> String {
