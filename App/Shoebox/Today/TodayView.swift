@@ -59,6 +59,8 @@ struct TodayView: View {
     @State private var revealed = false
     /// The welcome post (SPEC 2.6, 1.0.1 item C) has been moved once, or this install has kept something.
     @State private var welcomeSeen = Prefs.welcomeSeen
+    /// After time away: one card first, saying what came back and what passed (GD-15).
+    @State private var away: AwayReport?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let rules = TodayRules()
@@ -102,7 +104,11 @@ struct TodayView: View {
             ZStack {
                 Theme.ground.ignoresSafeArea()
 
-                if let current = queue.first {
+                if let report = away, pull.progress < 0.98 {
+                    awayCard(report, geo)
+                        .accessibilityIdentifier("today.away")
+                    topBar(onPhoto: true)
+                } else if let current = queue.first {
                     if moving, let next = queue.dropFirst().first {
                         card(next, geo)
                             .scaleEffect(0.94)
@@ -588,6 +594,72 @@ struct TodayView: View {
         .transition(.opacity.combined(with: .move(edge: aboveNew ? .bottom : .top)))
     }
 
+    // MARK: After time away (GD-15)
+
+    /// One card before the day's posts after time away: what came back, what passed, and two words.
+    private func awayCard(_ report: AwayReport, _ geo: GeometryProxy) -> some View {
+        let insets = geo.safeAreaInsets
+        let cameBack = rules.today(all, ids: pickIds, now: now).filter { $0.status == .away }
+        let canPutOff = cameBack.count > Prefs.perDay
+        return ZStack(alignment: .bottom) {
+            PostPhoto(id: Self.welcomeID, data: nil,
+                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 16 + 270)
+            VStack(alignment: .leading, spacing: 10) {
+                Text(report.headline)
+                    .scaledFont(size: 34, weight: .bold)
+                    .tracking(-0.6)
+                    .foregroundStyle(Theme.onPhoto)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(report.line)
+                    .scaledFont(size: 17)
+                    .foregroundStyle(Theme.onPhoto.opacity(0.95))
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 22) {
+                    Button { withAnimation(.snappy) { away = nil } } label: {
+                        SurfaceWord(text: report.cameBack > 0 ? "Go through them" : "Go on")
+                    }
+                    .buttonStyle(.plain)
+                    if canPutOff {
+                        Button { putOffAWeek(cameBack) } label: { SurfaceWord(text: "Put the rest off a week") }
+                            .buttonStyle(.plain)
+                    }
+                }
+                .padding(.top, 4)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+            .glassEffect(.regular.tint(Theme.shade.opacity(PhotoGrade.none.glassTint)), in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
+            .padding(.horizontal, 12)
+            .padding(.bottom, insets.bottom + Self.stripHeight + 16)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.plumNight)
+        .environment(\.colorScheme, .dark)
+        .ignoresSafeArea()
+    }
+
+    /// Keeps the day's limit of what came back on Today and moves the rest a week on, with Undo.
+    private func putOffAWeek(_ cameBack: [Save]) {
+        let before = cameBack.map { ($0, $0.status, $0.returnDate, $0.seenOn) }
+        let moved = rules.putOffAWeek(cameBack, keep: Prefs.perDay, now: now)
+        try? context.save()
+        withAnimation(.snappy) { away = nil }
+        refreshPick()
+        guard !moved.isEmpty else { return }
+        let movedIds = Set(moved.map(\.id))
+        show(Toast(text: "\(moved.count) back in a week", undo: {
+            for (s, status, back, seen) in before where movedIds.contains(s.id) {
+                s.status = status; s.returnDate = back; s.seenOn = seen
+            }
+            try? context.save()
+            // Back on today's pick, as they were.
+            var ids = Prefs.pickIds
+            for s in moved where !ids.contains(s.id.uuidString) { ids.append(s.id.uuidString) }
+            Prefs.pickIds = ids
+            pickIds = ids
+        }))
+    }
+
     // MARK: The welcome post
 
     /// The same full-screen card as any post with no photo: Plum lit warm with Sunflower, the words on one glass panel.
@@ -896,11 +968,18 @@ struct TodayView: View {
     private func refreshPick() {
         if !all.isEmpty && !welcomeSeen { welcomeSeen = true; Prefs.welcomeSeen = true }
         backfillDates()
-        if rules.retirePast(all, now: now) > 0 { try? context.save() }
+        let passed = rules.retirePast(all, now: now)
+        if passed > 0 { try? context.save() }
         let ids = rules.pick(all, now: now, previousDay: Prefs.pickDay, previousIds: Prefs.pickIds, perDay: Prefs.perDay)
         Prefs.pickDay = rules.dayKey(now)
         Prefs.pickIds = ids
         if ids != pickIds { pickIds = ids }
+        // The first look at Today on a new day: after time away, say what happened, once.
+        if Prefs.lastOpenDay != rules.dayKey(now) {
+            let cameBack = rules.today(all, ids: ids, now: now).filter { $0.status == .away }.count
+            away = rules.awayReport(daysAway: rules.daysAway(since: Prefs.lastOpenDay, now: now), cameBack: cameBack, passed: passed)
+            Prefs.lastOpenDay = rules.dayKey(now)
+        }
         WidgetFeed.update(context)
     }
 

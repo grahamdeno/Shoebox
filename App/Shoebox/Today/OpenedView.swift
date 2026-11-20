@@ -79,7 +79,7 @@ struct OpenedView: View {
                             .foregroundStyle(Theme.lidInk)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 18).padding(.vertical, 10)
-                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                     }
 
                     if save.fileData != nil {
@@ -90,8 +90,8 @@ struct OpenedView: View {
                                 .lineLimit(1)
                                 .padding(.horizontal, 18)
                                 .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                         }
                         .buttonStyle(GlassPress())
                         // Attached here, not to the whole screen, so it does not compete with the Edit sheet.
@@ -105,8 +105,8 @@ struct OpenedView: View {
                                 .foregroundStyle(Theme.onPhoto)
                                 .padding(.horizontal, 18)
                                 .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                         }
                         .buttonStyle(GlassPress())
                     }
@@ -244,8 +244,8 @@ struct OpenedView: View {
                 .frame(minHeight: Metrics.touchMin)
                 // Not .interactive(): interactive glass takes the touch for its own bounce, and the button
                 // then often never gets the tap. That was the Close that pressed but did not close.
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
         }
         .buttonStyle(GlassPress())
     }

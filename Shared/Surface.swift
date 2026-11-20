@@ -69,7 +69,9 @@ struct ScaledFont: ViewModifier {
     @ScaledMetric private var size: CGFloat
     private let weight: Font.Weight
 
-    init(size: CGFloat, weight: Font.Weight) {
+    init(size asked: CGFloat, weight: Font.Weight) {
+        // Every size lands on the type ramp, so the app has a few sizes, not thirteen (GD-22).
+        let size = TypeRamp.nearest(asked)
         // Titles grow more slowly than body text, as the system's own styles do.
         let style: Font.TextStyle = size >= 28 ? .largeTitle : size >= 20 ? .title3 : size <= 13 ? .footnote : .body
         _size = ScaledMetric(wrappedValue: size, relativeTo: style)
@@ -78,6 +80,28 @@ struct ScaledFont: ViewModifier {
 
     func body(content: Content) -> some View {
         content.font(.system(size: size, weight: weight))
+    }
+}
+
+/// The type ramp, at the default text size: caption, meta, body, lead, title, writing, headline, display. Matches
+/// design/tokens.json `font.size`.
+enum TypeRamp {
+    static let caption: CGFloat = 13
+    static let meta: CGFloat = 15
+    static let body: CGFloat = 17
+    static let lead: CGFloat = 19
+    static let title: CGFloat = 22
+    static let writing: CGFloat = 24
+    static let headline: CGFloat = 28
+    static let display: CGFloat = 34
+    static let all: [CGFloat] = [caption, meta, body, lead, title, writing, headline, display]
+
+    /// The ramp step nearest a size; between two, the larger, so nothing shrinks by rounding.
+    static func nearest(_ size: CGFloat) -> CGFloat {
+        all.min { a, b in
+            let da = abs(a - size), db = abs(b - size)
+            return da == db ? a > b : da < db
+        } ?? size
     }
 }
 
