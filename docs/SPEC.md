@@ -274,6 +274,26 @@ Built for 1.0 on November 15: Home Screen and Lock Screen widgets (2.10), Next a
 4. Find and Bring back in Shortcuts.
 5. Plus, for people who paid once: more addresses (one per child or school), alternate app icons and new color sets.
 
+## 6a. Planned for 1.1: each newsletter date for the right person (approved November 20, 2026)
+
+**1.1 scope, frozen November 20, 2026 (Graham):** (1) this email epic; (2) the widget drawn in Plum, matching "Plum always"; (3) severity 3 and 4 problems found in Graham's phone check of 1.0.1 build 2041. New ideas go to 1.2. Spanish and French are out of 1.1. A Fable security check of this epic comes before building. Building starts after Apple approves 1.0.1.
+
+Builds on 1.0.1's one card per person (`Prefs.mailFor`, one line each). Goal: a forwarded school newsletter turns into posts for every date that matters to this family, and only those, each post saying who it is for.
+
+**Decisions:** guided setup runs once, when someone gets their address for the first time (people with an address keep their cards and see one quiet line on the Email screen, "New: teams and levels. Tap a person to add them."; no prompt on Today). "Myself" has only a first name and "Anything to watch for". School is per person, optional. A line that matches two people is one post with both names. Kindergarten is a grade ("K", "Kindergarten"); Pre-K is not.
+
+1. **Guided setup.** One question per screen: first name; grade (K, 1st to 12th, None) and school (optional); sports, each with team (Boys, Girls, Coed) and level (optional: JV, Varsity, A team, B team); music, clubs and activities; anything else to watch for (teacher, homeroom, bus number, coach). Then Add someone (a child, or Myself) or Done. Skip on every screen keeps what was answered. Words as choices; largest text, VoiceOver (each choice says whether it is chosen) and Reduce Motion (no slide). Titles: "Who is it for?", "What grade?", "Which school?", "Sports?", "Boys, girls or both?", "Which level?", "Music, clubs, anything else?", "Anything else to watch for?"; "Optional." under school and level; "Like a teacher, a bus number or a coach." under the last.
+2. **Matched per person.** Given Sam (4th, soccer) and Ava (11th, band): "4th grade band concert" is not kept; "Soccer practice moved to Thursday" under a "4th Grade" heading is kept for Sam. Tapping a card opens each answer on its own small screen; Delete on a card has Undo. The 1.0.1 lines migrate once into cards without loss.
+3. **Teams and levels.** Boys soccer: "Soccer tryouts" kept, "Girls soccer game Thursday" dropped, "Boys soccer at Hoggard" kept. Coed: lines naming boys' or girls' teams for that sport dropped, others kept. Level JV: Varsity lines for that sport dropped; no level keeps both.
+4. **Whole-school dates.** "Whole school" in Settings › Email, On by default ("Picture day, no-school days and other dates for every family."). On: a line or heading naming no grade and no activity, with a school-wide phrase or under a general heading, is kept. A line under an activity heading none of the people do is dropped unless it names one of their words. Off: only lines matching a person. School-wide phrases add picture day, book fair, spirit week, PTO, PTA, open house, testing, delay, early dismissal, half day, teacher workday, festival, fundraiser; general headings add "school news", "this week", "save the date". A short list of known activities in ShoeboxCore, with tests, tells activity headings from general ones.
+5. **Posts say who they are for.** The first name, small, above the headline (Sunflower on Plum, Bone on a photo); two names for two people; the school's name, or "School", for whole-school lines. The name is never in a stock picture search, the widget's locked view or the notification's locked view, and is left off a sent picture unless chosen (7a).
+
+**Requirements.** R1: names, grades, schools, teams and details stay on the phone; the privacy guard covers the new fields and the name label, with its self-test. R2: matching runs on the phone by rules; Apple Intelligence may judge "whole school, this person, or neither" when the rules can't decide. R3: the 1.0.1 text migrates once without loss, with a test, and stays under its old key, unused, for one release. R4: the post's name is a new stored field with an empty default; always reviewed.
+
+**Edge cases.** Twins in the same grade (one post, both names); a child with no grade (words only); a newsletter with no headings; an empty card (ignored); "Year 4" still grade 4; Delete everything removes the people and the old text.
+
+**Out of scope.** Reading a school's calendar from a website or feed; sharing people or posts between phones (7a, 7b); photos of children.
+
 ## 7a. Planned for 1.2 (approved November 20, 2026)
 
 From the Fable strategy review of family sharing (November 19): no shared family Shoebox in 1.2; Send a post, free; sync decided only on evidence. Security review (Fable) at Stage 3. Always reviewed.
@@ -308,7 +328,7 @@ The decisions 1.0 shipped with.
 | Who it's for | Busy parents and working adults, about 28 to 50 |
 | Version | 1.0 on the existing record (`MARKETING_VERSION` 1.0.0). Never create a new record or remove the old one |
 | Price | Free download. **Shoebox Plus**, a one-time $9.99 lifetime unlock with Restore Purchases, adds the email address (forwarding, newsletter dates, pictures for email posts). The relay mints an address only for a verified purchase |
-| Language | English for v1.0. v1.1 adds Spanish for Mexico and French for Canada, each as screens plus reading that language's dates, reasons and newsletters |
+| Language | English for v1.0 and 1.1. Spanish for Mexico and French for Canada (screens plus reading that language's dates, reasons and newsletters) moved out of 1.1 to a later release (Graham, Nov 20, 2026) |
 | First save | Shows on Today the day it is kept (section 3, rules 1 and 6) |
 | Empty Today | One welcome post that teaches the moves (section 2.6) |
 | Daily limit | Default 10; new and soon-dated posts always join (section 3, rule 1) |
