@@ -60,6 +60,7 @@ struct PostCard: View {
                         Text(back)
                             .scaledFont(size: 15)
                             .foregroundStyle(Theme.onPhoto.opacity(0.9))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
@@ -86,13 +87,14 @@ extension Save {
     }
 
     /// When a dated post shows, as the rules do it: once now, back 5 days before at 8 AM, then every day until put away.
-    /// "Back Nov 7, then every day until you put it away." Inside the 5 days: "Here every day until you put it away."
+    /// "Back Nov 7, then every day." Inside the 5 days: "Here every day until you put it away." Short enough for one line
+    /// on the smallest phone at the default text size (the first wording was cut off on the App Store pictures).
     func returnsLine(now: Date, calendar: Calendar = .current) -> String? {
         guard let event = eventDate else { return nil }
         if calendar.isDate(event, inSameDayAs: now) { return "Today." }
         guard event > now else { return nil }
         if let start = SaveActions().reminders(for: event).first, start > now {
-            return "Back \(start.formatted(.dateTime.month(.abbreviated).day())), then every day until you put it away."
+            return "Back \(start.formatted(.dateTime.month(.abbreviated).day())), then every day."
         }
         return "Here every day until you put it away."
     }

@@ -22,7 +22,7 @@ Full screen, one post per screen. No list, no second sort screen, no tab bar.
 
 - **A post:** the photo fills the whole screen, graded (section 5.3). The words sit low on one Liquid Glass panel: your reason in Sunflower, the headline (30 pt bold, 34 pt with no photo), a short snippet, a "Comes back ..." line for dated posts, and the byline ("You, 2 weeks ago, from Safari").
 - **No photo:** a stock picture is found for it (section 4.1). Until then, or when none is found, Plum lit warm from the top corner with a Sunflower glow.
-- **Dated posts:** the day leads, in Bone, 17 pt semibold: "Thu, Nov 12 · 5:00 PM". Under it, when it shows: "Back Nov 7, then every day until you put it away.", "Here every day until you put it away." inside the 5 days, or "Today." (design evaluation GD-8, Nov 2026).
+- **Dated posts:** the day leads, in Bone, 17 pt semibold: "Thu, Nov 12 · 5:00 PM". Under it, when it shows: "Back Nov 7, then every day.", "Here every day until you put it away." inside the 5 days, or "Today." (design evaluation GD-8, Nov 2026).
 - **After time away** (3 days or more, when anything came back or an event passed): one card first, on Plum, before the day's posts. "While you were away", then "22 came back. 3 events passed; they're in Put away." Two words: **Go through them** (the card goes) and, when more came back than the daily limit, **Put the rest off a week** (the limit stays, and so does anything dated within 5 days; the rest waits a week; Undo). Shown once per return (GD-15).
 - **Top left:** "+ New" opens Keep something. On the day's end screen it sits low on the right instead, just above the box, under the right thumb.
 - **Your Shoebox** across the bottom (section 2.2).
