@@ -50,7 +50,7 @@ enum StockPhoto {
 
         if isSensitive(sensitivityText(s)) { return .notLookedUp }
         // The title's own plain words ("delivery", "tickets", "soccer field"), never a name from the post.
-        let titleWords = clean(s.title, banned: properNouns(in: s.title).subtracting(vocabulary))
+        let titleWords = clean(s.title, banned: properNouns(in: s.title).subtracting(vocabulary).union(People.privateWords()))
         let words = await phrase(for: s)
         if Task.isCancelled { release(); return .skipped }
         // A dated post from email (a newsletter date) gets a picture of its own subject or none: the search must
@@ -136,7 +136,8 @@ enum StockPhoto {
         let source = [s.title, s.snippet, String(s.body.prefix(400))].filter { !$0.isEmpty }.joined(separator: ". ")
         guard !source.isEmpty, !isSensitive(everything) else { return nil }
         // Plain scene words stay allowed even when capitalized ("the Halloween Dance"); names are not on the list anyway.
-        let banned = properNouns(in: everything).subtracting(vocabulary)
+        // Card names and school words are removed first, even when they are also plain words (SPEC 6a R1).
+        let banned = properNouns(in: everything).subtracting(vocabulary).union(People.privateWords())
         if let p = await OnDeviceAI.photoWords(for: source), let ok = clean(p, banned: banned) { return ok }
         if let p = keywordPhrase(source), let ok = clean(p, banned: banned) { return ok }
         return nil

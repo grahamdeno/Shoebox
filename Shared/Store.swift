@@ -15,17 +15,64 @@ enum AppGroup {
     static var defaults: UserDefaults { UserDefaults(suiteName: id) ?? .standard }
 }
 
-/// Version 1 of the store: the model as of Shoebox 1.0. Before changing `Save` (adding, renaming or removing a
-/// property), freeze today's `Save` as a nested copy inside this enum, make the new one version 2, and add a stage
-/// to `ShoeboxMigrationPlan`. Never edit the model and ship without a new version: that is how a store stops opening.
+/// Version 1 of the store: `Save` as of Shoebox 1.0 and 1.0.1, frozen here as a nested copy. Never edit it.
+/// Before changing `Save` again (adding, renaming or removing a property), freeze today's `Save` the same way as the
+/// next version, and add a stage to `ShoeboxMigrationPlan`. Never edit the model and ship without a new version: that
+/// is how a store stops opening.
 enum ShoeboxSchemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
+    static var models: [any PersistentModel.Type] { [ShoeboxSchemaV1.Save.self] }
+
+    @Model
+    final class Save {
+        var id: UUID = UUID()
+        var createdAt: Date = Date()
+        var updatedAt: Date = Date()
+        var deletedAt: Date?
+        var title: String = ""
+        var snippet: String = ""
+        var body: String = ""
+        var note: String = ""
+        var source: String = ""
+        var origin: String = ""
+        var kindRaw: String = SaveKind.note.rawValue
+        var urlString: String?
+        var imageURL: String?
+        @Attribute(.externalStorage) var imageData: Data?
+        @Attribute(.externalStorage) var fileData: Data?
+        var fileName: String?
+        var fileType: String?
+        var statusRaw: String = SaveStatus.today.rawValue
+        var returnDate: Date?
+        var seenOn: Date?
+        var eventDate: Date?
+        var eventHasTime: Bool = false
+        var otherDatesRaw: String = ""
+        var imageSource: String?
+        var imageCredit: String?
+        var imageCreditURL: String?
+        var stockTriedAt: Date?
+        var enrichedAt: Date?
+        var enrichTries: Int = 0
+        var emailFrom: String?
+        var emailSubject: String?
+        var emailReceivedAt: Date?
+        var oldId: String?
+
+        init(title: String) { self.title = title }
+    }
+}
+
+/// Version 2 (Shoebox 1.1): `Save` gains `forWhom` and `forPeople`, both with empty defaults.
+enum ShoeboxSchemaV2: VersionedSchema {
+    static let versionIdentifier = Schema.Version(2, 0, 0)
     static var models: [any PersistentModel.Type] { [Save.self] }
 }
 
 enum ShoeboxMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [ShoeboxSchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] { [ShoeboxSchemaV1.self, ShoeboxSchemaV2.self] }
+    /// Two new text fields with defaults: SwiftData adds them on its own, nothing to copy.
+    static var stages: [MigrationStage] { [.lightweight(fromVersion: ShoeboxSchemaV1.self, toVersion: ShoeboxSchemaV2.self)] }
 }
 
 enum Store {
@@ -43,7 +90,7 @@ enum Store {
             config = ModelConfiguration(url: location ?? url, cloudKitDatabase: .none)
         }
         do {
-            return try ModelContainer(for: Schema(versionedSchema: ShoeboxSchemaV1.self), migrationPlan: ShoeboxMigrationPlan.self, configurations: config)
+            return try ModelContainer(for: Schema(versionedSchema: ShoeboxSchemaV2.self), migrationPlan: ShoeboxMigrationPlan.self, configurations: config)
         } catch {
             // A store made before versions were recorded has none. It holds the same model, so open it the plain way.
             // Nothing is changed or deleted by trying.

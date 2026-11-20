@@ -36,6 +36,12 @@ enum Inbox {
 
     /// Asks the relay for an address from your first name, with this phone's sealing key and StoreKit's signed proof of
     /// Shoebox Plus (or, in TestFlight and review, of the install). Returns the address or a plain reason it failed.
+    /// Exactly three keys go to the relay for an address: the name typed on the Email screen (never a card's), this
+    /// phone's sealing key, and the proof of Plus (SPEC 6a R1).
+    static func addressFields(name: String, pub: String, accessKey: String, accessValue: String) -> [String: String] {
+        ["name": name, "pub": pub, accessKey: accessValue]
+    }
+
     static func makeAddress(firstName: String) async -> Result<String, Error> {
         let name = firstName.lowercased().filter { $0.isLetter }
         guard !name.isEmpty else { return .failure(Failure("Type your first name first.")) }
@@ -48,7 +54,7 @@ enum Inbox {
         guard let key = MailboxKeys.secretMakingOne(), let pub = MailboxKeys.sealingPublicKey() else {
             return .failure(Failure("Couldn't save this phone's key. Try again in a minute."))
         }
-        let body = try? JSONSerialization.data(withJSONObject: ["name": name, "pub": pub, access.field.key: access.field.value])
+        let body = try? JSONSerialization.data(withJSONObject: addressFields(name: name, pub: pub, accessKey: access.field.key, accessValue: access.field.value))
         let req = Relay.request("inbox/address", method: "POST", body: body, key: key)
         guard let (data, res) = try? await URLSession.shared.data(for: req) else {
             return .failure(Failure("Couldn't reach Shoebox's server. Try again in a minute."))
@@ -142,18 +148,19 @@ enum Inbox {
             let items = EmailCalendar.items(in: lines.joined(separator: "\n"), received: received, calendar: .current, dayFirst: EmailCalendar.deviceDayFirst)
             if items.count >= EmailCalendar.minimumDates {
                 let today = Calendar.current.startOfDay(for: now)
-                let keep = EmailCalendar.relevant(items, to: EmailCalendar.Profile(Prefs.mailFor)).filter { $0.day >= today }
-                for item in keep {
+                // Each person on their own card, plus dates for the whole school (SPEC 6a). The cards stay on the phone.
+                let people = People.load()
+                let keep = EmailCalendar.matches(items, people: people.people, wholeSchool: people.wholeSchool).filter { $0.item.day >= today }
+                for (item, match) in keep {
                     let words = EmailCalendar.details(of: item, received: received, calendar: .current)
                     if let old = known.first(where: { Calendar.current.isDate($0.eventDate ?? .distantPast, inSameDayAs: item.day)
                         && EmailCalendar.sameEvent($0.title, item.title) }) {
                         refresh(old, with: words, now: now)
+                        if old.forPeople.isEmpty { label(old, match, people.people) }
                         continue
                     }
-                    // Where it came from goes in the byline ("You, today, from Roosevelt newsletter"), not the words.
-                    let s = Save(title: String(item.title.prefix(140)), snippet: String(words.prefix(240)), body: words,
-                                 note: reason, origin: EmailCalendar.sourceName(subject), kind: .email, createdAt: received)
-                    s.urlString = (item.link?.absoluteString).map(Detection.unwrapLink)
+                    let s = datePost(item: item, match: match, people: people.people, words: words, reason: reason,
+                                     subject: subject, received: received)
                     stamp(s, mail: m, subject: subject, received: received, now: now)
                     schedule(s, on: item.day, now: now)
                     context.insert(s)
@@ -349,6 +356,26 @@ enum Inbox {
         guard let local = Prefs.inboxAddress?.split(separator: "@").first else { return "" }
         let name = local.split(separator: "-").first.map { String($0.filter(\.isLetter)) } ?? ""
         return name.count >= 2 ? name.prefix(1).uppercased() + name.dropFirst().lowercased() : ""
+    }
+
+    /// One post for one newsletter date. Where it came from goes in the byline ("You, today, from Roosevelt
+    /// newsletter"), not the words. Its link waits for a tap: it is marked read so no preview or page picture is ever
+    /// fetched on its own, because a link per line would tell the sender which lines matched (SPEC 6a item 6). Its
+    /// picture comes from the stock search.
+    static func datePost(item: EmailCalendar.Item, match: EmailCalendar.Match, people: [SchoolPerson], words: String,
+                         reason: String, subject: String, received: Date) -> Save {
+        let s = Save(title: String(item.title.prefix(140)), snippet: String(words.prefix(240)), body: words,
+                     note: reason, origin: EmailCalendar.sourceName(subject), kind: .email, createdAt: received)
+        s.urlString = (item.link?.absoluteString).map(Detection.unwrapLink)
+        s.enrichedAt = received
+        label(s, match, people)
+        return s
+    }
+
+    /// The name above the headline comes only from the cards, never from the newsletter's text.
+    static func label(_ s: Save, _ match: EmailCalendar.Match, _ people: [SchoolPerson]) {
+        s.forPeople = match.stored
+        s.forWhom = EmailCalendar.label(match, people: people)
     }
 
     private static func stamp(_ s: Save, mail m: Mail, subject: String, received: Date, now: Date) {

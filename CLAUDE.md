@@ -17,6 +17,7 @@ This repo started fresh on November 15, 2026, with no earlier history; the histo
 - Put crucial, irreversible steps (submit, publish, delete, deploy) first in any handoff and make them stand out.
 - Write plainly and compactly. No em-dashes. No military metaphors in published or professional text.
 - Do the checks you can do yourself (tests, builds, reading the result) instead of handing them back.
+- `Scripts/privacy_guard.py` must pass (it runs on every PR and before every TestFlight upload). The people cards and the name on a post never go to the relay, picture searches, the widget, notifications, Siri, Spotlight, logs or backups of the cards (SPEC 6a R1).
 
 ## Design rules (short form)
 

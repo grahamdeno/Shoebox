@@ -215,6 +215,8 @@ enum Backups {
             var eventHasTime: Bool?; var otherDates: String?; var imageSource: String?
             var imageCredit: String?; var imageCreditURL: String?
             var file: Data?; var fileName: String?; var fileType: String?
+            // 1.1 (SPEC 6a R4): who a newsletter date is for. The cards themselves are never in a backup.
+            var forWhom: String?; var forPeople: String?
         }
     }
 
@@ -231,7 +233,8 @@ enum Backups {
                         emailFrom: s.emailFrom, emailSubject: s.emailSubject, emailReceivedAt: s.emailReceivedAt, oldId: s.oldId,
                         eventHasTime: s.eventHasTime, otherDates: s.otherDatesRaw, imageSource: s.imageSource,
                         imageCredit: s.imageCredit, imageCreditURL: s.imageCreditURL,
-                        file: files && s.deletedAt == nil ? s.fileData : nil, fileName: s.fileName, fileType: s.fileType)
+                        file: files && s.deletedAt == nil ? s.fileData : nil, fileName: s.fileName, fileType: s.fileType,
+                        forWhom: s.forWhom.isEmpty ? nil : s.forWhom, forPeople: s.forPeople.isEmpty ? nil : s.forPeople)
         }
         let e = Export(saves: items, inboxKey: nil, inboxAddress: Prefs.inboxAddress)
         return try? JSONEncoder.shoebox.encode(e)
@@ -256,6 +259,7 @@ enum Backups {
             s.imageCreditURL = i.imageCreditURL
             s.fileData = i.file ?? (i.fileName != nil ? keptFile(i.id) : nil)
             s.fileName = i.fileName; s.fileType = i.fileType
+            s.forWhom = i.forWhom ?? ""; s.forPeople = i.forPeople ?? ""
             s.enrichedAt = Clock.now
             context.insert(s)
             added += 1

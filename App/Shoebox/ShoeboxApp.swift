@@ -1,3 +1,4 @@
+import ShoeboxCore
 import SwiftData
 import SwiftUI
 
@@ -39,6 +40,9 @@ struct ShoeboxApp: App {
             Prefs.onboarded = !["welcome", "share", "time", "learn"].contains(screen)
             Prefs.pickDay = nil
             if Prefs.mailFor.isEmpty { Prefs.mailFor = "Sam, 7th grade, band" }
+            if People.load().people.isEmpty {
+                People.save(.init(people: [SchoolPerson(name: "Sam", grade: 7, activities: ["band"])], wholeSchool: true))
+            }
             // Colors and light or dark start the same every demo launch (`-colors stone` for Stone), so one run's
             // Settings taps never carry into the next.
             let colors = UserDefaults.standard.string(forKey: "colors") ?? "pistachio"
