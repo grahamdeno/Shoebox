@@ -23,7 +23,8 @@ SHADE = (0x1A, 0x10, 0x20)
 
 # (source screenshot, headline, second line or None). The order is the listing's order.
 SHOTS = [
-    ("light-today", "School dates come back\nbefore the day.", None),
+    # Dark: Today posts are full-bleed photos in both modes, and this run leads with the school concert.
+    ("dark-today", "School dates come back\nbefore the day.", None),
     ("light-away", "Flick up for the next.\nPull down when it's done.", None),
     ("light-box", "Everything you kept,\nand search.", None),
     ("light-dates", "Forward a newsletter.\nEach date is a post.", "With Shoebox Plus, bought once."),
