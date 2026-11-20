@@ -29,6 +29,12 @@ struct ShoeboxApp: App {
             // `-dataset empty`: nothing kept yet, for the welcome post (1.0.1 item C). It shows again every demo launch.
             if (UserDefaults.standard.string(forKey: "dataset") ?? "") != "empty" { SampleData.seed(opened.mainContext) }
             Prefs.welcomeSeen = false
+            // Each demo launch is its own first open of the day, so the away card (GD-15) never stands in front of a
+            // screenshot or the time replay's days. `-awayDays N` shows it, as after N days away.
+            let awayDays = UserDefaults.standard.integer(forKey: "awayDays")
+            Prefs.lastOpenDay = awayDays > 0
+                ? TodayRules().dayKey(Calendar.current.date(byAdding: .day, value: -awayDays, to: Clock.now) ?? Clock.now)
+                : nil
             let screen = UserDefaults.standard.string(forKey: "screen") ?? ""
             Prefs.onboarded = !["welcome", "share", "time", "learn"].contains(screen)
             Prefs.pickDay = nil
@@ -127,10 +133,9 @@ struct RootView: View {
     }
 }
 
-/// Light, dark or follow the phone, from Settings. Read from the App Group so it
-/// changes the moment it is tapped.
+/// Shoebox is Plum, always: the light half was mostly forced dark already, and the jump to a bright end screen was the
+/// one place it showed (GD-17). Stone stays as a second set of colors.
 private struct AppearanceModifier: ViewModifier {
-    @AppStorage("appearance", store: AppGroup.defaults) private var appearance = 0
     /// Pistachio or Stone, as applied when Settings last closed. The colors read the choice each time they are drawn;
     /// changing this redraws everything. It follows the choice only once Settings is closed, so the redraw (which starts
     /// Today fresh) never happens under an open sheet.
@@ -142,7 +147,7 @@ private struct AppearanceModifier: ViewModifier {
             // Text grows with the person's text size up to the second accessibility size; past that a full-screen post
             // and its panel no longer fit a phone.
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-            .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
+            .preferredColorScheme(.dark)
     }
 }
 

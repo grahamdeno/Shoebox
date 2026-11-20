@@ -306,7 +306,7 @@ final class Journeys: XCTestCase {
         a.shot("settings")
         a.accessibility("settings")
         a.labels("settings")
-        for row in ["Each day", "Look", "Pictures", "Backups", "How Shoebox works", "Privacy"] {
+        for row in ["Each day", "Look", "Backups", "How Shoebox works", "Privacy"] {
             let e = a.button(startingWith: row)
             if !e.exists { a.app.swipeUp(); a.pause(0.4) }
             guard a.tap(row, a.button(startingWith: row), severity: 2) else { continue }
@@ -318,7 +318,7 @@ final class Journeys: XCTestCase {
             if row == "How Shoebox works" { a.pause(2.5); a.shot(name + "-later", note: "the looping pictures move") }
             if row == "Look" {
                 if a.tap("Stone", a.button(startingWith: "Stone"), severity: 2) { a.pause(0.8); a.shot("look-stone") }
-                a.button(startingWith: "Pistachio").tap()
+                a.button(startingWith: "Plum").tap()
             }
             a.tap("‹ Settings", a.button(startingWith: "‹ Settings"), severity: 3)
             a.pause(0.6)

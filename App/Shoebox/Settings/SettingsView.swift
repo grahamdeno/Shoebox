@@ -13,7 +13,6 @@ struct SettingsView: View {
 
     @State private var page: Page?
     @State private var perDay = Prefs.perDay
-    @State private var appearance = Prefs.appearance
     @State private var colors = Prefs.colors
     @State private var stock = Prefs.stockPictures
     @State private var time = DailyTime.date(fromMinute: Prefs.dailyMinute)
@@ -33,7 +32,8 @@ struct SettingsView: View {
     @State private var sandbox = Plus.inSandbox || Plus.receiptSaysSandbox
     @State private var freeInBeta = Plus.freeInBeta
     @State private var plusBought = false
-    @State private var mailFor = Prefs.mailFor
+    /// Who a newsletter is read for, one card each (GD-34).
+    @State private var people = MailPerson.people(from: Prefs.mailFor)
     @State private var importing = false
     @State private var importNote = ""
     @State private var exportURL: URL?
@@ -95,9 +95,8 @@ struct SettingsView: View {
                 card {
                     link("Each day", dayAnswer, .day)
                     hair
-                    link("Look", (colors == "stone" ? "Stone, " : "") + ["Automatic", "Light", "Dark"][min(max(appearance, 0), 2)], .look)
-                    hair
-                    link("Pictures", stock ? "On" : "Off", .pictures)
+                    // Pictures are part of how posts look, so they live on the Look screen (GD-21).
+                    link("Look", (colors == "stone" ? "Stone" : "Plum") + (stock ? "" : ", no pictures"), .look)
                 }
 
                 // From the first day (1.0.1 item B). Never in the first run, and never a prompt on Today (SPEC 9).
@@ -172,15 +171,33 @@ struct SettingsView: View {
 
     // MARK: One question per screen
 
+    /// Each screen goes back with "‹ Settings", a swipe in from the left edge as in any iPhone app (GD-18), or VoiceOver's
+    /// two-finger scrub.
     @ViewBuilder
     private func screen(_ p: Page) -> some View {
+        ZStack(alignment: .leading) {
+            screenContent(p)
+                .accessibilityAction(.escape) { page = nil }
+            Color.clear
+                .frame(width: 22)
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 10).onEnded { v in
+                    if v.translation.width > 60, abs(v.translation.height) < abs(v.translation.width) { page = nil }
+                })
+                .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder
+    private func screenContent(_ p: Page) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Button { page = nil } label: {
                         Text("‹ Settings")
                             .scaledFont(size: 17, weight: .medium)
-                            .foregroundStyle(Theme.quiet)
+                            .foregroundStyle(Theme.ink)
                             .frame(minHeight: Metrics.touchMin, alignment: .leading)
                             .contentShape(Rectangle())
                     }
@@ -246,18 +263,22 @@ struct SettingsView: View {
     private var lookScreen: some View {
         VStack(alignment: .leading, spacing: 0) {
             title("Look")
-            choices {
-                ForEach([(0, "Automatic"), (1, "Light"), (2, "Dark")], id: \.0) { value, name in
-                    choice(name, appearance == value) { appearance = value; Prefs.appearance = value }
-                }
-            }
-            .padding(.top, 24)
             question("Colors")
             choices {
-                choice("Pistachio", colors != "stone") { colors = "pistachio"; Prefs.colors = "pistachio" }
+                // The stored value stays "pistachio" so 1.0's choice carries over; the set is Plum (GD-17).
+                choice("Plum", colors != "stone") { colors = "pistachio"; Prefs.colors = "pistachio" }
                 choice("Stone", colors == "stone") { colors = "stone"; Prefs.colors = "stone" }
             }
-            line("Stone is warm grey and graphite, as in Scales.")
+            line("Plum and Sunflower, or graphite and warm grey.")
+            question("Find a picture when a post has none")
+            choices {
+                choice("On", stock) { stock = true; Prefs.stockPictures = true }
+                choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
+            }
+            line("Your words stay on your phone.")
+            if sandbox, let last = pictureSummary {
+                line(last)
+            }
         }
     }
 
@@ -270,7 +291,8 @@ struct SettingsView: View {
                 choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
             }
             line("Your words stay on your phone.")
-            if let last = pictureSummary {
+            // What the last look found is for testers, not customers (GD-19).
+            if sandbox, let last = pictureSummary {
                 line(last)
             }
         }
@@ -392,13 +414,22 @@ struct SettingsView: View {
             }
             if !previewOffer {
                 question("Who it's about")
-                card {
-                    TextField("Sam, 4th grade: soccer, band", text: $mailFor, axis: .vertical)
-                        .lineLimit(1...4)
-                        .foregroundStyle(Theme.ink)
-                        .padding(.vertical, 14)
-                        .onChange(of: mailFor) { _, new in Prefs.mailFor = new }
+                ForEach($people) { $person in
+                    personCard($person)
+                        .padding(.top, 10)
                 }
+                Button {
+                    withAnimation(.snappy) { people.append(MailPerson()) }
+                } label: {
+                    Text("Add someone")
+                        .scaledFont(size: 17, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                        .frame(minHeight: Metrics.touchMin)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 6)
+                .padding(.top, 4)
                 line("A newsletter makes posts only for their dates.")
             }
             if let unopened = Inbox.unopenedLine() { line(unopened) }
@@ -543,7 +574,7 @@ struct SettingsView: View {
         Prefs.pickDay = nil
         WidgetFeed.clear()
         Prefs.mailFor = ""
-        mailFor = ""
+        people = [MailPerson()]
         Prefs.inboxAddress = nil
         Prefs.sealingRegistered = false
         Prefs.unopenedMail = 0
@@ -604,6 +635,49 @@ struct SettingsView: View {
             .foregroundStyle(Theme.quiet)
             .padding(.top, 14).padding(.horizontal, 6)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// One person: first name, grade as words, and their teams and activities. Saves as you type.
+    private func personCard(_ person: Binding<MailPerson>) -> some View {
+        card {
+            TextField("First name", text: person.name)
+                .textContentType(.givenName)
+                .foregroundStyle(Theme.ink)
+                .padding(.vertical, 12)
+            hair
+            Menu {
+                Button("No grade") { person.wrappedValue.grade = nil }
+                ForEach(MailPerson.grades, id: \.self) { g in
+                    Button(MailPerson.ordinal(g) + " grade") { person.wrappedValue.grade = g }
+                }
+            } label: {
+                rowLabel("Grade", person.wrappedValue.grade.map { MailPerson.ordinal($0) } ?? "None")
+            }
+            .buttonStyle(.plain)
+            hair
+            TextField("Teams and activities", text: person.activities,
+                      prompt: Text("Teams and activities: boys soccer, band").foregroundStyle(Theme.quiet),
+                      axis: .vertical)
+                .lineLimit(1...4)
+                .foregroundStyle(Theme.ink)
+                .padding(.vertical, 12)
+            if people.count > 1 {
+                hair
+                Button {
+                    let id = person.wrappedValue.id
+                    withAnimation(.snappy) { people.removeAll { $0.id == id } }
+                    Prefs.mailFor = MailPerson.text(people)
+                } label: {
+                    Text("Remove")
+                        .scaledFont(size: 15)
+                        .foregroundStyle(Theme.quiet)
+                        .frame(minHeight: Metrics.touchMin)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .onChange(of: person.wrappedValue) { _, _ in Prefs.mailFor = MailPerson.text(people) }
     }
 
     private func choices<C: View>(@ViewBuilder _ content: () -> C) -> some View {

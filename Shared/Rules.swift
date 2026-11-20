@@ -139,6 +139,66 @@ struct TodayRules {
         all.filter { $0.deletedAt == nil && $0.status == .kept }
             .sorted { $0.updatedAt > $1.updatedAt }
     }
+
+    // MARK: Coming back after time away (GD-15)
+
+    /// Away this many days or more, Today opens with one card saying what came back and what passed.
+    static let awayDays = 3
+
+    /// Whole days from a day key ("2026-11-12") to today. Nil with no day, or one that can't be read.
+    func daysAway(since day: String?, now: Date) -> Int? {
+        guard let day else { return nil }
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3,
+              let then = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return nil }
+        return calendar.dateComponents([.day], from: then, to: calendar.startOfDay(for: now)).day
+    }
+
+    /// The card, when there is one: after `awayDays` or more, if anything came back or any event passed.
+    func awayReport(daysAway: Int?, cameBack: Int, passed: Int) -> AwayReport? {
+        guard let daysAway, daysAway >= Self.awayDays, cameBack + passed > 0 else { return nil }
+        return AwayReport(days: daysAway, cameBack: cameBack, passed: passed)
+    }
+
+    /// "Put the rest off a week": of what came back, the first `keep` stay on Today, and so does anything dated within
+    /// 5 days. The rest waits a week, until 8 AM. Returns what moved, so Undo can put it back.
+    func putOffAWeek(_ cameBack: [Save], keep: Int, now: Date) -> [Save] {
+        let soon = SaveActions(calendar: calendar)
+        var kept = 0
+        var moved: [Save] = []
+        let weekOn = calendar.date(byAdding: .day, value: 7, to: calendar.startOfDay(for: now)) ?? now
+        let start = calendar.date(byAdding: .hour, value: 8, to: weekOn) ?? weekOn
+        for s in cameBack {
+            if let event = s.eventDate, let first = soon.reminders(for: event).first, first <= start {
+                continue
+            }
+            if kept < keep { kept += 1; continue }
+            s.status = .away
+            s.returnDate = start
+            s.seenOn = nil
+            s.updatedAt = now
+            moved.append(s)
+        }
+        return moved
+    }
+}
+
+/// What happened while you were away: how many came back and how many events passed (they moved to Put away).
+struct AwayReport: Equatable {
+    var days: Int
+    var cameBack: Int
+    var passed: Int
+
+    var headline: String { "While you were away" }
+
+    /// "22 came back. 3 events passed; they're in Put away."
+    var line: String {
+        var parts: [String] = []
+        if cameBack > 0 { parts.append("\(cameBack) came back.") }
+        if passed == 1 { parts.append("1 event passed; it's in Put away.") }
+        else if passed > 1 { parts.append("\(passed) events passed; they're in Put away.") }
+        return parts.joined(separator: " ")
+    }
 }
 
 /// What each action does to a save.

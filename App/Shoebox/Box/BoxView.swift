@@ -26,7 +26,7 @@ struct BoxView: View {
     /// Closes the Shoebox (it is a sheet that slides out from behind the box on Today).
     var onClose: () -> Void = {}
     var onBringBack: (Save) -> Void
-    /// "Go through them one at a time": close the Shoebox and bring them out on Today.
+    /// "Go through your Shoebox": close the Shoebox and bring them out on Today.
     var onBrowse: () -> Void = {}
     /// Settings is shown by Today, not by the Shoebox sheet, so it opens the same way every time.
     var onSettings: () -> Void = {}
@@ -163,7 +163,7 @@ struct BoxView: View {
                             plain(
                                 Button(action: onBrowse) {
                                     HStack {
-                                        Text("Go through them one at a time")
+                                        Text("Go through your Shoebox")
                                             .scaledFont(size: 16, weight: .semibold)
                                             .foregroundStyle(Theme.ink)
                                         Spacer()
@@ -286,7 +286,8 @@ struct BoxView: View {
     /// A post row. Swipe left to delete it: it leaves every list at once, stays in backups, and Undo shows for 5 seconds.
     private func listRow(_ s: Save, dim: Bool, dated: Bool = false, quietLine: String? = nil) -> some View {
         plain(row(s, dim: dim, dated: dated, quietLine: quietLine))
-            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            // Delete always needs a tap, as on Today (PLAN rule 3, GD-16).
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                 Button(role: .destructive) {
                     perform(on: s) { actions.letGo($0, now: now); return "Deleted" }
                 } label: {

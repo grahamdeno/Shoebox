@@ -59,6 +59,12 @@ struct OpenedView: View {
                             .tracking(-0.6)
                             .multilineTextAlignment(.center)
                             .textSelection(.enabled)
+                        // The day it is about, right under the headline (GD-9).
+                        if let when = save.whenLine {
+                            Text(when)
+                                .scaledFont(size: 19, weight: .semibold)
+                                .multilineTextAlignment(.center)
+                        }
                         Text(save.byline())
                             .scaledFont(size: 15)
                             .opacity(0.8)
@@ -73,7 +79,7 @@ struct OpenedView: View {
                             .foregroundStyle(Theme.lidInk)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 18).padding(.vertical, 10)
-                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                     }
 
                     if save.fileData != nil {
@@ -84,8 +90,8 @@ struct OpenedView: View {
                                 .lineLimit(1)
                                 .padding(.horizontal, 18)
                                 .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                         }
                         .buttonStyle(GlassPress())
                         // Attached here, not to the whole screen, so it does not compete with the Edit sheet.
@@ -99,8 +105,8 @@ struct OpenedView: View {
                                 .foregroundStyle(Theme.onPhoto)
                                 .padding(.horizontal, 18)
                                 .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                         }
                         .buttonStyle(GlassPress())
                     }
@@ -125,6 +131,16 @@ struct OpenedView: View {
                 .padding(.bottom, 32)
             }
             .scrollIndicators(.hidden)
+            // Pull down from the top to close, as in Photos (GD-10). Close at the top left stays.
+            .onScrollGeometryChange(for: CGFloat.self) { geo in
+                geo.contentOffset.y + geo.contentInsets.top
+            } action: { _, pulled in
+                if pulled < -Metrics.pullToClose, !closing {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    close()
+                }
+            }
+            .accessibilityAction(.escape) { close() }
             .safeAreaInset(edge: .bottom, spacing: 0) { strip }
 
             topWords
@@ -228,8 +244,8 @@ struct OpenedView: View {
                 .frame(minHeight: Metrics.touchMin)
                 // Not .interactive(): interactive glass takes the touch for its own bounce, and the button
                 // then often never gets the tap. That was the Close that pressed but did not close.
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
         }
         .buttonStyle(GlassPress())
     }

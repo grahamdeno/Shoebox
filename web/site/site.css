@@ -255,6 +255,11 @@ form .btn { margin-top: 8px; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
+  /* On a phone: one button, then the video right under it (GD-33). "How it works" is the next section anyway. */
+  .hero .ctas .btn.word, .hero .watch { display: none; }
+  .hero .ctas { margin-top: 22px; }
+  .hero-in { gap: 24px; row-gap: 22px; padding-block: 8px 48px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 56px); }
   .facts { grid-template-columns: 1fr; }
   .stage .phone + .phone { display: none; }
   .phone { --w: 240px; margin: 0 auto; }

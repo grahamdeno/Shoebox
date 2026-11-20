@@ -66,12 +66,15 @@ struct BoxLidHide: ViewModifier {
 /// sheet comes up. It shows only once the sheet moves, in the place where the box's own lid was.
 struct BoxSheetLid: View {
     let pull: BoxPull
+    /// VoiceOver's activate closes the Shoebox, as its label says (GD-24).
+    var onClose: () -> Void = {}
 
     var body: some View {
         BoxLid(extraAngle: -BoxLid.restAngle * Double(pull.progress))
             .opacity(pull.progress > 0.001 ? 1 : 0)
             .accessibilityLabel("Close the Shoebox")
             .accessibilityAddTraits(.isButton)
+            .accessibilityAction { onClose() }
             .accessibilityHidden(pull.progress < 0.98)
     }
 }

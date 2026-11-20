@@ -37,6 +37,13 @@ struct EditSheet: View {
 
     private let hadDate: Bool
     private let dateFloor: Date
+    /// When it comes back. Let my words decide keeps where it is now.
+    @State private var choice: ReturnChoice = .auto
+    @State private var showReturn = false
+    /// Where the post was when Edit opened, so "Let my words decide" puts it back.
+    private let startStatus: SaveStatus
+    private let startReturn: Date?
+    private let startSeen: Date?
 
     init(save: Save, onSaved: @escaping () -> Void, onDelete: @escaping () -> Void) {
         self.save = save
@@ -56,6 +63,9 @@ struct EditSheet: View {
         _startHasTime = State(initialValue: save.eventHasTime)
         _startDate = State(initialValue: save.eventDate ?? tomorrow)
         hadDate = save.eventDate != nil
+        startStatus = save.status
+        startReturn = save.returnDate
+        startSeen = save.seenOn
         dateFloor = Calendar.current.startOfDay(for: min(save.eventDate ?? Clock.now, Clock.now))
     }
 
@@ -63,7 +73,7 @@ struct EditSheet: View {
     private var editsWords: Bool { save.kind == .note || save.kind == .quote }
 
     var body: some View {
-        WritingSurface(leading: "Close", canKeep: true, onLeading: { dismiss() }, onTrailing: keep) {
+        WritingSurface(leading: "Close", onLeading: { dismiss() }) {
             PostPhoto(id: save.id, data: save.imageData, topClear: 100, bottomClear: 330)
         } panel: {
             Text(status)
@@ -94,18 +104,22 @@ struct EditSheet: View {
                 dateRow
             }
 
+            // Bring it back on a day you choose, for a post you already have (GD-7).
+            SurfaceWhen(text: whenText) { showReturn = true }
+
             HStack {
-                // Within the thumb's reach, away from Keep at the top.
+                // Soft and to the left, away from Keep.
                 Button(action: delete) { SurfaceWord(text: "Delete", quiet: true) }
                     .buttonStyle(.plain)
-                Spacer()
-                if hasDate {
-                    Text("Back 5 days before, stays until put away")
-                        .scaledFont(size: 13)
-                        .foregroundStyle(Theme.onPhoto.opacity(0.75))
-                }
+                Spacer(minLength: 0)
+                SurfaceKeep(action: keep)
             }
         }
+        .sheet(isPresented: $showReturn) {
+            ReturnSheet(choice: $choice, autoLine: autoWhen)
+                .presentationDetents([.height(420)])
+        }
+        .onChange(of: choice) { _, c in applyWhen(c) }
         .presentationDetents([.large])
         .presentationBackground(Theme.plumNight)
         .onChange(of: title) { _, _ in changed() }
@@ -142,6 +156,42 @@ struct EditSheet: View {
     private func word(_ text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) { SurfaceWord(text: text) }
             .buttonStyle(.plain)
+    }
+
+    // MARK: When it comes back
+
+    /// What the line says: the day you chose, or where the post is now.
+    private var whenText: String {
+        if choice != .auto { return ReturnLine.text(choice, event: nil, why: "") }
+        return autoWhen
+    }
+
+    private var autoWhen: String {
+        let now = Clock.now
+        if startStatus == .kept { return "Put away" }
+        if startStatus == .away, let r = startReturn, r > now { return ReturnLine.back(r, now: now) }
+        if hasDate, let back = save.returnsLine(now: now) { return back }
+        return "On Today now"
+    }
+
+    /// A day you chose: the post waits in the Shoebox until that morning, then comes out on Today. Its date, if it
+    /// has one, is kept. "Let my words decide" puts it back where it was.
+    private func applyWhen(_ c: ReturnChoice) {
+        guard !deleted, save.deletedAt == nil, save.modelContext != nil else { return }
+        let now = Clock.now
+        if let start = c.start(now: now), start > now {
+            save.status = .away
+            save.returnDate = start
+            save.seenOn = nil
+        } else {
+            save.status = startStatus
+            save.returnDate = startReturn
+            save.seenOn = startSeen
+        }
+        save.updatedAt = now
+        try? context.save()
+        anySaved = true
+        status = "Saved"
     }
 
     // MARK: Saving

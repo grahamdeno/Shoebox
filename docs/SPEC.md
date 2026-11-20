@@ -22,7 +22,8 @@ Full screen, one post per screen. No list, no second sort screen, no tab bar.
 
 - **A post:** the photo fills the whole screen, graded (section 5.3). The words sit low on one Liquid Glass panel: your reason in Sunflower, the headline (30 pt bold, 34 pt with no photo), a short snippet, a "Comes back ..." line for dated posts, and the byline ("You, 2 weeks ago, from Safari").
 - **No photo:** a stock picture is found for it (section 4.1). Until then, or when none is found, Plum lit warm from the top corner with a Sunflower glow.
-- **Dated posts:** one line under the words, "Oct 30 at 4:00 PM. Back Oct 25, Oct 29 and Oct 30."
+- **Dated posts:** the day leads, in Bone, 17 pt semibold: "Thu, Nov 12 · 5:00 PM". Under it, when it shows: "Back Nov 7, then every day until you put it away.", "Here every day until you put it away." inside the 5 days, or "Today." (design evaluation GD-8, Nov 2026).
+- **After time away** (3 days or more, when anything came back or an event passed): one card first, on Plum, before the day's posts. "While you were away", then "22 came back. 3 events passed; they're in Put away." Two words: **Go through them** (the card goes) and, when more came back than the daily limit, **Put the rest off a week** (the limit stays, and so does anything dated within 5 days; the rest waits a week; Undo). Shown once per return (GD-15).
 - **Top left:** "+ New" opens Keep something. On the day's end screen it sits low on the right instead, just above the box, under the right thumb.
 - **Your Shoebox** across the bottom (section 2.2).
 
@@ -53,13 +54,15 @@ Agreed November 4, 2026 (mock: the "Shoebox box: six glass directions" canvas, b
 ### 2.3 The opened post
 
 - The photo fills the screen, darker than on Today (a little over all of it, more behind the words), and stays still while the words scroll over it.
-- **Close** sits top left and **Edit** top right, both words on Liquid Glass.
+- **Close** sits top left and **Edit** top right, both words on Liquid Glass. Pulling down from the top of the words also closes it, as in Photos (GD-10).
+- A dated post shows its day under the headline (GD-9).
 - Your reason, the link, then the full text, each on glass.
 - A glass strip along the bottom: **Next** (same as flick up) and **Put away** (same as pull down). A put away post has one word instead: **Bring back**.
 
 #### Edit
 
-- Opens on the same surface as Keep something (section 2.5): the post itself, with **Close** and **Keep** at the top and one glass panel holding the title (large), your notes, the why, and the return line.
+- Opens on the same surface as Keep something (section 2.5): the post itself, with **Close** at the top and one glass panel holding the title (large), your notes, the why, the date, **When**, and a bottom row with **Delete** at the left and **Keep** at the right.
+- **When** brings a post you already have back on a day you choose (Tomorrow, This weekend, Next week, Pick a day), using the return sheet. It waits in the Shoebox until that morning; its date, if it has one, is kept. Let my words decide puts it back where it was (GD-7).
 - It saves on its own a moment after you stop typing and again when you leave. **Keep** saves, taps a haptic and the line under the title says "Saved".
 - A Date line holds the date it is about: Add a date, or the date with Add a time and Clear date. With a date, it says it comes back 5 days before and stays until put away. New words that name a date are read, unless you cleared one yourself.
 - **Delete** is the last word, bottom left of the panel, in thumb reach. One tap closes the post and shows Undo for 5 seconds. A delete is soft: the post is hidden from every list and stays in backups.
@@ -87,16 +90,17 @@ Agreed November 4, 2026 (mock: the "Shoebox box: six glass directions" canvas, b
 Every screen where you write is the post you are making. What you see while you write is what comes back. Agreed November 2, 2026 (mock: the "Shoebox Keep screen" canvas); it replaces the Scales-style form.
 
 - **The ground is the post.** Its photo, full-bleed and graded as on Today, or Plum lit warm with Sunflower. The same in light and dark, as posts are.
-- **Top:** **Cancel** (**Close** in Edit) at the left and **Keep** at the right, words on Liquid Glass as on the opened post. Keep is quiet until there is something to keep, then Sunflower.
+- **Top:** **Cancel** (**Close** in Edit) at the left, a word on Liquid Glass as on the opened post.
 - **One Liquid Glass panel** holds everything, in this order:
   1. The words, large. One field: "Paste a link or write a note". No screen title; the placeholder says it.
   2. **Why**, one line, shown once there are words. Your why is Sunflower.
-  3. A bottom row: **Photo or file** at the left, the return line at the right.
+  3. **When**, the return line, on its own line: "When  Back Saturday ›".
+  4. A bottom row: **Photo or file** at the left (with **Paste** beside it while nothing is written, no paste prompt), and **Keep** at the right, a Sunflower word in thumb reach with the keyboard up. Keep is quiet until there is something to keep (GD-12, GD-13).
 - **The return line** says when it comes back and changes as you type: "Back tomorrow", "Back Saturday", "Back Nov 9 · 5 days before". Tap it for one small screen of choices as words: Tomorrow, This weekend, Next week, Pick a day; for a dated save also its date, Add a time and Clear. It replaces "Start showing it on" and the paragraph about the why.
 - **Photo or file** opens the standard menu: Photo Library, Take Photo (the system camera), Choose File. A photo becomes the ground and Photo or file becomes **Remove photo**. A file shows as one line in the panel with **Remove**.
 - **The panel rides the keyboard.** With the keyboard down it sits at the bottom in thumb reach. One swipe down closes the screen.
 - **Read on the phone.** After a photo, the phone suggests the words and the why: Vision reads the text in it, Apple Intelligence writes a short title, the details and the why (refused if it holds a number or day word the photo does not), and the date reader finds the date in those words. Suggestions show lighter under one line, "Read from the photo. Tap to change." Typing makes them yours and solid. Keep keeps what is shown; nothing is kept on its own. Nothing leaves the phone for this. Without Apple Intelligence the first line is the title and the next lines the details; a photo with no readable text stays "A photo". A suggested why is used only when most of its words are in the photo, and "not stated" claims, half-read first words and anything that reads like an instruction are dropped. Files and links are read after they are kept, as before (the page's title and picture, a file's text, dates in the words).
-- **The share sheet** is the same surface: the page's picture is the ground, the page's title is the words once read, and your own words go under it ("Add a note").
+- **The share sheet** is the same surface: the page's picture is the ground, the page's title is the words once read and can be changed before keeping (GD-27), and your own words go under it ("Add a note").
 - Several links pasted together become several saves. A link that's already kept isn't kept twice.
 
 ### 2.6 Today's clear
@@ -118,8 +122,9 @@ Settings › How Shoebox works shows the moves again, and the lid line.
 
 Reached from Today and the Box. Laid out like Scales' Settings: a few short groups, each under a small quiet title. The sheet is the same glass as the Shoebox (2.4) over the blurred Today post; the groups are glass cards (a faint Bone fill in dark, a faint Plum Ink fill in light, a 1 pt highlight along the top), no outline. No lid here: the lid appears only where the box is. Each row shows its answer on the right. At most one quiet line under a group. A row opens one small screen: a title, its question, the choices as words.
 
-- **Your day:** Each day (How many: 5, 10 or All, default 10; Remind me: the time or Off), Look (Automatic, Light or Dark; then Colors: Pistachio, the default, or Stone; the share sheet follows both), Pictures (On or Off).
-- **Email** (from the first day, section 9): Your Shoebox address, answered **Shoebox Plus** before buying, **Set up** once bought, **On** with an address. The line under it says the same plainly. The screen has the address and Copy, or a first name and Get address, or, before buying, what Plus does (a newsletter becomes one post per date, sealed so only your phone can read it, bought once and shared with family), the Buy row with the price, "One payment. No subscription." and that email posts read best with Apple Intelligence. Then "Who it's about".
+- **Your day:** Each day (How many: 5, 10 or All, default 10; Remind me: the time or Off), Look (Colors: Plum, the default, or Stone; then Find a picture when a post has none: On or Off; the share sheet follows). Shoebox is Plum, always: there is no light mode (GD-17, GD-21).
+- Each screen goes back with "‹ Settings" or a swipe in from the left edge (GD-18).
+- **Email** (from the first day, section 9): Your Shoebox address, answered **Shoebox Plus** before buying, **Set up** once bought, **On** with an address. The line under it says the same plainly. The screen has the address and Copy, or a first name and Get address, or, before buying, what Plus does (a newsletter becomes one post per date, sealed so only your phone can read it, bought once and shared with family), the Buy row with the price, "One payment. No subscription." and that email posts read best with Apple Intelligence. Then "Who it's about": one card per person (first name, grade as words, teams and activities), **Add someone** and **Remove**. Each card is one line of the same text the newsletter rules read ("Sam, 4th grade: soccer, band"), so 1.0's answer carries over as it was (GD-34).
 - **Back up:** Backups, answered **Automatic**, with one line saying when and where the last copy went. The screen says there is nothing to do (a copy once a day, the last 7 kept), then Back up now (Save a file) and Restore from a backup (Choose a file; only adds, takes any Shoebox 1 or 2 file).
 - **Help and about:** How Shoebox works (each move as a small looping picture, then how your reason sets when a post comes back), Send feedback (mail to support), Support (inmyshoebox.com/support), Privacy (three short lines and the policy), Restore purchases (always), Version.
 - A quiet word below: **Delete everything** (one question, a copy saved first; it also asks the relay to delete your email address and waiting mail, `POST /me/delete`).
@@ -197,6 +202,8 @@ Next: the Core package's richer planner (`Core/Sources/ShoeboxCore/Planner`, rul
 ## 5. Look
 
 ### 5.1 Colors
+
+Shoebox is Plum, always (GD-17, Nov 2026): the app and the share sheet draw only the Dark column. The Light column stays for the website and the widget, which follow the phone.
 
 | Job | Light | Dark |
 |---|---|---|

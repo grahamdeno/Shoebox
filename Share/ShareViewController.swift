@@ -27,11 +27,8 @@ final class ShareViewController: UIViewController {
         model.onClose = { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
         let host = UIHostingController(rootView: ShareSheet(model: model).tint(Theme.accent))
         host.view.backgroundColor = .clear
-        switch Prefs.appearance {
-        case 1: host.overrideUserInterfaceStyle = .light
-        case 2: host.overrideUserInterfaceStyle = .dark
-        default: break
-        }
+        // Shoebox is Plum, always (GD-17).
+        host.overrideUserInterfaceStyle = .dark
         addChild(host)
         view.addSubview(host.view)
         host.view.translatesAutoresizingMaskIntoConstraints = false
@@ -117,6 +114,8 @@ final class ShareModel {
 
     private var preview: Relay.Preview?
     private var pictureData: Data?
+    /// The title as first found, so the page's own title replaces it only if you haven't changed it.
+    private var titleAsFound = ""
 
     init(url: URL?, pageTitle: String?, texts: [String], photos: [Data], comment: String) {
         self.url = url
@@ -129,6 +128,7 @@ final class ShareModel {
         else if !photos.isEmpty { title = photos.count == 1 ? "A photo" : "\(photos.count) photos" }
         else { title = url?.absoluteString ?? "" }
         if let first = photos.first { picture = UIImage(data: first) }
+        titleAsFound = title
     }
 
     /// Reads the page while you type your reason.
@@ -137,7 +137,7 @@ final class ShareModel {
         Task {
             guard let p = await Relay.preview(url) else { return }
             preview = p
-            if let t = p.title, !t.isEmpty { title = t }
+            if let t = p.title, !t.isEmpty, title == titleAsFound { title = t; titleAsFound = t }
             if let s = p.site, !s.isEmpty { site = s }
             if let src = p.image, let u = URL(string: src, relativeTo: url), let d = await Relay.picture(u) {
                 pictureData = d
@@ -173,6 +173,11 @@ final class ShareModel {
             saves = photos.map { Capture.save(photo: $0, note: note, origin: "your photos") }
         } else if !texts.isEmpty {
             saves = Capture.saves(fromText: texts.joined(separator: "\n"), note: note, origin: "a share")
+        }
+        // A title you changed on a shared photo or text is the post's title too (a page's is passed in above).
+        let edited = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if url == nil, saves.count == 1, !edited.isEmpty, title != titleAsFound {
+            saves[0].title = String(edited.prefix(90))
         }
         choice.apply(to: saves, now: Clock.now)
         var added = 0
@@ -226,14 +231,18 @@ struct ShareSheet: View {
 
     /// The same surface as Keep something: what was found is the post, your reason goes under it.
     private var surface: some View {
-        WritingSurface(onLeading: model.onClose, onTrailing: model.keep) {
+        WritingSurface(onLeading: model.onClose) {
             SurfaceGround(picture: model.picture)
         } panel: {
             VStack(alignment: .leading, spacing: 4) {
-                Text(model.title)
+                // The page's title, yours to change before you keep it (GD-27).
+                TextField("Title", text: $model.title,
+                          prompt: Text("Title").foregroundStyle(Theme.onPhoto.opacity(0.45)), axis: .vertical)
                     .scaledFont(size: 24, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
-                    .lineLimit(4)
+                    .lineLimit(1...4)
+                    .submitLabel(.done)
+                    .accessibilityIdentifier("share.title")
                 if !model.site.isEmpty {
                     Text(model.site)
                         .scaledFont(size: 15)
@@ -256,16 +265,12 @@ struct ShareSheet: View {
                     .foregroundStyle(Theme.onPhoto)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            SurfaceWhen(text: ReturnLine.text(model.choice, event: event, why: model.why)) {
+                focused = false; showReturn = true
+            }
             HStack {
-                Spacer()
-                Button { focused = false; showReturn = true } label: {
-                    Text(ReturnLine.text(model.choice, event: event, why: model.why))
-                        .scaledFont(size: 15)
-                        .foregroundStyle(Theme.onPhoto.opacity(0.85))
-                        .frame(minHeight: Metrics.touchMin)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+                SurfaceKeep(enabled: !model.kept) { model.keep() }
             }
         }
         .sheet(isPresented: $showReturn) {

@@ -227,4 +227,10 @@ enum Prefs {
         get { d.stringArray(forKey: "pickIds") ?? [] }
         set { d.set(newValue, forKey: "pickIds") }
     }
+
+    /// The last day Today was opened ("2026-11-19"), so coming back after time away can say what happened (GD-15).
+    static var lastOpenDay: String? {
+        get { d.string(forKey: "lastOpenDay") }
+        set { d.set(newValue, forKey: "lastOpenDay") }
+    }
 }
