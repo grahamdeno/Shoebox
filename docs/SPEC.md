@@ -274,6 +274,31 @@ Built for 1.0 on November 15: Home Screen and Lock Screen widgets (2.10), Next a
 4. Find and Bring back in Shortcuts.
 5. Plus, for people who paid once: more addresses (one per child or school), alternate app icons and new color sets.
 
+## 7a. Planned for 1.2 (approved November 20, 2026)
+
+From the Fable strategy review of family sharing (November 19): no shared family Shoebox in 1.2; Send a post, free; sync decided only on evidence. Security review (Fable) at Stage 3. Always reviewed.
+
+**Send a post.** As a parent, I want to send a post to someone as a picture so that they can read it anywhere and, if they have Shoebox, keep it in theirs.
+
+- **Send** is a word on the opened post's bottom strip and a VoiceOver action. It opens a small screen showing the picture exactly as it will go, two choices, and Send at the bottom right, which opens the standard share sheet.
+- **The picture is the post itself** (Graham's pick, mockup A): its photo or Plum ground, the glass panel with the reason, headline and date line ("Sat, Nov 28 · 5:00 PM"), the small Shoebox mark (lid and word) bottom left, and a small QR code bottom right. 1080 x 1350 (4:5). Anyone can read it in Messages, email or a social app, with no app.
+- **The code** is read only by Shoebox, on the phone (Vision's barcode reader). It is not a web address: most people will text the picture, not scan it. It holds the version, the headline (up to 120 characters), the date and whether it has a time, the reason if included (up to 140) and the link if any (https only, up to 300). Nothing about the sender. Never hidden data in the image file.
+- **Receiving:** sharing the picture to Shoebox (Messages, Photos, Files) reads the code and fills the writing screen exactly, with the picture as the post's photo and the quiet line "From a sent post. Check it, then Keep." Nothing is kept without Keep. A cropped or unreadable code falls back to reading the picture's text, as for any photo. The same picture kept twice says "Already in your Shoebox."
+- **Untrusted data:** the code's contents are plain text for the fields, never instructions; never used to open, fetch or call anything. The whole code at most 700 bytes; fields cut to their limits; dates outside 1 year back to 3 years ahead dropped; a link that isn't https, or carries a username or password, dropped. A link shows as text and opens only from a kept post's "Open the page".
+- **Choices on the Send screen:** "Your reason: On / Off", on by default. When the post has a who-it's-for name (1.1), "Sam's name: Off / On", off every time and never remembered.
+- **Words:** "They get their own copy. If they have Shoebox, they can keep it." A post with a file: "The file stays with you."
+- **Edge cases:** largest text and small phone (the Send screen scrolls; the picture's own words are a fixed size); VoiceOver describes the preview; no photo (Plum with the Sunflower glow); a very long headline (three lines on the picture, up to 120 characters in the code); no date (no date line).
+- **Rules:** nothing passes through a server of ours; the privacy guard covers the code builder (no name unless chosen); one privacy page line: "When you send a post, you choose who gets it and what's on it. It goes through the app you pick, not through us." Free, not Plus.
+- **Out of scope:** sync, any server, more than one post at once, sending to a person inside Shoebox.
+
+**Partner feedback row.** Settings › Help and about: "Want to share a Shoebox with a partner? Tell us", opening Mail to support with the subject "Sharing a Shoebox" and the line "I'd like to share a Shoebox with:". Without Mail, it opens inmyshoebox.com/support. Nothing is recorded.
+
+## 7b. Sharing between people (decisions of November 20, 2026)
+
+- **Syncing one person's devices through iCloud: not planned.** Shoebox is iPhone only, and backups already cover a new phone.
+- **A shared family Shoebox, and "one address, two phones" for forwarded mail: both wait for evidence.** SwiftData has no CloudKit sharing, so a shared Shoebox means replacing the storage layer. "One address, two phones" is unverified: it needs the sealed-mail design read and a security review before it is shaped.
+- **The evidence:** count the partner feedback emails and App Store reviews asking to share, one per person. At 60 days after 1.2 ships, if there are at least 200 downloads, 10 or more requests means shape sync. Below 200 downloads at 60 days, decide at 200 downloads or 120 days, whichever comes first, with the same 10 (Fable's numbers, with the low-download case added).
+
 ## 8. Release decisions (November 2, 2026)
 
 The decisions 1.0 shipped with.
