@@ -190,6 +190,12 @@ enum Prefs {
         set { d.set(newValue, forKey: "dailyMinute") }
     }
 
+    /// The "Want a few each morning?" question is asked once, after the first real save (SPEC 7c story 6).
+    static var askedNotifications: Bool {
+        get { d.bool(forKey: "askedNotifications") }
+        set { d.set(newValue, forKey: "askedNotifications") }
+    }
+
     static var notificationsOn: Bool {
         get { d.bool(forKey: "notificationsOn") }
         set { d.set(newValue, forKey: "notificationsOn") }

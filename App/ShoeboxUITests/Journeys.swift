@@ -8,41 +8,29 @@ final class Journeys: XCTestCase {
         continueAfterFailure = true
     }
 
-    // J1. First launch: four screens, then Today.
+    // J1. First launch: two screens. The promise and Start, then Today with the welcome post (SPEC 7c story 6).
     func test01_FirstLaunch() {
         let a = Audit("J1-first-launch")
         defer { a.finish() }
-        a.launch(["-screen", "welcome"])
+        a.launch(["-screen", "welcome", "-dataset", "empty"])
         a.shot("welcome")
         a.accessibility("welcome")
         a.labels("welcome")
         a.check("welcome says the promise", a.text(containing: "It comes back to you").exists, severity: 2)
-        a.tap("Start", a.app.buttons["Start"])
-        a.pause(0.8)
-        a.shot("save-from-anywhere")
-        a.accessibility("save-from-anywhere")
+        a.check("welcome says what Shoebox is for", a.text(containing: "a few come out of the box").exists, severity: 2)
         // 1.0.1 item A: the email address is never offered in first run.
         a.check("first run never offers an email address", !a.app.buttons["Get my address"].exists
                 && !a.text(containing: "Or forward email").exists, severity: 3)
-        a.tap("Next", a.app.buttons["Next"])
-        a.pause(0.8)
-        a.shot("when-they-come-out")
-        a.accessibility("when-they-come-out")
-        // Not now: the notification question is the system's, and it is a person's own choice.
-        a.tap("Not now", a.app.buttons["Not now"])
-        a.pause(1)
-        a.shot("three-moves")
-        a.accessibility("three-moves")
-        a.labels("three-moves")
-        a.pause(3)
-        a.shot("three-moves-later", note: "the looping picture a few seconds on")
-        a.tap("Try it", a.app.buttons["Try it"])
+        a.check("first run asks nothing about notifications", !a.app.buttons["Turn on"].exists
+                && !a.app.buttons["Not now"].exists, severity: 3)
+        a.tap("Start", a.app.buttons["Start"])
         a.pause(1.5)
         a.shot("today-after-onboarding")
+        a.check("the second screen is Today with the welcome post", a.text(containing: "Pull me down to put me away").waitForExistence(timeout: 3), severity: 3)
+        a.check("first run is two screens: no Next, Skip or Try it", !a.app.buttons["Next"].exists
+                && !a.app.buttons["Skip"].exists && !a.app.buttons["Try it"].exists, severity: 3)
+        a.check("still no notification question before a first save", !a.text(containing: "Want a few each morning?").exists, severity: 3)
         a.expect("Today shows + New", a.app.buttons["Keep something new"])
-        a.expect("Today shows the box", a.app.buttons["today.box"])
-        a.check("the box says what it holds", a.app.buttons["today.box"].label.contains("in your Shoebox"), severity: 2,
-                detail: a.app.buttons["today.box"].label)
     }
 
     // J1b. Nothing kept yet: the welcome post teaches the moves once, then is gone (SPEC 2.6, 1.0.1 item C).
@@ -179,15 +167,17 @@ final class Journeys: XCTestCase {
             a.app.typeText(" (audit)")
             a.shot("edit-typing", note: "the panel rides the keyboard")
         }
-        a.tap("Keep", a.app.buttons["Keep"])
+        a.check("Edit has no Close at the top", !a.app.buttons["Close"].exists || a.app.buttons["edit.done"].exists, severity: 2)
+        a.check("Edit labels the lines It's on and Show me", a.any(containing: "Show me").exists, severity: 3)
+        a.check("Edit offers Change photo", a.app.buttons["Change photo"].exists || a.app.buttons["edit.photo"].exists, severity: 3)
+        a.tap("Done", a.app.buttons["Done"])
         a.pause(1)
-        a.shot("after-keep")
+        a.shot("after-done")
         a.check("the edit shows on the post", a.any(containing: "(audit)").exists, severity: 3)
 
         // Delete: the last word of Edit, soft, with Undo.
         a.tap("Edit again", a.app.buttons["Edit"])
         a.pause(1)
-        a.app.swipeUp()
         a.shot("edit-bottom")
         a.tap("Delete", a.app.buttons["Delete"])
         a.pause(1)
@@ -222,7 +212,8 @@ final class Journeys: XCTestCase {
         a.pause(0.6)
         a.shot("new-filled", note: "the return line should read the day from the Why")
         a.labels("new-filled")
-        a.check("the return line reads Friday from the Why", a.any(containing: "Back Thursday").exists || a.button(startingWith: "Back").label.contains("Thursday"), severity: 3)
+        a.check("the Show me line reads Thursday from the Why", a.app.buttons["write.when"].label.contains("Thursday"), severity: 3,
+                detail: a.app.buttons["write.when"].label)
         a.tap("Photo or file", a.button(startingWith: "Photo"), severity: 2)
         a.pause(0.8)
         a.shot("photo-or-file-menu")
@@ -353,6 +344,61 @@ final class Journeys: XCTestCase {
             a.shot("going-through")
             a.labels("going-through")
             a.check("going through shows a post", a.app.buttons["Keep something new"].exists, severity: 3)
+        }
+    }
+
+    // J4b. The notification question: asked once, after the first real save, never at first run (SPEC 7c story 6).
+    func test04b_NotificationAskAfterFirstSave() {
+        let a = Audit("J4b-notification-ask")
+        defer { a.finish() }
+        a.launch()
+        func keepNote(_ words: String) {
+            a.tap("+ New", a.app.buttons["Keep something new"], severity: 4)
+            a.pause(1)
+            let field = a.field("write.words", "What to keep", "Paste a link or write a note")
+            if a.expect("the words field is there", field) { field.tap(); a.app.typeText(words) }
+            a.tap("Keep", a.app.buttons["Keep"], severity: 4)
+            a.pause(1.5)
+        }
+        keepNote("Buy a birthday card")
+        a.shot("first-save-ask")
+        a.accessibility("first-save-ask")
+        a.check("the first save says what happened", a.text(containing: "Kept.").exists, severity: 3)
+        a.check("then asks about a few each morning", a.text(containing: "Want a few each morning?").waitForExistence(timeout: 3), severity: 4)
+        a.check("with the promise of nothing else", a.text(containing: "Nothing else.").exists, severity: 3)
+        a.check("and offers Not now and Turn on", a.app.buttons["Not now"].exists && a.app.buttons["Turn on"].exists, severity: 3)
+        a.tap("Not now", a.app.buttons["Not now"])
+        a.pause(1)
+        keepNote("Renew the library card")
+        a.shot("second-save-no-ask")
+        a.check("a second save does not ask again", !a.text(containing: "Want a few each morning?").exists, severity: 4)
+    }
+
+    // J3b. Change photo: Remove photo leaves the post with no photo (SPEC 7c story 7).
+    func test03b_ChangePhotoRemove() {
+        let a = Audit("J3b-change-photo")
+        defer { a.finish() }
+        a.launch(["-screen", "opened"])
+        a.pause(1)
+        a.tap("Edit", a.app.buttons["Edit"])
+        a.pause(1)
+        a.tap("Change photo", a.app.buttons["edit.photo"], severity: 3)
+        a.pause(0.6)
+        a.shot("change-photo-menu")
+        a.check("the menu offers Photo Library", a.app.buttons["Photo Library"].exists, severity: 3)
+        if a.app.buttons["Remove photo"].exists {
+            a.tap("Remove photo", a.app.buttons["Remove photo"])
+            a.pause(0.8)
+            a.shot("photo-removed")
+            a.check("the panel says Saved under Done", a.app.staticTexts["edit.saved"].exists, severity: 3)
+            a.tap("Done", a.app.buttons["Done"])
+            a.pause(1)
+            a.tap("Edit", a.app.buttons["Edit"])
+            a.pause(1)
+            a.tap("Change photo", a.app.buttons["edit.photo"], severity: 3)
+            a.check("with the photo gone the menu has no Remove photo", !a.app.buttons["Remove photo"].exists, severity: 3)
+        } else {
+            a.check("the opened sample post has a photo to remove", false, severity: 2)
         }
     }
 }

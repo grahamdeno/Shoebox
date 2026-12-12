@@ -30,6 +30,8 @@ struct ShoeboxApp: App {
             // `-dataset empty`: nothing kept yet, for the welcome post (1.0.1 item C). It shows again every demo launch.
             if (UserDefaults.standard.string(forKey: "dataset") ?? "") != "empty" { SampleData.seed(opened.mainContext) }
             Prefs.welcomeSeen = false
+            // The notification question is asked once after the first save; each demo launch starts before it.
+            Prefs.askedNotifications = false
             // Each demo launch is its own first open of the day, so the away card (GD-15) never stands in front of a
             // screenshot or the time replay's days. `-awayDays N` shows it, as after N days away.
             let awayDays = UserDefaults.standard.integer(forKey: "awayDays")

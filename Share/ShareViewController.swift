@@ -194,6 +194,8 @@ final class ShareModel {
         // The app's own return-line words, days and months capitalized: "Kept. Back Saturday." (1.0.1 item D)
         keptLabel = added == 0 ? "Already in your Shoebox." : "Kept. " + (saves.first.map { ReturnLine.kept($0) } ?? "On Today now") + "."
         withAnimation(.snappy) { kept = true }
+        // The success haptic: the share sheet is the one place Keep happens outside the app's own screen.
+        if added > 0 { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         Task {
             try? await Task.sleep(for: .seconds(1.2))
             onClose()
@@ -227,7 +229,8 @@ struct ShareSheet: View {
         .environment(\.colorScheme, .dark)
     }
 
-    private var event: Date? { DateReader.read(model.title, created: Clock.now)?.event }
+    private var reading: DateReading? { DateReader.read(model.title, created: Clock.now) }
+    private var event: Date? { reading?.event }
 
     /// The same surface as Keep something: what was found is the post, your reason goes under it.
     private var surface: some View {
@@ -265,7 +268,10 @@ struct ShareSheet: View {
                     .foregroundStyle(Theme.onPhoto)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            SurfaceWhen(text: ReturnLine.text(model.choice, event: event, why: model.why)) {
+            if let reading {
+                SurfaceIsOn(text: ReturnLine.isOn(reading.event, hasTime: reading.hasTime))
+            }
+            SurfaceWhen(text: ReturnLine.showMe(model.choice, event: event, why: model.why)) {
                 focused = false; showReturn = true
             }
             HStack {
@@ -274,7 +280,9 @@ struct ShareSheet: View {
             }
         }
         .sheet(isPresented: $showReturn) {
-            ReturnSheet(choice: $model.choice, autoLine: ReturnLine.text(.auto, event: event, why: model.why))
+            ReturnSheet(choice: $model.choice,
+                        current: model.choice.effective(event: event, why: model.why),
+                        event: event, eventHasTime: reading?.hasTime ?? false)
                 .presentationDetents([.height(420)])
         }
     }
