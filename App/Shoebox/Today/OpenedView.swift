@@ -44,6 +44,48 @@ struct OpenedView: View {
         return out
     }
 
+    /// The header, left aligned, in Today's order (SPEC 7c story 6): for whom, the reason in Sunflower (words, never a
+    /// filled shape), the headline, the date line, when you'll see it again, the source.
+    private var header: some View {
+        let now = Clock.now
+        return VStack(alignment: .leading, spacing: 8) {
+            if !save.forWhom.isEmpty {
+                Text(save.forWhom)
+                    .scaledFont(size: 15, weight: .semibold)
+                    .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
+                    .accessibilityLabel("For \(save.forWhom)")
+            }
+            if !save.note.isEmpty {
+                Text(save.note)
+                    .scaledFont(size: 19, weight: .semibold)
+                    .foregroundStyle(Theme.sunflower)
+                    .accessibilityIdentifier("opened.reason")
+            }
+            Text(save.headline)
+                .scaledFont(size: 34, weight: .bold)
+                .tracking(-0.6)
+                .foregroundStyle(Theme.onPhoto)
+                .textSelection(.enabled)
+            // The day it is about, right under the headline (GD-9).
+            if let when = save.panelDateLine(now: now) {
+                Text(when)
+                    .scaledFont(size: 19, weight: .semibold)
+                    .foregroundStyle(Theme.onPhoto)
+            }
+            if let again = ReturnLine.seeAgain(save, now: now) {
+                Text(again)
+                    .scaledFont(size: 17)
+                    .foregroundStyle(Theme.onPhoto.opacity(0.9))
+                    .accessibilityIdentifier("opened.again")
+            }
+            Text(save.panelSource(now: now))
+                .scaledFont(size: 15)
+                .foregroundStyle(Theme.onPhoto.opacity(0.8))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .shadow(color: Theme.shade.opacity(0.35), radius: 12, y: 2)
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             backdrop
@@ -53,40 +95,8 @@ struct OpenedView: View {
                     // The photo shows through first; the words sit low, like a poster.
                     Color.clear.frame(height: save.imageData == nil ? 120 : 330)
 
-                    VStack(spacing: 8) {
-                        if !save.forWhom.isEmpty {
-                            Text(save.forWhom)
-                                .scaledFont(size: 15, weight: .semibold)
-                                .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
-                                .accessibilityLabel("For \(save.forWhom)")
-                        }
-                        Text(save.headline)
-                            .scaledFont(size: 34, weight: .bold)
-                            .tracking(-0.6)
-                            .multilineTextAlignment(.center)
-                            .textSelection(.enabled)
-                        // The day it is about, right under the headline (GD-9).
-                        if let when = save.whenLine {
-                            Text(when)
-                                .scaledFont(size: 19, weight: .semibold)
-                                .multilineTextAlignment(.center)
-                        }
-                        Text(save.byline())
-                            .scaledFont(size: 15)
-                            .opacity(0.8)
-                    }
-                    .foregroundStyle(Theme.onPhoto)
-                    .shadow(color: Theme.shade.opacity(0.35), radius: 12, y: 2)
-                    .padding(.horizontal, 12)
-
-                    if !save.note.isEmpty {
-                        Text(save.note)
-                            .scaledFont(size: 17, weight: .semibold)
-                            .foregroundStyle(Theme.lidInk)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 18).padding(.vertical, 10)
-                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
-                    }
+                    header
+                        .padding(.horizontal, 12)
 
                     if save.fileData != nil {
                         Button { previewFile = FileKeeper.tempURL(for: save) } label: {

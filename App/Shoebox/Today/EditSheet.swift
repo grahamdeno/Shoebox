@@ -1,10 +1,11 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
 import UIKit
 
 /// Change a post, on the post itself (the Keep screen's surface). Everything saves on its own a moment after you stop typing
-/// and again the moment you leave, so nothing is lost. Keep is the sure way out: it saves, taps a haptic and
-/// the post shows "Saved". Delete is the last word, at the bottom left, within the thumb's reach.
+/// and again the moment you leave, so nothing is lost. Done is the one way out (SPEC 7c story 7): it saves, and the
+/// word "Saved" sits under it. Change photo is at the bottom left of the panel; Delete is the last word, under it.
 struct EditSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +23,8 @@ struct EditSheet: View {
     @State private var hasDate: Bool
     @State private var hasTime: Bool
     @State private var date: Date
-    @State private var status = "Changes save as you go."
+    /// "Saved" shows under Done once something is written; empty before that.
+    @State private var status = ""
     @State private var anySaved = false
     @State private var deleted = false
     @State private var pending: Task<Void, Never>?
@@ -40,6 +42,12 @@ struct EditSheet: View {
     /// When it comes back. Let my words decide keeps where it is now.
     @State private var choice: ReturnChoice = .auto
     @State private var showReturn = false
+    @State private var editingDate = false
+    /// Changes when the photo does, so the ground redraws.
+    @State private var photoID: UUID
+    @State private var showPhotos = false
+    @State private var showCamera = false
+    @State private var photoItem: PhotosPickerItem?
     /// Where the post was when Edit opened, so "Let my words decide" puts it back.
     private let startStatus: SaveStatus
     private let startReturn: Date?
@@ -49,6 +57,7 @@ struct EditSheet: View {
         self.save = save
         self.onSaved = onSaved
         self.onDelete = onDelete
+        _photoID = State(initialValue: save.id)
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: Clock.now)) ?? Clock.now
         _title = State(initialValue: save.title)
         _note = State(initialValue: save.note)
@@ -73,13 +82,9 @@ struct EditSheet: View {
     private var editsWords: Bool { save.kind == .note || save.kind == .quote }
 
     var body: some View {
-        WritingSurface(leading: "Close", onLeading: { dismiss() }) {
-            PostPhoto(id: save.id, data: save.imageData, topClear: 100, bottomClear: 330)
+        WritingSurface(leading: nil, onLeading: {}) {
+            PostPhoto(id: photoID, data: save.imageData, topClear: 100, bottomClear: 330)
         } panel: {
-            Text(status)
-                .scaledFont(size: 13, weight: status == "Saved" ? .semibold : .regular)
-                .foregroundStyle(status == "Saved" ? Theme.sunflower : Theme.onPhoto.opacity(0.75))
-
             TextField("Title", text: $title,
                       prompt: Text("Title").foregroundStyle(Theme.onPhoto.opacity(0.45)), axis: .vertical)
                 .scaledFont(size: 24, weight: .semibold)
@@ -100,28 +105,54 @@ struct EditSheet: View {
                           prompt: Text("Optional. Before the trip").foregroundStyle(Theme.onPhoto.opacity(0.4)))
             }
 
-            SurfaceLine(label: "Date", tint: Theme.onPhoto) {
+            SurfaceLine(label: WritingWords.isOn, tint: Theme.onPhoto) {
                 dateRow
             }
 
             // Bring it back on a day you choose, for a post you already have (GD-7).
             SurfaceWhen(text: whenText) { showReturn = true }
 
-            HStack {
-                // Soft and to the left, away from Keep.
-                Button(action: delete) { SurfaceWord(text: "Delete", quiet: true) }
-                    .buttonStyle(.plain)
+            HStack(alignment: .top, spacing: 18) {
+                changePhoto
                 Spacer(minLength: 0)
-                SurfaceKeep(action: keep)
+                VStack(alignment: .trailing, spacing: 4) {
+                    SurfaceKeep(text: WritingWords.done, identifier: "edit.done", action: done)
+                    Text(status)
+                        .scaledFont(size: 13, weight: .semibold)
+                        .foregroundStyle(Theme.sunflower)
+                        .opacity(status.isEmpty ? 0 : 1)
+                        .accessibilityIdentifier("edit.saved")
+                }
             }
+        } footer: {
+            // The quiet last word, soft and under the panel, away from Done. The host shows Undo.
+            HStack {
+                Button(action: delete) { SurfaceWord(text: "Delete", quiet: true).frame(minHeight: Metrics.touchMin) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("edit.delete")
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 8)
+            .padding(.bottom, 4)
         }
         .sheet(isPresented: $showReturn) {
-            ReturnSheet(choice: $choice, autoLine: autoWhen)
-                .presentationDetents([.height(420)])
+            ReturnSheet(choice: $choice, current: currentChoice, event: eventForChoices, eventHasTime: hasTime)
+                .presentationDetents([.height(460)])
         }
         .onChange(of: choice) { _, c in applyWhen(c) }
         .presentationDetents([.large])
         .presentationBackground(Theme.plumNight)
+        .photosPicker(isPresented: $showPhotos, selection: $photoItem, matching: .images)
+        .onChange(of: photoItem) { _, item in
+            Task {
+                guard let data = try? await item?.loadTransferable(type: Data.self) else { return }
+                setPhoto(data)
+            }
+        }
+        .fullScreenCover(isPresented: $showCamera) {
+            SystemCamera { data in setPhoto(data) }
+                .ignoresSafeArea()
+        }
         .onChange(of: title) { _, _ in changed() }
         .onChange(of: note) { _, _ in changed() }
         .onChange(of: words) { _, _ in changed() }
@@ -136,50 +167,118 @@ struct EditSheet: View {
         }
     }
 
+    // MARK: Change photo
+
+    private var hasPhoto: Bool { save.imageData != nil }
+
+    /// Bottom left of the panel: a quiet word that opens Photo Library, Take Photo, Remove photo (SPEC 7c story 7).
+    private var changePhoto: some View {
+        Menu {
+            Button("Photo Library") { showPhotos = true }
+            if SystemCamera.isAvailable {
+                Button("Take Photo") { showCamera = true }
+            }
+            if hasPhoto {
+                Button("Remove photo", role: .destructive) { removePhoto() }
+            }
+        } label: {
+            SurfaceWord(text: WritingWords.changePhoto).frame(minHeight: Metrics.touchMin)
+        }
+        .accessibilityIdentifier("edit.photo")
+    }
+
+    private func setPhoto(_ data: Data) {
+        guard !deleted, save.deletedAt == nil, save.modelContext != nil else { return }
+        save.imageData = Relay.thumbnail(data, maxWidth: 1600) ?? data
+        save.imageURL = nil
+        save.enrichedAt = Clock.now
+        wrotePhoto()
+    }
+
+    private func removePhoto() {
+        guard !deleted, save.deletedAt == nil, save.modelContext != nil else { return }
+        save.imageData = nil
+        save.imageURL = nil
+        wrotePhoto()
+    }
+
+    private func wrotePhoto() {
+        photoID = UUID()
+        save.updatedAt = Clock.now
+        try? context.save()
+        anySaved = true
+        status = "Saved"
+    }
+
+    // MARK: It's on
+
+    /// "Sat, Nov 28 · 5:00 PM" as the value; a tap opens the date and time to change, and Clear date takes it off.
     private var dateRow: some View {
         VStack(alignment: .leading, spacing: 2) {
             if hasDate {
-                DatePicker("", selection: $date, in: dateFloor..., displayedComponents: hasTime ? [.date, .hourAndMinute] : [.date])
-                    .labelsHidden()
-                    .datePickerStyle(.compact)
-                    .tint(Theme.sunflower)
-                HStack(spacing: 22) {
-                    word(hasTime ? "No time" : "Add a time") { hasTime.toggle() }
-                    word("Clear date") { hasDate = false; hasTime = false }
+                Button { withAnimation(.snappy) { editingDate.toggle() } } label: {
+                    Text(ReturnLine.isOn(date, hasTime: hasTime))
+                        .frame(maxWidth: .infinity, minHeight: Metrics.touchMin, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(WritingWords.isOn): \(ReturnLine.isOn(date, hasTime: hasTime))")
+                .accessibilityIdentifier("edit.ison")
+                if editingDate {
+                    DatePicker("", selection: $date, in: dateFloor..., displayedComponents: hasTime ? [.date, .hourAndMinute] : [.date])
+                        .labelsHidden()
+                        .datePickerStyle(.compact)
+                        .tint(Theme.sunflower)
+                    HStack(spacing: 22) {
+                        word(hasTime ? "No time" : "Add a time") { hasTime.toggle() }
+                        word("Clear date") { hasDate = false; hasTime = false; editingDate = false }
+                    }
                 }
             } else {
-                word("Add a date") { hasDate = true }
+                word("Add a date") { hasDate = true; editingDate = true }
             }
         }
     }
 
     private func word(_ text: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { SurfaceWord(text: text) }
+        Button(action: action) { SurfaceWord(text: text).frame(minHeight: Metrics.touchMin) }
             .buttonStyle(.plain)
     }
 
-    // MARK: When it comes back
+    // MARK: Show me
 
-    /// What the line says: the day you chose, or where the post is now.
+    /// The post's own date while you edit it, for the choices that count from it (nil when it has none).
+    private var eventForChoices: Date? {
+        hasDate ? (hasTime ? date : Calendar.current.startOfDay(for: date)) : nil
+    }
+
+    /// The value on the Show me line: the choice you made, or where the post is now.
     private var whenText: String {
-        if choice != .auto { return ReturnLine.text(choice, event: nil, why: "") }
-        return autoWhen
-    }
-
-    private var autoWhen: String {
         let now = Clock.now
+        if choice != .auto { return ReturnLine.showMe(choice, event: eventForChoices, why: note, now: now) }
         if startStatus == .kept { return "Put away" }
-        if startStatus == .away, let r = startReturn, r > now { return ReturnLine.back(r, now: now) }
-        if hasDate, let back = save.returnsLine(now: now) { return back }
-        return "On Today now"
+        if startStatus == .away, let r = startReturn, r > now { return ReturnLine.dayName(r, now: now) }
+        return ReturnLine.showMe(.auto, event: eventForChoices, why: note, now: now)
     }
 
-    /// A day you chose: the post waits in the Shoebox until that morning, then comes out on Today. Its date, if it
-    /// has one, is kept. "Let my words decide" puts it back where it was.
+    /// The choice in force, for the sheet to show in Sunflower.
+    private var currentChoice: ReturnChoice {
+        let now = Clock.now
+        if choice != .auto { return choice }
+        if startStatus == .away, let r = startReturn, r > now { return .day(r) }
+        return ReturnChoice.auto.effective(event: eventForChoices, why: note, now: now)
+    }
+
+    /// A choice: the post waits in the Shoebox until that morning (or is on Today now), and its date, if it has one,
+    /// is kept. Automatic puts it back where it was when Edit opened.
     private func applyWhen(_ c: ReturnChoice) {
         guard !deleted, save.deletedAt == nil, save.modelContext != nil else { return }
         let now = Clock.now
-        if let start = c.start(now: now), start > now {
+        if c == .today {
+            save.status = .today
+            save.returnDate = nil
+            save.seenOn = nil
+        } else if let start = c.start(now: now, event: eventForChoices), start > now {
             save.status = .away
             save.returnDate = start
             save.seenOn = nil
@@ -198,7 +297,7 @@ struct EditSheet: View {
 
     /// Something changed: save it a moment after typing stops.
     private func changed() {
-        status = "Changes save as you go."
+        status = ""
         pending?.cancel()
         pending = Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))
@@ -254,8 +353,8 @@ struct EditSheet: View {
         }
     }
 
-    /// The sure way out: saved, a tap you can feel, and the post says "Saved".
-    private func keep() {
+    /// The one way out: saved, and gone back to the post.
+    private func done() {
         guard !deleted else { return }
         pending?.cancel()
         commit()

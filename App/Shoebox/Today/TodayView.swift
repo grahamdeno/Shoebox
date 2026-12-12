@@ -33,6 +33,10 @@ struct TodayView: View {
     @State private var showSettings = false
     @State private var showAdd = false
     @State private var opened: OpenedPost?
+    /// The first real save in the app asks once about a morning notification (`FirstKeptAsk`).
+    @State private var askKept: String?
+    /// The post zooms open from its panel and back (SPEC 7c story 6).
+    @Namespace private var zoom
     /// Edit, from the press-and-hold menu or the VoiceOver action, without opening the post first (SPEC 7c story 3).
     @State private var editing: OpenedPost?
     @State private var toast: Toast?
@@ -251,6 +255,10 @@ struct TodayView: View {
                 onBringBack: { opened = nil; bringBack(save) },
                 onDelete: { opened = nil; deleteSave(save) }
             )
+            .navigationTransition(.zoom(sourceID: save.id, in: zoom))
+        }
+        .sheet(isPresented: Binding(get: { askKept != nil }, set: { if !$0 { askKept = nil } })) {
+            FirstKeptAskSheet(kept: askKept ?? "Kept.")
         }
         .sheet(item: $editing) { item in
             EditSheet(save: item.save, onSaved: { WidgetFeed.update(context) },
@@ -343,6 +351,7 @@ struct TodayView: View {
     /// A full-screen post. Square while it rests, rounded while it moves, like a card lifted off the stack.
     private func card(_ save: Save, _ geo: GeometryProxy) -> some View {
         PostCard(save: save, now: now, insets: geo.safeAreaInsets, bottomRoom: Self.postRoom)
+            .matchedTransitionSource(id: save.id, in: zoom)
             .ignoresSafeArea()
             .clipShape(RoundedRectangle(cornerRadius: moving ? 44 : 0, style: .continuous))
             .ignoresSafeArea()
@@ -844,6 +853,7 @@ struct TodayView: View {
     private func showKept(_ saves: [Save]) {
         guard let first = saves.first else { return }
         refreshPick()
+        if FirstKeptAsk.claim() { askKept = "Kept. " + ReturnLine.kept(first, now: now) + "." }
         show(Toast(text: "Kept. " + ReturnLine.kept(first, now: now), undo: {
             for s in saves { context.delete(s) }
             try? context.save()

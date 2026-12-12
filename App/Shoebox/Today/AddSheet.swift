@@ -82,6 +82,9 @@ struct AddSheet: View {
                     .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
             }
 
+            if let reading = dateReading {
+                SurfaceIsOn(text: ReturnLine.isOn(reading.event, hasTime: reading.hasTime))
+            }
             SurfaceWhen(text: returnText) { focused = false; whyFocused = false; showReturn = true }
 
             HStack(spacing: 18) {
@@ -93,8 +96,11 @@ struct AddSheet: View {
                         Task { @MainActor in text = first; error = "" }
                     }
                     .labelStyle(.titleOnly)
-                    .buttonBorderShape(.roundedRectangle(radius: Metrics.wordRadius))
-                    .tint(Theme.onPhoto.opacity(0.22))
+                    // A plain word like the others: the system button without its capsule (SPEC 7c story 9).
+                    .tint(.clear)
+                    .foregroundStyle(Theme.onPhoto)
+                    .scaledFont(size: 17, weight: .medium)
+                    .frame(minHeight: Metrics.touchMin)
                     .accessibilityIdentifier("write.paste")
                 }
                 Spacer(minLength: 0)
@@ -124,7 +130,9 @@ struct AddSheet: View {
                 .ignoresSafeArea()
         }
         .sheet(isPresented: $showReturn) {
-            ReturnSheet(choice: $choice, autoLine: ReturnLine.text(.auto, event: event, why: why))
+            ReturnSheet(choice: $choice,
+                        current: choice.effective(event: event, why: why),
+                        event: event, eventHasTime: dateReading?.hasTime ?? false)
                 .presentationDetents([.height(420)])
         }
     }
@@ -150,15 +158,17 @@ struct AddSheet: View {
     }
 
     private var returnText: String {
-        ReturnLine.text(choice, event: event, why: why)
+        ReturnLine.showMe(choice, event: event, why: why)
     }
 
-    /// The date the words are about, so the line can say when it comes back.
-    private var event: Date? {
+    /// The date the words are about, so the lines can say what it is on and when it comes back.
+    private var dateReading: DateReading? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return nil }
-        return DateReader.read(t, created: Clock.now)?.event
+        return DateReader.read(t, created: Clock.now)
     }
+
+    private var event: Date? { dateReading?.event }
 
     // MARK: Suggestions from a photo
 

@@ -1,44 +1,21 @@
-import SwiftData
-import SwiftUI
-
-/// First run. One idea per screen, one clear choice, the bar across the bottom.
-/// 1 Welcome (and what came over from Shoebox 1) · 2 Save from anywhere · 3 When it comes out · 4 The three moves.
+/// First run is two screens (SPEC 7c story 6). The first is this one: the icon, the promise, Start. The second is Today
+/// itself, with the welcome post that teaches the moves by doing them. Nothing else is asked here: the notification
+/// question comes after the first real save (`FirstKeptAsk`).
 struct Onboarding: View {
     @Environment(\.modelContext) private var context
     var onFinish: () -> Void
 
-    @State private var step = 0
     @State private var report = Prefs.importReport
-    @State private var time = DailyTime.date(fromMinute: Prefs.dailyMinute)
 
     var body: some View {
         ZStack {
             Theme.ground.ignoresSafeArea()
-            switch step {
-            case 0: welcome
-            case 1: saveFromAnywhere
-            case 2: whenItComesOut
-            default: ThreeMoves(button: "Try it", onDone: finish)
-            }
-        }
-        .animation(.snappy, value: step)
-        .onAppear {
-            #if DEBUG
-            switch UserDefaults.standard.string(forKey: "screen") {
-            case "share": step = 1
-            case "time": step = 2
-            case "learn": step = 3
-            default: break
-            }
-            #endif
+            welcome
         }
         .task { if report == nil { report = await Backups.autoImport(context) } }
     }
 
-    private func next() { withAnimation(.snappy) { step += 1 } }
-
     private func finish() {
-        Prefs.dailyMinute = DailyTime.minute(of: time)
         Prefs.onboarded = true
         onFinish()
     }
@@ -46,60 +23,27 @@ struct Onboarding: View {
     // MARK: Screens
 
     private var welcome: some View {
-        page(button: "Start", action: next) {
-            AppLogo(size: 120).padding(.bottom, 16)
-            title("Keep it.\nIt comes back to you.")
-            para("Save the things you mean to come back to. Each morning they come back out of the box, with your reason on top. Swipe past, put away, or deal with it.")
-            if let report {
-                Text(report)
-                    .scaledFont(size: 16)
-                    .foregroundStyle(Theme.noteInk)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
-            }
-        }
-    }
-
-    /// The three share-sheet steps only. The email address is never offered here: it comes with Shoebox Plus, in
-    /// Settings (SPEC 2.7, 9; 1.0.1 item A).
-    private var saveFromAnywhere: some View {
-        page(button: "Next", action: next, quiet: ("Skip", next)) {
-            title("Save from anywhere.")
-            numbered(1, "Tap Share", "In Safari, Photos, or any app.")
-            numbered(2, "Tap Shoebox", "Not in the row? Swipe to the end, tap More, then add Shoebox.")
-            numbered(3, "Say why, tap Keep", "\"Before Saturday\" brings it back Friday evening.")
-        }
-    }
-
-    private var whenItComesOut: some View {
-        page(button: "Turn on", action: {
-            Prefs.dailyMinute = DailyTime.minute(of: time)
-            Task { _ = await Notifier.ask(); next() }
-        }, quiet: ("Not now", next)) {
-            title("When should they come out?")
-            para("One notification a day, at a time you choose. It says how many came out of the box. Tap it and you're on the first one.")
-            DatePicker("", selection: $time, displayedComponents: .hourAndMinute)
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-                .frame(maxWidth: .infinity)
-        }
-    }
-
-    // MARK: Pieces
-
-    private func page<Content: View>(button: String, action: @escaping () -> Void, quiet: (String, () -> Void)? = nil,
-                                     @ViewBuilder _ content: () -> Content) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 26) { content() }
-                .padding(.horizontal, 32)
-                .padding(.top, 80)
-                .padding(.bottom, 40)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 26) {
+                AppLogo(size: 120).padding(.bottom, 16)
+                title("Keep it.\nIt comes back to you.")
+                para("Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top.")
+                if let report {
+                    Text(report)
+                        .scaledFont(size: 16)
+                        .foregroundStyle(Theme.noteInk)
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
+                }
+            }
+            .padding(.horizontal, 32)
+            .padding(.top, 80)
+            .padding(.bottom, 40)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomBar(leading: quiet?.0, leadingQuiet: true, onLeading: quiet?.1 ?? {},
-                      trailing: button, onTrailing: action)
+            BottomBar(trailing: "Start", onTrailing: finish)
         }
     }
 
@@ -117,63 +61,5 @@ struct Onboarding: View {
             .lineSpacing(3)
             .foregroundStyle(Theme.quiet)
             .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func numbered(_ n: Int, _ head: String, _ text: String) -> some View {
-        NumberedStep(n: n, head: head, text: text)
-    }
-}
-
-struct NumberedStep: View {
-    let n: Int
-    let head: String
-    let text: String
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 16) {
-            Text("\(n)")
-                .scaledFont(size: 17, weight: .semibold)
-                .frame(width: 36, height: 36)
-                .foregroundStyle(Theme.ink)
-                .background(Theme.card, in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(head).scaledFont(size: 19, weight: .semibold).foregroundStyle(Theme.ink)
-                Text(text).scaledFont(size: 16).lineSpacing(2).foregroundStyle(Theme.quiet)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-}
-
-/// "Three moves. That's the whole app."
-struct ThreeMoves: View {
-    let button: String
-    var onDone: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 34) {
-            Text("Three moves.\nThat's the whole app.")
-                .scaledFont(size: 34, weight: .semibold)
-                .tracking(-0.8)
-                .foregroundStyle(Theme.ink)
-            NumberedStep(n: 1, head: "Flick up", text: "Next one. It comes back when your why says, or tomorrow.")
-            NumberedStep(n: 2, head: "Pull down", text: "Put it away. You're done with it. It's kept, and search finds it.")
-            NumberedStep(n: 3, head: "Tap it", text: "Open it. Edit is there too.")
-            // Not a fourth move: where everything else is (1.0.1 item E).
-            Text("**Tap the lid:** everything you kept, and search.")
-                .scaledFont(size: 17)
-                .foregroundStyle(Theme.quiet)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 52)
-            Spacer()
-        }
-        .padding(.horizontal, 32)
-        .padding(.top, 80)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Theme.ground.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomBar(trailing: button, onTrailing: onDone)
-        }
     }
 }
