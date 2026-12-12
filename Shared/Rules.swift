@@ -183,6 +183,33 @@ struct TodayRules {
     }
 }
 
+/// The date line on a post's panel (SPEC 7c story 2). Inside 5 days it is a countdown: "Today", "Tomorrow", "In 3 days",
+/// each with the time when the post has one ("Tomorrow · 5:00 PM"). Beyond 5 days the panel shows the date itself
+/// (`Save.whenLine`), so the countdown here is nil.
+enum DateLine {
+    /// The countdown covers the day of the event and the 5 days before it, the same window the reminders use.
+    static let countdownDays = 5
+
+    static func countdown(for event: Date, hasTime: Bool, now: Date, calendar: Calendar = .current) -> String? {
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: event)).day ?? -1
+        guard days >= 0, days <= countdownDays else { return nil }
+        let word: String
+        switch days {
+        case 0: word = "Today"
+        case 1: word = "Tomorrow"
+        default: word = "In \(days) days"
+        }
+        guard hasTime else { return word }
+        return word + " · " + time(event, calendar: calendar)
+    }
+
+    /// "5:00 PM", in the calendar's own time zone and locale.
+    static func time(_ date: Date, calendar: Calendar = .current) -> String {
+        date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: calendar.locale ?? .current,
+                                        calendar: calendar, timeZone: calendar.timeZone))
+    }
+}
+
 /// What happened while you were away: how many came back and how many events passed (they moved to Put away).
 struct AwayReport: Equatable {
     var days: Int

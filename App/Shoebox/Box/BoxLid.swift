@@ -14,6 +14,8 @@ struct BoxLid: View {
     var extraAngle: Double = 0
     /// Lit with a Sunflower glow: a post is far enough down to drop in.
     var glowing = false
+    /// The count, written on the lid's top face ("12 in your Shoebox"), Plum Ink 15 semibold (SPEC 7c story 3).
+    var label: String?
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
@@ -38,6 +40,21 @@ struct BoxLid: View {
             }
             .clipShape(shape)
             .frame(height: Self.height)
+            .overlay(alignment: .top) {
+                // On the lighter top face (the upper 56%), so it tilts with the lid and stays off the lip.
+                if let label {
+                    Text(label)
+                        .scaledFont(size: 15, weight: .semibold)
+                        .monospacedDigit()
+                        .foregroundStyle(Theme.plumInk)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .padding(.horizontal, 12)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: Self.height * 0.56)
+                        .accessibilityHidden(true)
+                }
+            }
             .compositingGroup()
             .shadow(color: glowing ? Theme.lid.opacity(0.8) : .clear, radius: glowing ? 15 : 0)
             .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 3)
