@@ -21,6 +21,8 @@ This repo started fresh on November 15, 2026, with no earlier history; the histo
 
 ## Design rules (short form)
 
+- 1.2 design pass (SPEC 7c, approved Dec 11, 2026): where it differs from the lines below (the rattle on every flick up, "words, never pills", When, Keep in Edit), SPEC 7c wins once built, and the build updates these lines.
+
 - Today: one full-screen post at a time, Scales' moves. Flick up = Next (back when the why says, or tomorrow). Pull down = Put away (done, archived, never deleted). Tap = open. Swipe left = Delete shows beside the post; tap it to delete (never on the swipe alone). Undo 5 s.
 - A post is a full-bleed graded photo with its words on one Liquid Glass panel. No photo: Plum lit warm with Sunflower.
 - The Shoebox is the library of everything not done; Put away posts sit behind one word (Put away (n)), with Just put away (the last 3 days) above the topics, and are found by search. Edit is a word on the opened post; it saves on its own and on Keep. Delete is the last word of Edit, soft, with Undo.
