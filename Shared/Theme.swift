@@ -20,10 +20,15 @@ private func themed(_ pistachio: UInt32, stone: UInt32) -> Color {
     Color(UIColor { _ in UIColor(hex: Theme.isStone ? stone : pistachio) })
 }
 
-/// A color for light and dark, in each set of colors.
-private func adaptive(light: UInt32, dark: UInt32, stoneLight: UInt32, stoneDark: UInt32) -> Color {
+/// A color for light and dark, in each set of colors. With `highContrast`, Increase Contrast makes it the full text color:
+/// Bone on the dark grounds, Plum Ink on the light ones (SPEC 7c story 10, for quiet text).
+private func adaptive(light: UInt32, dark: UInt32, stoneLight: UInt32, stoneDark: UInt32, highContrast: Bool = false) -> Color {
     Color(UIColor { traits in
         let isDark = traits.userInterfaceStyle == .dark
+        if highContrast && traits.accessibilityContrast == .high {
+            if Theme.isStone { return UIColor(hex: isDark ? 0xEEEAE2 : 0x1F2124) }
+            return UIColor(hex: isDark ? 0xF1E9D8 : 0x2A1E2E)
+        }
         if Theme.isStone { return UIColor(hex: isDark ? stoneDark : stoneLight) }
         return UIColor(hex: isDark ? dark : light)
     })
@@ -58,7 +63,10 @@ enum Theme {
     static let ground = adaptive(light: 0xF6F3E8, dark: 0x3B2240, stoneLight: 0xC9C6BD, stoneDark: 0x23262B)
     static let sheet = adaptive(light: 0xFBF9F1, dark: 0x442B4B, stoneLight: 0xD3D0C8, stoneDark: 0x2C3036)
     static let ink = adaptive(light: 0x2A1E2E, dark: 0xF1E9D8, stoneLight: 0x1F2124, stoneDark: 0xEEEAE2)
-    static let quiet = adaptive(light: 0x5E5468, dark: 0xC4B2C7, stoneLight: 0x48463F, stoneDark: 0xB3B1AB)
+    /// Quiet text: 5.33 to 1 on the sheet and 6.95 to 1 on cards in dark (SPEC 7c story 10); Bone with Increase Contrast.
+    static let quiet = adaptive(light: 0x5E5468, dark: 0xD6C8D8, stoneLight: 0x48463F, stoneDark: 0xB3B1AB, highContrast: true)
+    /// A placeholder: Bone at 60%, on glass and on Plum alike.
+    static let placeholder = Color(UIColor { _ in UIColor(hex: Theme.isStone ? 0xEEEAE2 : 0xF1E9D8).withAlphaComponent(0.6) })
     static let line = adaptive(light: 0xDEDAC9, dark: 0x54405A, stoneLight: 0xB3B0A7, stoneDark: 0x3A3D43)
     /// A group's card: one step off the ground. A deeper Pistachio in light, a lighter Plum in dark. No outline.
     static let card = adaptive(light: 0xE8ECDA, dark: 0x4A3352, stoneLight: 0xBDBAB0, stoneDark: 0x2E3238)

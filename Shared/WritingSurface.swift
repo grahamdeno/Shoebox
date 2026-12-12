@@ -65,7 +65,7 @@ struct SurfaceBar: View {
         HStack {
             Button(action: onLeading) {
                 Text(leading)
-                    .scaledFont(size: 17)
+                    .scaledFont(.body)
                     .foregroundStyle(Theme.onPhoto)
                     .padding(.horizontal, 16)
                     .frame(minHeight: Metrics.touchMin)
@@ -88,7 +88,7 @@ struct SurfaceKeep: View {
     var body: some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 17, weight: .semibold)
+                .scaledFont(.body, weight: .semibold)
                 .foregroundStyle(enabled ? Theme.lidInk : Theme.onPhoto.opacity(0.45))
                 .padding(.horizontal, 20)
                 .frame(minHeight: Metrics.touchMin)
@@ -112,7 +112,7 @@ struct SurfaceWhen: View {
             Button(action: action) {
                 HStack(spacing: 6) {
                     Text(text).fixedSize(horizontal: false, vertical: true)
-                    Text("\u{203A}").foregroundStyle(Theme.onPhoto.opacity(0.6))
+                    Chevron(color: Theme.onPhoto.opacity(0.6))
                     Spacer(minLength: 0)
                 }
                 .frame(minHeight: Metrics.touchMin)
@@ -143,6 +143,7 @@ struct SurfaceIsOn: View {
 struct SurfacePanel<Content: View>: View {
     @ViewBuilder var content: Content
     @State private var height: CGFloat = 200
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView {
@@ -155,7 +156,8 @@ struct SurfacePanel<Content: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
-        .frame(maxHeight: height)
+        // At an accessibility text size the panel takes the full height and scrolls (SPEC 7c story 11).
+        .frame(maxHeight: typeSize.isAccessibilitySize ? .infinity : height)
         .glassEffect(.regular.tint(Theme.shade.opacity(0.42)), in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
     }
 }
@@ -198,9 +200,6 @@ struct WritingSurface<Ground: View, Panel: View, Footer: View>: View {
         // Posts are the same in light and dark, so is the surface.
         .environment(\.colorScheme, .dark)
         .tint(Theme.sunflower)
-        // The panel rides the keyboard; past the largest standard size it no longer fits above it (UX audit: the Why
-        // field clipped, the words ran under the top words).
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
 
@@ -221,12 +220,12 @@ struct SurfaceLine<Field: View>: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(label)
-                .scaledFont(size: 15)
+                .scaledFont(.meta)
                 .foregroundStyle(Theme.onPhoto.opacity(0.6))
                 // The field carries the same name, so VoiceOver says it once (UX audit: a tap on the word missed the field).
                 .accessibilityHidden(true)
             field
-                .scaledFont(size: 17)
+                .scaledFont(.body)
                 .foregroundStyle(tint)
                 .tint(Theme.sunflower)
         }
@@ -243,7 +242,7 @@ struct SurfaceWord: View {
 
     var body: some View {
         Text(text)
-            .scaledFont(size: 17, weight: .medium)
+            .scaledFont(.body, weight: .medium)
             .foregroundStyle(quiet ? Theme.onPhoto.opacity(0.6) : Theme.onPhoto)
             .frame(minHeight: Metrics.touchMin)
             .contentShape(Rectangle())
@@ -440,12 +439,12 @@ struct ReturnSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(WritingWords.showMeTitle)
-                .scaledFont(size: 22, weight: .bold)
+                .scaledFont(.title, weight: .bold)
                 .foregroundStyle(Theme.ink)
                 .padding(.top, 28)
             if let event {
                 Text(WritingWords.isOn + " " + ReturnLine.isOn(event, hasTime: eventHasTime))
-                    .scaledFont(size: 15)
+                    .scaledFont(.meta)
                     .foregroundStyle(Theme.quiet)
                     .padding(.top, 4)
             }
@@ -465,7 +464,7 @@ struct ReturnSheet: View {
                             .tint(Theme.accent)
                         Spacer()
                         Button("Use this day") { choice = .day(day); dismiss() }
-                            .scaledFont(size: 17, weight: .semibold)
+                            .scaledFont(.body, weight: .semibold)
                             .foregroundStyle(Theme.accent)
                             .frame(minHeight: Metrics.touchMin)
                     }
@@ -488,7 +487,7 @@ struct ReturnSheet: View {
     private func row(_ text: String, picked: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 19, weight: picked ? .bold : .regular)
+                .scaledFont(.lead, weight: picked ? .bold : .regular)
                 .foregroundStyle(picked ? Theme.accent : Theme.ink)
                 .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
                 .contentShape(Rectangle())

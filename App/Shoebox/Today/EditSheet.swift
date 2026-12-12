@@ -86,8 +86,8 @@ struct EditSheet: View {
             PostPhoto(id: photoID, data: save.imageData, topClear: 100, bottomClear: 330)
         } panel: {
             TextField("Title", text: $title,
-                      prompt: Text("Title").foregroundStyle(Theme.onPhoto.opacity(0.45)), axis: .vertical)
-                .scaledFont(size: 24, weight: .semibold)
+                      prompt: Text("Title").foregroundStyle(Theme.placeholder), axis: .vertical)
+                .scaledFont(.writing, weight: .semibold)
                 .foregroundStyle(Theme.onPhoto)
                 .lineLimit(1...3)
                 .accessibilityIdentifier("edit.title")
@@ -95,14 +95,14 @@ struct EditSheet: View {
             if editsWords {
                 SurfaceLine(label: "Words", tint: Theme.onPhoto) {
                     TextField("Words", text: $words,
-                              prompt: Text("What you wrote").foregroundStyle(Theme.onPhoto.opacity(0.4)), axis: .vertical)
+                              prompt: Text("What you wrote").foregroundStyle(Theme.placeholder), axis: .vertical)
                         .lineLimit(1...6)
                 }
             }
 
             SurfaceLine(label: "Why") {
                 TextField("Why", text: $note,
-                          prompt: Text("Optional. Before the trip").foregroundStyle(Theme.onPhoto.opacity(0.4)))
+                          prompt: Text("Optional. Before the trip").foregroundStyle(Theme.placeholder))
             }
 
             SurfaceLine(label: WritingWords.isOn, tint: Theme.onPhoto) {
@@ -118,7 +118,7 @@ struct EditSheet: View {
                 VStack(alignment: .trailing, spacing: 4) {
                     SurfaceKeep(text: WritingWords.done, identifier: "edit.done", action: done)
                     Text(status)
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(.caption, weight: .semibold)
                         .foregroundStyle(Theme.sunflower)
                         .opacity(status.isEmpty ? 0 : 1)
                         .accessibilityIdentifier("edit.saved")

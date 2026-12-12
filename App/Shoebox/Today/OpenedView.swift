@@ -51,35 +51,35 @@ struct OpenedView: View {
         return VStack(alignment: .leading, spacing: 8) {
             if !save.forWhom.isEmpty {
                 Text(save.forWhom)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(.meta, weight: .semibold)
                     .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
                     .accessibilityLabel("For \(save.forWhom)")
             }
             if !save.note.isEmpty {
                 Text(save.note)
-                    .scaledFont(size: 19, weight: .semibold)
+                    .scaledFont(.lead, weight: .semibold)
                     .foregroundStyle(Theme.sunflower)
                     .accessibilityIdentifier("opened.reason")
             }
             Text(save.headline)
-                .scaledFont(size: 34, weight: .bold)
+                .scaledFont(.display, weight: .bold)
                 .tracking(-0.6)
                 .foregroundStyle(Theme.onPhoto)
                 .textSelection(.enabled)
             // The day it is about, right under the headline (GD-9).
             if let when = save.panelDateLine(now: now) {
                 Text(when)
-                    .scaledFont(size: 19, weight: .semibold)
+                    .scaledFont(.lead, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
             }
             if let again = ReturnLine.seeAgain(save, now: now) {
                 Text(again)
-                    .scaledFont(size: 17)
+                    .scaledFont(.body)
                     .foregroundStyle(Theme.onPhoto.opacity(0.9))
                     .accessibilityIdentifier("opened.again")
             }
             Text(save.panelSource(now: now))
-                .scaledFont(size: 15)
+                .scaledFont(.meta)
                 .foregroundStyle(Theme.onPhoto.opacity(0.8))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -101,7 +101,7 @@ struct OpenedView: View {
                     if save.fileData != nil {
                         Button { previewFile = FileKeeper.tempURL(for: save) } label: {
                             Text("Open \(save.fileName ?? "the file")")
-                                .scaledFont(size: 16, weight: .semibold)
+                                .scaledFont(.body, weight: .semibold)
                                 .foregroundStyle(Theme.onPhoto)
                                 .lineLimit(1)
                                 .padding(.horizontal, 18)
@@ -117,7 +117,7 @@ struct OpenedView: View {
                     if let url = save.url {
                         Link(destination: url) {
                             Text("Open the page on \(save.host ?? "the web")")
-                                .scaledFont(size: 16, weight: .semibold)
+                                .scaledFont(.body, weight: .semibold)
                                 .foregroundStyle(Theme.onPhoto)
                                 .padding(.horizontal, 18)
                                 .frame(minHeight: Metrics.touchMin)
@@ -129,7 +129,7 @@ struct OpenedView: View {
 
                     if !reading.characters.isEmpty {
                         Text(reading)
-                            .scaledFont(size: 18)
+                            .scaledFont(.lead)
                             .lineSpacing(6)
                             .foregroundStyle(Theme.onPhoto)
                             .tint(Theme.onPhoto)
@@ -163,7 +163,7 @@ struct OpenedView: View {
 
             if savedFlash {
                 VStack {
-                    UndoPill(text: "Saved", action: nil).padding(.top, 10)
+                    UndoWord(text: "Saved", action: nil).padding(.top, 10)
                     Spacer()
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
@@ -215,7 +215,7 @@ struct OpenedView: View {
     @ViewBuilder
     private func creditLine(_ credit: String) -> some View {
         let text = Text(credit)
-            .scaledFont(size: 13)
+            .scaledFont(.caption)
             .foregroundStyle(Theme.onPhoto.opacity(0.75))
             .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
         if let s = save.imageCreditURL, let url = URL(string: s) {
@@ -254,7 +254,7 @@ struct OpenedView: View {
     private func glassWord(_ text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(.body, weight: .semibold)
                 .foregroundStyle(Theme.onPhoto)
                 .padding(.horizontal, 16)
                 .frame(minHeight: Metrics.touchMin)
@@ -284,7 +284,7 @@ struct OpenedView: View {
                 }
             }
         }
-        .scaledFont(size: 18, weight: .semibold)
+        .scaledFont(.lead, weight: .semibold)
         .foregroundStyle(Theme.onPhoto)
         .buttonStyle(.plain)
         .padding(.horizontal, 22)

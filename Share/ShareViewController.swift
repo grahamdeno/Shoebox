@@ -221,7 +221,7 @@ struct ShareSheet: View {
         ZStack {
             SurfaceGround(picture: model.picture).ignoresSafeArea()
             Text(model.keptLabel)
-                .scaledFont(size: 34, weight: .bold)
+                .scaledFont(.display, weight: .bold)
                 .foregroundStyle(Theme.onPhoto)
                 .multilineTextAlignment(.center)
                 .padding(24)
@@ -240,22 +240,22 @@ struct ShareSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 // The page's title, yours to change before you keep it (GD-27).
                 TextField("Title", text: $model.title,
-                          prompt: Text("Title").foregroundStyle(Theme.onPhoto.opacity(0.45)), axis: .vertical)
-                    .scaledFont(size: 24, weight: .semibold)
+                          prompt: Text("Title").foregroundStyle(Theme.placeholder), axis: .vertical)
+                    .scaledFont(.writing, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
                     .lineLimit(1...4)
                     .submitLabel(.done)
                     .accessibilityIdentifier("share.title")
                 if !model.site.isEmpty {
                     Text(model.site)
-                        .scaledFont(size: 15)
+                        .scaledFont(.meta)
                         .foregroundStyle(Theme.onPhoto.opacity(0.6))
                         .lineLimit(1)
                 }
             }
             SurfaceLine(label: "Why") {
                 TextField("Why", text: $model.why,
-                          prompt: Text("Optional. Before the trip").foregroundStyle(Theme.onPhoto.opacity(0.4)),
+                          prompt: Text("Optional. Before the trip").foregroundStyle(Theme.placeholder),
                           axis: .vertical)
                     .lineLimit(1...3)
                     .focused($focused)
@@ -264,7 +264,7 @@ struct ShareSheet: View {
             }
             if let problem = model.problem {
                 Text(problem)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(.meta, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
                     .fixedSize(horizontal: false, vertical: true)
             }
