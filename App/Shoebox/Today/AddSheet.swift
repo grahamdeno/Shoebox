@@ -38,20 +38,20 @@ struct AddSheet: View {
         } panel: {
             if let note = readNote {
                 Text(note)
-                    .scaledFont(size: 13)
+                    .scaledFont(.caption)
                     .foregroundStyle(Theme.sunflower)
             }
 
             if let pickedFile {
                 Text(pickedFile.name)
-                    .scaledFont(size: 24, weight: .semibold)
+                    .scaledFont(.writing, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
                     .lineLimit(2)
             } else {
                 TextField("What to keep", text: $text,
-                          prompt: Text("Paste a link or write a note").foregroundStyle(Theme.onPhoto.opacity(0.45)),
+                          prompt: Text("Paste a link or write a note").foregroundStyle(Theme.placeholder),
                           axis: .vertical)
-                    .scaledFont(size: 24, weight: .semibold)
+                    .scaledFont(.writing, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto.opacity(wordsDim ? 0.68 : 1))
                     .lineLimit(1...6)
                     .focused($focused)
@@ -62,7 +62,7 @@ struct AddSheet: View {
             if hasSomething {
                 SurfaceLine(label: "Why") {
                     TextField("Why", text: $why,
-                              prompt: Text("Optional. Before the trip").foregroundStyle(Theme.onPhoto.opacity(0.4)))
+                              prompt: Text("Optional. Before the trip").foregroundStyle(Theme.placeholder))
                         .opacity(whyDim ? 0.72 : 1)
                         .submitLabel(.done)
                         .onSubmit { if canKeep { keep() } }
@@ -76,10 +76,8 @@ struct AddSheet: View {
 
             if !error.isEmpty {
                 Text(error)
-                    .scaledFont(size: 14)
+                    .scaledFont(.meta)
                     .foregroundStyle(Theme.noteInk)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
             }
 
             if let reading = dateReading {
@@ -99,7 +97,7 @@ struct AddSheet: View {
                     // A plain word like the others: the system button without its capsule (SPEC 7c story 9).
                     .tint(.clear)
                     .foregroundStyle(Theme.onPhoto)
-                    .scaledFont(size: 17, weight: .medium)
+                    .scaledFont(.body, weight: .medium)
                     .frame(minHeight: Metrics.touchMin)
                     .accessibilityIdentifier("write.paste")
                 }

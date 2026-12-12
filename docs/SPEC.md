@@ -20,9 +20,9 @@ Updated October 31, 2026 for the stack (PR #11 and #12). The moves are copied fr
 
 Full screen, one post per screen. No list, no second sort screen, no tab bar.
 
-- **A post:** the photo fills the whole screen, graded (section 5.3). The words sit low on one Liquid Glass panel: your reason in Sunflower, the headline (30 pt bold, 34 pt with no photo), a short snippet, a "Comes back ..." line for dated posts, and the byline ("You, 2 weeks ago, from Safari").
+- **A post:** the photo fills the whole screen, graded (section 5.3). The words sit low on one Liquid Glass panel, in one order (7c): your reason in Sunflower, the headline (28 pt bold), the date line, a snippet of two lines at most, and the source ("Maple Grove newsletter"; no "You,"). A post with no photo is drawn in its open space (7c story 1).
 - **No photo:** a stock picture is found for it (section 4.1). Until then, or when none is found, Plum lit warm from the top corner with a Sunflower glow.
-- **Dated posts:** the day leads, in Bone, 17 pt semibold: "Thu, Nov 12 · 5:00 PM". Under it, when it shows: "Back Nov 7, then every day.", "Here every day until you put it away." inside the 5 days, or "Today." (design evaluation GD-8, Nov 2026).
+- **Dated posts:** the date line is the countdown inside 5 days ("Today", "Tomorrow", "In 3 days", with the time if it has one) and the date beyond ("Thu, Nov 12 · 5:00 PM"), 17 pt semibold Bone. "Back Nov 7, then every day." is not on Today; the opened post says "You'll see this again Nov 7, then daily." (7c story 2).
 - **After time away** (3 days or more, when anything came back or an event passed): one card first, on Plum, before the day's posts. "While you were away", then "22 came back. 3 events passed; they're in Put away." Two words: **Go through them** (the card goes) and, when more came back than the daily limit, **Put the rest off a week** (the limit stays, and so does anything dated within 5 days; the rest waits a week; Undo). Shown once per return (GD-15).
 - **Top left:** "+ New" opens Keep something. On the day's end screen it sits low on the right instead, just above the box, under the right thumb.
 - **Your Shoebox** across the bottom (section 2.2).
@@ -31,8 +31,8 @@ Full screen, one post per screen. No list, no second sort screen, no tab bar.
 
 | Move | What happens |
 |---|---|
-| Flick up past 100 pt | Next. The post comes back when your reason says, or tomorrow. The box rattles lightly. |
-| Pull down past 160 pt | Put away: done, kept and searchable. The lid tips open as you cross; let go and it drops in with a heavy knock and a strong rattle. |
+| Flick up past 100 pt | Next. The post comes back when your reason says, or tomorrow. One soft tap and a 2 degree lid twitch (7c story 4). |
+| Pull down past 160 pt | Put away: done, kept and searchable. The lid tips open as you cross; let go and it drops in with a heavy knock and the full rattle. |
 | Swipe left (clearly sideways) | The post slides aside and a Brick **Delete** shows beside it. Tap Delete: the post slides off, Undo for 5 seconds, still in backups. Never deletes on a swipe alone; a tap on the post or a swipe back closes it. |
 | Quick tap (under 0.35 s) | Opens the post full screen. |
 
@@ -72,7 +72,7 @@ Agreed November 4, 2026 (mock: the "Shoebox box: six glass directions" canvas, b
 - **Opens under the lid.** The sheet is Plum glass over the blurred Today post. The open lid sits along its top edge, lying level (no cant) along its top edge, where a grab handle would be; pull it down to close the Shoebox, or tap Today.
 - "Today" on the left and "Settings" on the right, then a large "Shoebox" title.
 - **Search is at the bottom**, under the thumb: a glass field, no outline, "Search everything", filtering as you type.
-- The list is everything you are not done with, in two calm sections with one row shape (a date, or a small picture when the post has one; the words, up to two lines and never cut off with "…"; one quiet line of where it came from). When you wrote a reason, the reason leads and the title moves to the quiet line.
+- The list is everything you are not done with, in two calm sections with one row shape (a date, or a small picture when the post has one; the words, up to two lines and never cut off with "…"; one quiet line of where it came from, which in Coming up leads with the countdown: "In 3 days · Maple Grove newsletter"). Chevrons are the `chevron.right` symbol, hidden from VoiceOver. When you wrote a reason, the reason leads and the title moves to the quiet line.
   - **Coming up:** posts dated in the next two months, soonest first, with the date block at the left. A day within the next 7 days has its number in Sunflower. Posts dated later sit in Everything else until they are within two months.
   - **Everything else:** newest first, with the post's picture as a small tile. A post without a picture has no tile: never an empty or colored square.
 - The last row, **Go through them one at a time**, closes the Shoebox and brings the posts out on Today with the same moves.
@@ -109,12 +109,12 @@ At the top: the app logo, **Shoebox** and "Keep it. It comes back to you.", with
 
 ### 2.7 First run
 
-One idea per screen, one clear choice. The words sit along the bottom on the ground, a quiet word on the left and the action on the right, with no bar behind them.
+Two screens (7c story 8). The words sit along the bottom on the ground.
 
-1. **Welcome.** The app logo, "Keep it. It comes back to you.", one line on how it works. If Shoebox 1's saves were found, it says so in a Pistachio tint. Start.
-2. **Save from anywhere.** Three numbered steps for the share sheet. Skip, Next. (The email address is never offered here; it comes with Shoebox Plus, in Settings.)
-3. **When should they come out?** A time wheel and one line about the daily notification. Not now, Turn on.
-4. **Three moves. That's the whole app.** Swipe up: Next, it comes back when your why says, or tomorrow. Pull down: Put it away, done, kept, and search finds it. Tap it: Open it, Edit is there too. Then one quiet line: "Tap the lid: everything you kept, and search." (1.0.1)
+1. **Welcome.** The app logo, "Keep it. It comes back to you.", "Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top." If Shoebox 1's saves were found, it says so. Start. First run asks nothing about notifications and never offers the email address (it comes with Shoebox Plus, in Settings).
+2. **Today** with the welcome post, learned by doing the moves.
+
+The notification question comes after the first real save in the app, once: "Kept. Back Friday." then "Want a few each morning?", "One quiet notification when your posts are ready. Nothing else.", a time (7:30 AM), Not now, Turn on.
 
 Settings › How Shoebox works shows the moves again, and the lid line.
 
@@ -211,10 +211,10 @@ Shoebox is Plum, always (GD-17, Nov 2026): the app and the share sheet draw only
 | Sheet | `#FBF9F1` | `#442B4B` |
 | Card (Settings groups) | `#E8ECDA` | `#4A3352` |
 | Text | Plum Ink `#2A1E2E` | Bone `#F1E9D8` |
-| Quiet (dates, sources, labels) | `#6A6070` | `#BBA7BE` |
+| Quiet (dates, sources, labels) | `#5E5468` | `#D6C8D8` (Bone with Increase Contrast) |
+| Placeholder | Plum Ink at 60% | Bone at 60% |
 | Hairlines | `#DEDAC9`; fields `#CFCBB6` | `#54405A`; fields `#5E4965` |
-| Your reason (chip) | Pistachio tint `#E3EBD7` | Pistachio `#B9C9A3` at 28%, text `#E3EBD7` |
-| Your reason (on a photo) | Sunflower | Sunflower |
+| Your reason | Sunflower text, never a filled shape | Sunflower text, never a filled shape |
 | Action word (Keep, Next) | Plum Ink | Sunflower `#F9C93A` |
 | System controls (date pickers, links) | Plum `#3B2240` | Sunflower |
 | Bottom box | Plum `#3B2240` glass, text Bone | lighter Plum `#6A4F73` glass, text Bone (no bright band on a dark screen; the lid is the bright mark) |
@@ -225,7 +225,13 @@ Shoebox is Plum, always (GD-17, Nov 2026): the app and the share sheet draw only
 | Shadows, scrims, glass over photos | plum shade `#1A1020` | same |
 | Launch screen | Pistachio | Plum |
 
-No black anywhere. Brick is the only red and is used for Delete alone. Each color has one job:
+No black anywhere. Brick is the only red and is used for Delete alone.
+
+**The action rule (7c story 11; replaces "words, never pills"):** on a photo a word sits on glass (16 pt corners); on Plum a word stands alone; one filled shape per screen, the Sunflower action; the reason is never filled.
+
+**Type:** named styles, each tied to a Dynamic Type style: caption 13 (Footnote), meta 15 (Subheadline), body 17 (Body), lead 19 (Title 3), title 22 (Title 2), writing 24 (Title 2), headline 28 (Title 1), display 34 (Large Title), day 120 (Large Title, scaled). Tracking only at 28 and up. Text grows with no cap; at accessibility sizes the post panel scrolls and drops the snippet, and the writing panel takes the full height.
+
+Each color has one job:
 - Pistachio is the light ground. Plum is the dark ground, and posts without a picture are Plum in both modes.
 - Bone is the text on dark and on photos, and the box in dark mode.
 - Plum Ink is the text on light. Plum is the box in light mode and the light-mode accent.

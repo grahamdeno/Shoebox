@@ -26,14 +26,14 @@ for name, value in re.findall(r"static let (\w+) = Color\(UIColor\(hex: (0x[0-9A
     palette[name] = hexstr(value)
 
 colors = {"plum": {}, "stone": {}}
-pattern = r"static let (\w+) = adaptive\(light: (0x\w+), dark: (0x\w+), stoneLight: (0x\w+), stoneDark: (0x\w+)\)"
+pattern = r"static let (\w+) = adaptive\(light: (0x\w+), dark: (0x\w+), stoneLight: (0x\w+), stoneDark: (0x\w+)(?:, highContrast: true)?\)"
 for name, _light, dark, _stone_light, stone_dark in re.findall(pattern, theme):
     # Shoebox is Plum, always (GD-17): only the dark values are drawn.
     colors["plum"][name] = hexstr(dark)
     colors["stone"][name] = hexstr(stone_dark)
 
 metrics = {name: float(v) for name, v in re.findall(r"static let (\w+): CGFloat = ([0-9.]+)", theme.split("enum Metrics")[1])}
-ramp_block = surface.split("enum TypeRamp")[1].split("static let all")[0]
+ramp_block = surface.split("enum TypeRamp")[1].split("\n}")[0]
 ramp = {name: float(v) for name, v in re.findall(r"static let (\w+): CGFloat = ([0-9.]+)", ramp_block)}
 
 if not (palette and colors["plum"] and metrics and ramp):

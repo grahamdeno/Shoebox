@@ -44,7 +44,7 @@ struct BoxLid: View {
                 // On the lighter top face (the upper 56%), so it tilts with the lid and stays off the lip.
                 if let label {
                     Text(label)
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(.meta, weight: .semibold)
                         .monospacedDigit()
                         .foregroundStyle(Theme.plumInk)
                         .lineLimit(1)

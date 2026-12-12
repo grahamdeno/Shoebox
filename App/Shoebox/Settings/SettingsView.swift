@@ -64,7 +64,7 @@ struct SettingsView: View {
         .animation(.easeOut(duration: 0.18), value: page)
         .onAppear { removing = MailboxKeys.pendingDelete() != nil }
         .task { await Plus.checkStore(); sandbox = Plus.inSandbox; freeInBeta = Plus.freeInBeta }
-        .scaledFont(size: 17)
+        .scaledFont(.body)
         .onChange(of: time) { _, t in
             Prefs.dailyMinute = DailyTime.minute(of: t)
             Task { await Notifier.schedule(context) }
@@ -91,7 +91,7 @@ struct SettingsView: View {
                     title("Settings")
                     Spacer()
                     Button("Close") { dismiss() }
-                        .scaledFont(size: 17, weight: .semibold)
+                        .scaledFont(.body, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                         .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin, alignment: .trailing)
                 }
@@ -99,7 +99,7 @@ struct SettingsView: View {
 
                 group("Your day")
                 card {
-                    link("Each day", dayAnswer, .day)
+                    link("Posts each day", dayAnswer, .day)
                     hair
                     // Pictures are part of how posts look, so they live on the Look screen (GD-21).
                     link("Look", (colors == "stone" ? "Stone" : "Plum") + (stock ? "" : ", no pictures"), .look)
@@ -141,7 +141,7 @@ struct SettingsView: View {
                 HStack(spacing: 10) {
                     AppLogo(size: 30)
                     Text("Your posts stay on your phone.")
-                        .scaledFont(size: 14)
+                        .scaledFont(.meta)
                         .foregroundStyle(Theme.quiet)
                 }
                 .frame(maxWidth: .infinity)
@@ -202,7 +202,7 @@ struct SettingsView: View {
                 HStack {
                     Button { page = nil } label: {
                         Text("‹ Settings")
-                            .scaledFont(size: 17, weight: .medium)
+                            .scaledFont(.body, weight: .medium)
                             .foregroundStyle(Theme.ink)
                             .frame(minHeight: Metrics.touchMin, alignment: .leading)
                             .contentShape(Rectangle())
@@ -230,7 +230,7 @@ struct SettingsView: View {
 
     private var dayScreen: some View {
         VStack(alignment: .leading, spacing: 0) {
-            title("Each day")
+            title("Posts each day")
             question("How many")
             choices {
                 ForEach([5, 10, Prefs.noLimit], id: \.self) { n in
@@ -328,7 +328,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             ForEach(Plus.offerLines, id: \.self) { text in
                 Text(text)
-                    .scaledFont(size: 16)
+                    .scaledFont(.body)
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -340,7 +340,7 @@ struct SettingsView: View {
                     .fontWeight(.semibold).foregroundStyle(Theme.ink)
                     .frame(minHeight: Metrics.touchMin)
                 Spacer()
-                if let plusPrice { Text(plusPrice).foregroundStyle(Theme.quiet).scaledFont(size: 15) }
+                if let plusPrice { Text(plusPrice).foregroundStyle(Theme.quiet).scaledFont(.meta) }
             }
         }
         .padding(.top, 22)
@@ -411,7 +411,7 @@ struct SettingsView: View {
                                 .foregroundStyle(Theme.quiet)
                                 .frame(minHeight: Metrics.touchMin)
                             Spacer()
-                            if let plusPrice { Text(plusPrice).foregroundStyle(Theme.quiet).scaledFont(size: 15) }
+                            if let plusPrice { Text(plusPrice).foregroundStyle(Theme.quiet).scaledFont(.meta) }
                         }
                     }
                     .padding(.top, 12)
@@ -449,7 +449,7 @@ struct SettingsView: View {
                 }
                 Button { setupOpen = true } label: {
                     Text("Add someone")
-                        .scaledFont(size: 17, weight: .semibold)
+                        .scaledFont(.body, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                         .frame(minHeight: Metrics.touchMin)
                         .contentShape(Rectangle())
@@ -508,7 +508,7 @@ struct SettingsView: View {
         return VStack(alignment: .leading, spacing: 0) {
             title("Backups")
             Text("Nothing to do here: Shoebox saves a copy once a day and keeps the last 7. Back up now adds a copy of your own that is never replaced." + (last.map { " Last saved \($0) to \(place), Shoebox." } ?? ""))
-                .scaledFont(size: 16)
+                .scaledFont(.body)
                 .foregroundStyle(Theme.quiet)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 14).padding(.horizontal, 6)
@@ -533,9 +533,9 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 0) {
             title("How Shoebox works")
             MoveDemo(move: .up).padding(.top, 22)
-            howLine("**Flick up** for the next one.", "It comes back when your reason says, or tomorrow.")
+            howLine("**Flick up** for Next.", "It comes back when your reason says, or tomorrow.")
             MoveDemo(move: .down).padding(.top, 26)
-            howLine("**Pull down** to put it away.", "You're done with it. It's kept, and search finds it.")
+            howLine("**Pull down** to Put away.", "You're done with it. It's kept, and search finds it.")
             MoveDemo(move: .tap).padding(.top, 26)
             howLine("**Tap** to open it.", "Edit is there too. Undo lasts five seconds after any move.")
             howLine("**Keep something new:** tap + New, or Share in any app, then Shoebox.",
@@ -545,7 +545,7 @@ struct SettingsView: View {
                 .padding(.top, 14)
 
             Text("Your reason decides when it comes back.")
-                .scaledFont(size: 22, weight: .semibold)
+                .scaledFont(.title, weight: .semibold)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 34).padding(.horizontal, 6)
@@ -563,15 +563,15 @@ struct SettingsView: View {
 
     private func howLine(_ head: LocalizedStringKey, _ more: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(head).scaledFont(size: 18).foregroundStyle(Theme.ink)
-            Text(more).scaledFont(size: 16).foregroundStyle(Theme.quiet)
+            Text(head).scaledFont(.lead).foregroundStyle(Theme.ink)
+            Text(more).scaledFont(.body).foregroundStyle(Theme.quiet)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, 12).padding(.horizontal, 6)
     }
 
     private func rule(_ text: LocalizedStringKey) -> some View {
-        Text(text).scaledFont(size: 17).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+        Text(text).scaledFont(.body).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
     }
 
     private var privacyScreen: some View {
@@ -671,7 +671,7 @@ struct SettingsView: View {
 
     private func title(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 34, weight: .semibold)
+            .scaledFont(.display, weight: .semibold)
             .tracking(-0.8)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
@@ -679,14 +679,14 @@ struct SettingsView: View {
 
     private func question(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 17, weight: .semibold)
+            .scaledFont(.body, weight: .semibold)
             .foregroundStyle(Theme.ink)
             .padding(.top, 28).padding(.bottom, 10).padding(.horizontal, 6)
     }
 
     private func line(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 15)
+            .scaledFont(.meta)
             .foregroundStyle(Theme.quiet)
             .padding(.top, 14).padding(.horizontal, 6)
             .fixedSize(horizontal: false, vertical: true)
@@ -757,7 +757,7 @@ struct SettingsView: View {
     private func choice(_ text: String, _ on: Bool, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 22, weight: on ? .bold : .regular)
+                .scaledFont(.title, weight: on ? .bold : .regular)
                 .foregroundStyle(on ? Theme.ink : Theme.quiet)
                 .underline(on, color: Theme.ink)
                 .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin)
@@ -786,15 +786,15 @@ struct SettingsView: View {
                 HStack(spacing: 10) {
                     Text(name).foregroundStyle(Theme.ink).fixedSize()
                     Spacer(minLength: 8)
-                    if let answer { Text(answer).foregroundStyle(Theme.quiet).scaledFont(size: 15).fixedSize() }
+                    if let answer { Text(answer).foregroundStyle(Theme.quiet).scaledFont(.meta).fixedSize() }
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
-                    if let answer { Text(answer).foregroundStyle(Theme.quiet).scaledFont(size: 15).fixedSize(horizontal: false, vertical: true) }
+                    if let answer { Text(answer).foregroundStyle(Theme.quiet).scaledFont(.meta).fixedSize(horizontal: false, vertical: true) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if arrow { Text("›").foregroundStyle(Theme.quiet).scaledFont(size: 20) }
+            if arrow { Chevron() }
         }
         .padding(.vertical, 4)
         .frame(minHeight: 52)
@@ -804,7 +804,7 @@ struct SettingsView: View {
     /// A group's small title, above its card.
     private func group(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 15)
+            .scaledFont(.meta)
             .foregroundStyle(Theme.quiet)
             .padding(.top, 26).padding(.bottom, 8).padding(.horizontal, 6)
     }
@@ -812,7 +812,7 @@ struct SettingsView: View {
     /// One quiet line under a card.
     private func note(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 14)
+            .scaledFont(.meta)
             .foregroundStyle(Theme.quiet)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8).padding(.horizontal, 6)
@@ -823,7 +823,7 @@ struct SettingsView: View {
     private func quietWord(_ text: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 15)
+                .scaledFont(.meta)
                 .foregroundStyle(Theme.quiet)
                 .frame(minHeight: Metrics.touchMin)
                 .contentShape(Rectangle())

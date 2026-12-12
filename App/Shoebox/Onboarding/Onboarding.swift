@@ -30,10 +30,8 @@ struct Onboarding: View {
                 para("Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top.")
                 if let report {
                     Text(report)
-                        .scaledFont(size: 16)
+                        .scaledFont(.body)
                         .foregroundStyle(Theme.noteInk)
-                        .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
                 }
             }
             .padding(.horizontal, 32)
@@ -49,7 +47,7 @@ struct Onboarding: View {
 
     private func title(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 34, weight: .semibold)
+            .scaledFont(.display, weight: .semibold)
             .tracking(-0.8)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
@@ -57,7 +55,7 @@ struct Onboarding: View {
 
     private func para(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 18)
+            .scaledFont(.lead)
             .lineSpacing(3)
             .foregroundStyle(Theme.quiet)
             .fixedSize(horizontal: false, vertical: true)

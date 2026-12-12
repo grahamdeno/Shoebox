@@ -370,14 +370,14 @@ struct TodayView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     if !queue.isEmpty && browseIds.isEmpty {
                         Text("\(max(1, pickIds.count - queue.count + 1)) of \(pickIds.count)")
-                            .scaledFont(size: 15)
+                            .scaledFont(.meta)
                             .monospacedDigit()
                             .opacity(0.92)
                             .accessibilityIdentifier("today.counter")
                     }
                     if showsHints {
                         Text("Flick up for the next")
-                            .scaledFont(size: 13)
+                            .scaledFont(.caption)
                             .foregroundStyle(Theme.bone.opacity(0.6))
                             .accessibilityHidden(true)
                     }
@@ -407,7 +407,7 @@ struct TodayView: View {
             HStack(alignment: .center) {
                 if showsHints {
                     Text("Pull down when it's done")
-                        .scaledFont(size: 13)
+                        .scaledFont(.caption)
                         .foregroundStyle(Theme.bone.opacity(0.6))
                         .shadow(color: Theme.shade.opacity(0.35), radius: 3)
                         .accessibilityHidden(true)
@@ -416,7 +416,7 @@ struct TodayView: View {
                 Button { showAdd = true } label: {
                     if onPhoto {
                         Text("+ New")
-                            .scaledFont(size: 17, weight: .semibold)
+                            .scaledFont(.body, weight: .semibold)
                             .foregroundStyle(Theme.onPhoto)
                             .padding(.horizontal, 16)
                             .frame(minWidth: 88, minHeight: Metrics.touchMin)
@@ -424,7 +424,7 @@ struct TodayView: View {
                                          in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
                     } else {
                         Text("+ New")
-                            .scaledFont(size: 17, weight: .semibold)
+                            .scaledFont(.body, weight: .semibold)
                             .foregroundStyle(Theme.ink)
                             .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .trailing)
                             .contentShape(Rectangle())
@@ -452,7 +452,7 @@ struct TodayView: View {
 
     private func hint(_ text: String, progress p: CGFloat) -> some View {
         Text(text)
-            .scaledFont(size: 15, weight: p >= 1 ? .bold : .medium)
+            .scaledFont(.meta, weight: p >= 1 ? .bold : .medium)
             .foregroundStyle(Theme.onPhoto)
             .shadow(color: Theme.shade.opacity(0.45), radius: 6)
             .opacity(p <= 0 ? 0 : (p >= 1 ? 1 : 0.2 + 0.5 * p))
@@ -488,7 +488,7 @@ struct TodayView: View {
                 HStack(alignment: .center, spacing: 12) {
                     if ready {
                         Text("Let go to put it away")
-                            .scaledFont(size: 17, weight: .semibold)
+                            .scaledFont(.body, weight: .semibold)
                             .foregroundStyle(Theme.lid)
                             .lineLimit(1).minimumScaleFactor(0.7)
                         Spacer()
@@ -633,10 +633,10 @@ struct TodayView: View {
                     AppLogo(size: 52)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Shoebox")
-                            .scaledFont(size: 22, weight: .bold)
+                            .scaledFont(.title, weight: .bold)
                             .foregroundStyle(Theme.ink)
                         Text("Keep it. It comes back to you.")
-                            .scaledFont(size: 15)
+                            .scaledFont(.meta)
                             .foregroundStyle(Theme.quiet)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -647,7 +647,7 @@ struct TodayView: View {
                 // A quiet word at the top right (1.0.1 item E). The route from the Shoebox stays.
                 Button { showSettings = true } label: {
                     Text("Settings")
-                        .scaledFont(size: 16, weight: .medium)
+                        .scaledFont(.body, weight: .medium)
                         .foregroundStyle(Theme.quiet)
                         .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin, alignment: .trailing)
                         .contentShape(Rectangle())
@@ -657,10 +657,10 @@ struct TodayView: View {
             }
             .padding(.bottom, 88)
             Text(head)
-                .scaledFont(size: 22, weight: .semibold)
+                .scaledFont(.title, weight: .semibold)
                 .foregroundStyle(Theme.ink)
             Text(sub)
-                .scaledFont(size: 16)
+                .scaledFont(.body)
                 .foregroundStyle(Theme.quiet)
             if !more.isEmpty {
                 VStack(spacing: 0) {
@@ -679,9 +679,9 @@ struct TodayView: View {
     private func row(_ text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Text(text).scaledFont(size: 17, weight: .medium).foregroundStyle(Theme.ink)
+                Text(text).scaledFont(.body, weight: .medium).foregroundStyle(Theme.ink)
                 Spacer()
-                Text("\u{203A}").scaledFont(size: 22).foregroundStyle(Theme.quiet)
+                Chevron()
             }
             .frame(minHeight: 52)
             .contentShape(Rectangle())
@@ -701,7 +701,7 @@ struct TodayView: View {
     /// end screen, where there is no post, it sits above + New.
     private func toastView(_ toast: Toast, aboveNew: Bool = false) -> some View {
         UndoSpot(pull: pull, aboveNew: aboveNew, endPadding: Self.stripHeight + 14 + Metrics.touchMin + 8) {
-            UndoPill(text: toast.text) { undo(toast) }
+            UndoWord(text: toast.text) { undo(toast) }
         }
         .transition(.opacity.combined(with: .move(edge: aboveNew ? .bottom : .top)))
     }
@@ -718,12 +718,12 @@ struct TodayView: View {
                       topClear: insets.top + 64, bottomClear: insets.bottom + Self.postRoom + 16 + PostCard.assumedPanelHeight)
             VStack(alignment: .leading, spacing: 10) {
                 Text(report.headline)
-                    .scaledFont(size: 34, weight: .bold)
+                    .scaledFont(.display, weight: .bold)
                     .tracking(-0.6)
                     .foregroundStyle(Theme.onPhoto)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(report.line)
-                    .scaledFont(size: 17)
+                    .scaledFont(.body)
                     .foregroundStyle(Theme.onPhoto.opacity(0.95))
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 22) {
@@ -783,13 +783,13 @@ struct TodayView: View {
                       topClear: insets.top + 64, bottomClear: insets.bottom + Self.postRoom + 16 + PostCard.assumedPanelHeight)
             VStack(alignment: .leading, spacing: 8) {
                 Text("Pull me down to put me away.")
-                    .scaledFont(size: 34, weight: .bold)
+                    .scaledFont(.display, weight: .bold)
                     .tracking(-0.6)
                     .foregroundStyle(Theme.onPhoto)
                     .fixedSize(horizontal: false, vertical: true)
                     .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
                 Text("Flick up to see the next one.")
-                    .scaledFont(size: 17)
+                    .scaledFont(.body)
                     .foregroundStyle(Theme.onPhoto.opacity(0.95))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -943,7 +943,7 @@ struct TodayView: View {
             Spacer(minLength: 0)
             Button { swipeDelete(save, width: width) } label: {
                 Text("Delete")
-                    .scaledFont(size: 17, weight: .semibold)
+                    .scaledFont(.body, weight: .semibold)
                     .foregroundStyle(Theme.bone)
                     .frame(width: max(Self.deleteWidth, -slide))
                     .frame(maxHeight: .infinity)

@@ -262,7 +262,7 @@ struct PersonFlow: View {
 
     private func heading(_ text: String, small: Bool = false) -> some View {
         Text(text)
-            .scaledFont(size: small ? 22 : 34, weight: .semibold)
+            .scaledFont(small ? TypeStyle.title : TypeStyle.display, weight: .semibold)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, small ? 28 : 12)
@@ -272,14 +272,14 @@ struct PersonFlow: View {
 
     private func label(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 15)
+            .scaledFont(.meta)
             .foregroundStyle(Theme.quiet)
             .padding(.top, 22).padding(.bottom, 6)
     }
 
     private func hint(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 15)
+            .scaledFont(.meta)
             .foregroundStyle(Theme.quiet)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
@@ -306,7 +306,7 @@ struct PersonFlow: View {
     private func choice(_ text: String, _ on: Bool, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 20, weight: on ? .bold : .regular)
+                .scaledFont(.lead, weight: on ? .bold : .regular)
                 .foregroundStyle(on ? Theme.ink : Theme.quiet)
                 .underline(on, color: Theme.ink)
                 .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin, alignment: .leading)
@@ -319,7 +319,7 @@ struct PersonFlow: View {
     private func word(_ text: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 17)
+                .scaledFont(.body)
                 .foregroundStyle(Theme.quiet)
                 .frame(minHeight: Metrics.touchMin)
                 .contentShape(Rectangle())
@@ -330,7 +330,7 @@ struct PersonFlow: View {
     private func strongWord(_ text: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .scaledFont(size: 17, weight: .semibold)
+                .scaledFont(.body, weight: .semibold)
                 .foregroundStyle(Theme.lidInk)
                 .padding(.horizontal, 20)
                 .frame(minHeight: Metrics.touchMin)

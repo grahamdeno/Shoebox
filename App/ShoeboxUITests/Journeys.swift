@@ -401,4 +401,16 @@ final class Journeys: XCTestCase {
             a.check("the opened sample post has a photo to remove", false, severity: 2)
         }
     }
+
+    // J2b. At the largest accessibility text size the post panel scrolls and nothing is capped (SPEC 7c story 11).
+    func test02b_LargestTextSizePanelScrolls() {
+        let a = Audit("J2b-largest-text")
+        defer { a.finish() }
+        a.launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        a.pause(1)
+        a.shot("today-largest-text")
+        a.accessibility("today-largest-text")
+        a.check("the post panel is a scroll view at the largest size", a.app.scrollViews["today.panel"].waitForExistence(timeout: 3), severity: 4)
+        a.check("+ New is still there", a.app.buttons["Keep something new"].exists, severity: 3)
+    }
 }

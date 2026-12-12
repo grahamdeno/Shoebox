@@ -83,13 +83,13 @@ struct BoxView: View {
                 VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Button("Today") { onClose() }
-                        .scaledFont(size: 17, weight: .semibold)
+                        .scaledFont(.body, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                         .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
                         .contentShape(Rectangle())
                     Spacer()
                     Button("Settings") { onSettings() }
-                        .scaledFont(size: 17)
+                        .scaledFont(.body)
                         .foregroundStyle(Theme.ink)
                         .frame(minWidth: 110, minHeight: 56, alignment: .trailing)
                         .contentShape(Rectangle())
@@ -164,10 +164,10 @@ struct BoxView: View {
                                 Button(action: onBrowse) {
                                     HStack {
                                         Text("Go through your Shoebox")
-                                            .scaledFont(size: 16, weight: .semibold)
+                                            .scaledFont(.body, weight: .semibold)
                                             .foregroundStyle(Theme.ink)
                                         Spacer()
-                                        Text("\u{203A}").scaledFont(size: 22).foregroundStyle(Theme.quiet)
+                                        Chevron()
                                     }
                                     .frame(minHeight: 52)
                                     .contentShape(Rectangle())
@@ -194,7 +194,7 @@ struct BoxView: View {
             if let toast {
                 HStack {
                     Spacer()
-                    UndoPill(text: toast.text) {
+                    UndoWord(text: toast.text) {
                         toast.undo()
                         withAnimation(.snappy) { self.toast = nil }
                     }
@@ -235,11 +235,11 @@ struct BoxView: View {
                     .allowsHitTesting(false)
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass")
-                        .scaledFont(size: 16, weight: .medium)
+                        .scaledFont(.body, weight: .medium)
                         .foregroundStyle(Theme.quiet)
                         .accessibilityHidden(true)
                     TextField("Search everything", text: $search)
-                        .scaledFont(size: 17)
+                        .scaledFont(.body)
                         .foregroundStyle(Theme.ink)
                         .tint(Theme.accent)
                         .submitLabel(.search)
@@ -307,23 +307,23 @@ struct BoxView: View {
         } label: {
             HStack(alignment: .center, spacing: 18) {
                 Text("\(group.count)")
-                    .scaledFont(size: 34, weight: .semibold)
+                    .scaledFont(.display, weight: .semibold)
                     .monospacedDigit()
                     .foregroundStyle(Theme.accent)
                     .frame(width: 64, alignment: .leading)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(key)
-                        .scaledFont(size: 18, weight: .semibold)
+                        .scaledFont(.lead, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                     if let newest {
                         Text(newest.listTitle)
-                            .scaledFont(size: 14)
+                            .scaledFont(.meta)
                             .foregroundStyle(Theme.quiet)
                             .lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)
-                Text("\u{203A}").scaledFont(size: 22).foregroundStyle(Theme.quiet)
+                Chevron()
                     .rotationEffect(.degrees(open ? 90 : 0))
             }
             .padding(.vertical, 16)
@@ -337,16 +337,15 @@ struct BoxView: View {
 
     private func empty(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 17)
+            .scaledFont(.body)
             .foregroundStyle(Theme.quiet)
             .padding(.top, 24)
     }
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .scaledFont(size: 12, weight: .semibold)
+            .scaledFont(.caption, weight: .semibold)
             .textCase(.uppercase)
-            .tracking(0.9)
             .foregroundStyle(Theme.quiet)
             .padding(.top, 22)
             .padding(.bottom, 4)
@@ -354,7 +353,7 @@ struct BoxView: View {
 
     private var boxTitle: some View {
         Text(showPutAway ? "Put away" : "Shoebox")
-            .scaledFont(size: 34, weight: .semibold)
+            .scaledFont(.display, weight: .semibold)
             .tracking(-0.8)
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
@@ -366,7 +365,7 @@ struct BoxView: View {
             Button(word) {
                 withAnimation(.snappy) { showPutAway.toggle() }
             }
-            .scaledFont(size: 16, weight: .semibold)
+            .scaledFont(.body, weight: .semibold)
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
             .fixedSize()
@@ -382,20 +381,20 @@ struct BoxView: View {
         // A post with no title still leads with words: what it says, or a plain name for its link (UX audit: blank rows).
         let title = s.listTitle.isEmpty ? s.headline : s.listTitle
         let leads = reason.isEmpty ? title : reason
-        let second = quietLine ?? meta(s)
+        // A dated row leads its quiet line with the countdown: "In 3 days · Maple Grove newsletter" (SPEC 7c story 10).
+        let second = quietLine ?? (dated ? datedMeta(s) : meta(s))
         let quiet = (reason.isEmpty || reason == title) ? second : "\(title), \(second)"
         return Button { if opened == nil, !otherPostOpen { opened = OpenedPost(save: s) } } label: {
             HStack(spacing: 16) {
                 if dated, let day = s.eventDate {
                     VStack(spacing: 0) {
                         Text(day.formatted(.dateTime.month(.abbreviated)).uppercased())
-                            .scaledFont(size: 11, weight: .semibold)
-                            .tracking(0.8)
+                            .scaledFont(.caption, weight: .semibold)
                             .lineLimit(1)
                             .fixedSize()
                             .foregroundStyle(Theme.quiet)
                         Text(day.formatted(.dateTime.day()))
-                            .scaledFont(size: 24, weight: .medium)
+                            .scaledFont(.writing, weight: .medium)
                             .monospacedDigit()
                             .lineLimit(1)
                             .fixedSize()
@@ -408,12 +407,12 @@ struct BoxView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(leads)
-                        .scaledFont(size: 17)
+                        .scaledFont(.body)
                         .foregroundStyle(dim ? Theme.quiet : Theme.ink)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(quiet)
-                        .scaledFont(size: 14)
+                        .scaledFont(.meta)
                         .foregroundStyle(Theme.quiet)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -433,6 +432,12 @@ struct BoxView: View {
         let cal = Calendar.current
         let n = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: day)).day ?? 99
         return n >= 0 && n <= 7
+    }
+
+    /// "In 3 days · Maple Grove newsletter": the countdown or the date, then where it came from.
+    private func datedMeta(_ s: Save) -> String {
+        guard let line = s.panelDateLine(now: now) else { return meta(s) }
+        return line + " · " + s.panelSource(now: now)
     }
 
     /// "2 weeks ago, from Safari"

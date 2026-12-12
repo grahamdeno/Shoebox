@@ -15,6 +15,7 @@ struct PostCard: View {
 
     /// The panel's own height, measured, so the photo is framed above the panel as it is, not above a guess.
     @State private var panelHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// What the panel height is taken to be until it has been measured.
     static let assumedPanelHeight: CGFloat = 270
@@ -52,21 +53,21 @@ struct PostCard: View {
             if let event = save.eventDate {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(event.formatted(.dateTime.weekday(.wide)))
-                        .scaledFont(size: 22, weight: .semibold)
+                        .scaledFont(.title, weight: .semibold)
                         .foregroundStyle(Theme.sunflower)
                     Text(event.formatted(.dateTime.day()))
-                        .scaledFont(size: 120, weight: .bold)
+                        .scaledFont(.day, weight: .bold)
                         .foregroundStyle(Theme.bone)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                     Text(event.formatted(.dateTime.month(.wide)))
-                        .scaledFont(size: 22)
+                        .scaledFont(.title)
                         .foregroundStyle(Theme.bone)
                 }
                 .accessibilityHidden(true)
             } else {
                 Text(save.headline)
-                    .scaledFont(size: 44, weight: .bold)
+                    .scaledFont(fitting: 44, weight: .bold)
                     .tracking(-0.8)
                     .foregroundStyle(Theme.onPhoto)
                     .lineLimit(4)
@@ -85,12 +86,31 @@ struct PostCard: View {
 
     // MARK: The panel
 
+    /// The panel. At an accessibility text size it drops the snippet and scrolls inside 60% of the screen, so the words
+    /// never run off it and the text is never capped (SPEC 7c story 11).
+    @ViewBuilder
     private func words(_ grade: PhotoGrade) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        if typeSize.isAccessibilitySize {
+            ScrollView { panelContent }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
+                .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
+                .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: shape)
+                .accessibilityIdentifier("today.panel")
+        } else {
+            panelContent
+                .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: shape)
+                .accessibilityIdentifier("today.panel")
+        }
+    }
+
+    private var panelContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             // Who it's for, small, above everything (SPEC 6a): Sunflower on Plum, Bone on a photo.
             if !save.forWhom.isEmpty {
                 Text(save.forWhom)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(.meta, weight: .semibold)
                     .foregroundStyle(hasPhoto ? Theme.onPhoto : Theme.sunflower)
                     .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
                     .accessibilityLabel("For \(save.forWhom)")
@@ -98,34 +118,33 @@ struct PostCard: View {
             // 1. The reason.
             if !save.note.isEmpty {
                 Text(save.note)
-                    .scaledFont(size: 17, weight: .semibold)
+                    .scaledFont(.body, weight: .semibold)
                     .foregroundStyle(Theme.lid)
                     .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
             }
             // 2. The headline. An undated post with no photo has it large in the open space instead.
             if hasPhoto || dated {
                 Text(save.headline)
-                    .scaledFont(size: 30, weight: .bold)
+                    .scaledFont(.headline, weight: .bold)
                     .tracking(-0.6)
                     .foregroundStyle(Theme.onPhoto)
                     .lineLimit(5)
-                    .minimumScaleFactor(0.8)
                     .fixedSize(horizontal: false, vertical: true)
                     .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
             }
             // 3. The date line: a countdown inside 5 days, the date beyond.
             if let line = save.panelDateLine(now: now) {
                 Text(line)
-                    .scaledFont(size: 17, weight: .semibold)
+                    .scaledFont(.body, weight: .semibold)
                     .foregroundStyle(Theme.onPhoto)
                     .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
             }
             // 4. The snippet, two lines at most, without a date that only repeats the date line.
-            if hasPhoto || dated {
+            if (hasPhoto || dated) && !typeSize.isAccessibilitySize {
                 let snippet = save.panelSnippet
                 if !snippet.isEmpty {
                     Text(snippet)
-                        .scaledFont(size: 17)
+                        .scaledFont(.body)
                         .lineSpacing(3)
                         .foregroundStyle(Theme.onPhoto.opacity(0.95))
                         .lineLimit(2)
@@ -134,7 +153,7 @@ struct PostCard: View {
             }
             // 5. The source.
             Text(save.panelSource(now: now))
-                .scaledFont(size: 13)
+                .scaledFont(.caption)
                 .foregroundStyle(Theme.onPhoto.opacity(0.82))
                 .lineLimit(1)
         }
@@ -143,7 +162,6 @@ struct PostCard: View {
         .background(
             GeometryReader { g in Color.clear.preference(key: PanelHeightKey.self, value: g.size.height) }
         )
-        .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 

@@ -28,7 +28,7 @@ struct BottomBar: View {
                     .contentShape(Rectangle())
             }
         }
-        .scaledFont(size: 19)
+        .scaledFont(.lead)
         .buttonStyle(.plain)
         .padding(.horizontal, 32)
         .padding(.top, 12)
@@ -39,9 +39,21 @@ struct BottomBar: View {
 }
 
 
-/// A small pill with a message and, when there is one, a word to act on it ("Undo").
-/// Used for Undo after a move and for "Saved" after an edit.
-struct UndoPill: View {
+/// The chevron at the end of a row: the `chevron.right` symbol, hidden from VoiceOver (the row says it opens something).
+struct Chevron: View {
+    var color: Color = Theme.quiet
+
+    var body: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(color)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A message and, when there is one, a word to act on it ("Undo"): a word on glass, 16 pt corners, never a filled shape
+/// (SPEC 7c story 11). Used for Undo after a move and for "Saved" after an edit, always over a photo or the Shoebox.
+struct UndoWord: View {
     let text: String
     var action: String? = "Undo"
     var onAction: () -> Void = {}
@@ -56,25 +68,27 @@ struct UndoPill: View {
                     .frame(minHeight: Metrics.touchMin)
             }
         }
-        .scaledFont(size: 14)
-        .frame(minHeight: action == nil ? 40 : 0)
-        .foregroundStyle(Theme.ground)
-        .background(Theme.ink, in: Capsule())
+        .scaledFont(.meta)
+        .frame(minHeight: Metrics.touchMin)
+        .foregroundStyle(Theme.onPhoto)
+        .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
     }
 }
 
-/// SF Pro at the size it has at the default text size, growing with the person's text size (Dynamic Type).
-/// The UX audit found every size fixed (docs/audit/08-ux-audit.md): `.font(.system(size:))` never grows.
+/// SF Pro at a named style's size at the default text size, growing with the person's text size (Dynamic Type) through
+/// that style's own text style. Call sites name a style, never a number (SPEC 7c story 11, design/tokens.json `font.size`).
 struct ScaledFont: ViewModifier {
     @ScaledMetric private var size: CGFloat
     private let weight: Font.Weight
 
-    init(size asked: CGFloat, weight: Font.Weight) {
-        // Every size lands on the type ramp, so the app has a few sizes, not thirteen (GD-22).
-        let size = TypeRamp.nearest(asked)
-        // Titles grow more slowly than body text, as the system's own styles do.
-        let style: Font.TextStyle = size >= 28 ? .largeTitle : size >= 20 ? .title3 : size <= 13 ? .footnote : .body
-        _size = ScaledMetric(wrappedValue: size, relativeTo: style)
+    init(_ style: TypeStyle, weight: Font.Weight) {
+        _size = ScaledMetric(wrappedValue: style.size, relativeTo: style.textStyle)
+        self.weight = weight
+    }
+
+    /// The one size that is not a step: a headline set as large as it fits (34 to 44), scaling with Large Title.
+    init(fitting size: CGFloat, weight: Font.Weight) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: TypeStyle.display.textStyle)
         self.weight = weight
     }
 
@@ -83,8 +97,43 @@ struct ScaledFont: ViewModifier {
     }
 }
 
-/// The type ramp, at the default text size: caption, meta, body, lead, title, writing, headline, display. Matches
-/// design/tokens.json `font.size`.
+/// The named type styles, each tied to a Dynamic Type style: caption 13 (Footnote), meta 15 (Subheadline), body 17 (Body),
+/// lead 19 (Title 3), title 22 (Title 2), writing 24 (Title 2), headline 28 (Title 1), display 34 (Large Title), day 120
+/// (Large Title, scaled). Tracking is set only at 28 and up.
+enum TypeStyle: CaseIterable {
+    case caption, meta, body, lead, title, writing, headline, display, day
+
+    var size: CGFloat {
+        switch self {
+        case .caption: TypeRamp.caption
+        case .meta: TypeRamp.meta
+        case .body: TypeRamp.body
+        case .lead: TypeRamp.lead
+        case .title: TypeRamp.title
+        case .writing: TypeRamp.writing
+        case .headline: TypeRamp.headline
+        case .display: TypeRamp.display
+        case .day: TypeRamp.day
+        }
+    }
+
+    var textStyle: Font.TextStyle {
+        switch self {
+        case .caption: .footnote
+        case .meta: .subheadline
+        case .body: .body
+        case .lead: .title3
+        case .title, .writing: .title2
+        case .headline: .title
+        case .display, .day: .largeTitle
+        }
+    }
+
+    /// Whether tracking may be set on this style: 28 pt and up only.
+    var allowsTracking: Bool { size >= 28 }
+}
+
+/// The sizes of the named styles at the default text size. Matches design/tokens.json `font.size`.
 enum TypeRamp {
     static let caption: CGFloat = 13
     static let meta: CGFloat = 15
@@ -94,19 +143,16 @@ enum TypeRamp {
     static let writing: CGFloat = 24
     static let headline: CGFloat = 28
     static let display: CGFloat = 34
-    static let all: [CGFloat] = [caption, meta, body, lead, title, writing, headline, display]
-
-    /// The ramp step nearest a size; between two, the larger, so nothing shrinks by rounding.
-    static func nearest(_ size: CGFloat) -> CGFloat {
-        all.min { a, b in
-            let da = abs(a - size), db = abs(b - size)
-            return da == db ? a > b : da < db
-        } ?? size
-    }
+    static let day: CGFloat = 120
 }
 
 extension View {
-    func scaledFont(size: CGFloat, weight: Font.Weight = .regular) -> some View {
-        modifier(ScaledFont(size: size, weight: weight))
+    func scaledFont(_ style: TypeStyle, weight: Font.Weight = .regular) -> some View {
+        modifier(ScaledFont(style, weight: weight))
+    }
+
+    /// For the one headline that is set as large as it fits.
+    func scaledFont(fitting size: CGFloat, weight: Font.Weight = .regular) -> some View {
+        modifier(ScaledFont(fitting: size, weight: weight))
     }
 }
