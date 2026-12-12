@@ -280,4 +280,17 @@ enum Prefs {
         get { d.string(forKey: "lastOpenDay") }
         set { d.set(newValue, forKey: "lastOpenDay") }
     }
+
+    /// How many posts have been moved (Next, Put away, Delete) since the hints last started: the gesture hints show for
+    /// the first 5, and start over after 14 days away (SPEC 7c story 3). A count, never a name or a post.
+    static var postsSeen: Int {
+        get { d.integer(forKey: "postsSeen") }
+        set { d.set(newValue, forKey: "postsSeen") }
+    }
+
+    /// How many times the app has been opened (once per launch), so the lid can lift on the first three (SPEC 7c story 3).
+    static var launchCount: Int {
+        get { d.integer(forKey: "launchCount") }
+        set { d.set(newValue, forKey: "launchCount") }
+    }
 }

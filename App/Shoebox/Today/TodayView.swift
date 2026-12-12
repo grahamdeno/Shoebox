@@ -33,7 +33,17 @@ struct TodayView: View {
     @State private var showSettings = false
     @State private var showAdd = false
     @State private var opened: OpenedPost?
+    /// Edit, from the press-and-hold menu or the VoiceOver action, without opening the post first (SPEC 7c story 3).
+    @State private var editing: OpenedPost?
     @State private var toast: Toast?
+    /// Posts moved since the hints last started: they show for the first 5, and again after 14 days away (SPEC 7c story 3).
+    @State private var postsSeen = Prefs.postsSeen
+    /// The idle nudge: the post moves 12 pt up and back once, to show it can be flicked.
+    @State private var nudge: CGFloat = 0
+    /// The lid lifts 6 pt and drops once on the first three launches.
+    @State private var lidLift: CGFloat = 0
+    /// Counts up to play the lid's 2 degree twitch (Next).
+    @State private var twitch = 0
     /// "Go through your Shoebox": the posts brought out after the day's stack, and the ones already gone through.
     @State private var browseIds: [UUID] = []
     @State private var browsedIds: Set<UUID> = []
@@ -76,6 +86,10 @@ struct TodayView: View {
     /// How far the lid sits below the top of the strip, and how far above the Shoebox sheet's top edge it rides.
     static let lidTop: CGFloat = 8
     static let sheetLidRise: CGFloat = 34
+    /// The row above the lid that holds + New (bottom right) and the "Pull down" hint (left): the post's panel stops above it.
+    static let newRow: CGFloat = Metrics.touchMin
+    /// Room a post leaves at the bottom: the box, and the + New row above it.
+    static let postRoom: CGFloat = stripHeight + newRow + 4
 
     private var now: Date { Clock.now }
     private var queue: [Save] {
@@ -119,18 +133,34 @@ struct TodayView: View {
                         // Touches only where the post is seen: its photo can reach past the edge it is clipped to.
                         .contentShape(Rectangle())
                         .scaleEffect(cardScale * (reduceMotion ? 1 : 1 - 0.08 * rise), anchor: .bottom)
-                        .offset(x: slide, y: resisted(drag) + fly + (reduceMotion ? 0 : 180 * rise))
+                        .offset(x: slide, y: resisted(drag) + fly + nudge + (reduceMotion ? 0 : 180 * rise))
                         .opacity(flyOpacity * (1 - Double(rise)))
                         .id(current.id)
                         .gesture(cardGesture(current, height: height, width: geo.size.width))
+                        // Press and hold: the four things a post can do, the same four as VoiceOver actions (SPEC 7c story 3).
+                        .contextMenu {
+                            Button("Next") { goNext(current, height: height) }
+                            Button("Put away") { goAway(current, height: height) }
+                            Button("Open") { if opened == nil { opened = OpenedPost(save: current) } }
+                            Button("Edit") { if editing == nil { editing = OpenedPost(save: current) } }
+                        }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(.isButton)
                         .accessibilityHint("Opens this post")
-                        .accessibilityAction(named: "Next one") { goNext(current, height: height) }
+                        .accessibilityAction(named: "Next") { goNext(current, height: height) }
                         .accessibilityAction(named: "Put away") { goAway(current, height: height) }
+                        .accessibilityAction(named: "Open") { if opened == nil { opened = OpenedPost(save: current) } }
+                        .accessibilityAction(named: "Edit") { if editing == nil { editing = OpenedPost(save: current) } }
                         .accessibilityAction(named: "Delete") { swipeDelete(current, width: geo.size.width) }
+                        // Undo is also an action on the next post, so it is there for VoiceOver and Switch Control (SPEC 7c story 5).
+                        .accessibilityActions {
+                            if let toast {
+                                Button("Undo \(toast.text)") { undo(toast) }
+                            }
+                        }
                         .onChange(of: current.id) { slide = 0; revealed = false }
                         .task(id: current.id) { await enrichAhead() }
+                        .task(id: current.id) { await idleNudge() }
                         .accessibilityHidden(pull.progress >= 0.98)
                     // Above the post, so a tap on Delete is Delete's (beneath it, the post took the tap).
                     if slide < 0 {
@@ -147,7 +177,7 @@ struct TodayView: View {
                         .opacity(flyOpacity * (1 - Double(rise)))
                         .gesture(welcomeGesture(height: height))
                         .accessibilityElement(children: .combine)
-                        .accessibilityAction(named: "Next one") { welcomeMove(up: true, height: height) }
+                        .accessibilityAction(named: "Next") { welcomeMove(up: true, height: height) }
                         .accessibilityAction(named: "Put away") { welcomeMove(up: false, height: height) }
                         .accessibilityIdentifier("today.welcome")
                         .accessibilityHidden(pull.progress >= 0.98)
@@ -158,10 +188,13 @@ struct TodayView: View {
                     // Open, the Shoebox covers Today: Today's words step out of VoiceOver's way.
                     Group {
                         stopScreen
-                        newLow
                     }
                     .accessibilityHidden(pull.progress >= 0.98)
                 }
+
+                // + New has one home on every Today state: bottom right above the lid. The "Pull down" hint shares its row.
+                newRow
+                    .modifier(BoxStripFade(pull: pull))
 
                 // The Shoebox slides out from behind the box, at the pace of the thumb.
                 if pull.mounted {
@@ -191,6 +224,11 @@ struct TodayView: View {
             // Build the Shoebox sheet once, out of sight, so the first pull has nothing to build.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { pull.mounted = true }
             Task { try? await Task.sleep(for: .seconds(3)); await backfillPictures() }
+            // The first three launches: the lid lifts 6 pt and drops once, to say it is the way in (not with Reduce Motion).
+            let launch = LaunchCount.register()
+            if launch.first, Teaching.liftsLid(launch: launch.count), MoveMotion.plan(reduceMotion: reduceMotion).liftsLid {
+                liftLid()
+            }
         }
         .onChange(of: pulling) { _, now in
             // A drag the system cancelled (an edge swipe, a call) never ends: settle where it stopped.
@@ -213,6 +251,10 @@ struct TodayView: View {
                 onBringBack: { opened = nil; bringBack(save) },
                 onDelete: { opened = nil; deleteSave(save) }
             )
+        }
+        .sheet(item: $editing) { item in
+            EditSheet(save: item.save, onSaved: { WidgetFeed.update(context) },
+                      onDelete: { editing = nil; deleteSave(item.save) })
         }
         .sheet(isPresented: $showAdd) {
             AddSheet(onKept: showKept)
@@ -300,7 +342,7 @@ struct TodayView: View {
 
     /// A full-screen post. Square while it rests, rounded while it moves, like a card lifted off the stack.
     private func card(_ save: Save, _ geo: GeometryProxy) -> some View {
-        PostCard(save: save, now: now, insets: geo.safeAreaInsets, bottomRoom: Self.stripHeight)
+        PostCard(save: save, now: now, insets: geo.safeAreaInsets, bottomRoom: Self.postRoom)
             .ignoresSafeArea()
             .clipShape(RoundedRectangle(cornerRadius: moving ? 44 : 0, style: .continuous))
             .ignoresSafeArea()
@@ -311,32 +353,79 @@ struct TodayView: View {
         return pull * flyScale
     }
 
+    /// The counter at the top right, with the first hint under it while the moves are still being taught.
     private func topBar(onPhoto: Bool) -> some View {
         VStack {
             HStack {
-                Button { showAdd = true } label: {
-                    Text("+ New")
-                        .scaledFont(size: 16, weight: .medium)
-                        .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Keep something new")
                 Spacer()
-                if !queue.isEmpty && browseIds.isEmpty {
-                    Text("\(max(1, pickIds.count - queue.count + 1)) of \(pickIds.count)")
-                        .scaledFont(size: 15)
-                        .monospacedDigit()
-                        .opacity(0.92)
-                        .accessibilityIdentifier("today.counter")
+                VStack(alignment: .trailing, spacing: 2) {
+                    if !queue.isEmpty && browseIds.isEmpty {
+                        Text("\(max(1, pickIds.count - queue.count + 1)) of \(pickIds.count)")
+                            .scaledFont(size: 15)
+                            .monospacedDigit()
+                            .opacity(0.92)
+                            .accessibilityIdentifier("today.counter")
+                    }
+                    if showsHints {
+                        Text("Flick up for the next")
+                            .scaledFont(size: 13)
+                            .foregroundStyle(Theme.bone.opacity(0.6))
+                            .accessibilityHidden(true)
+                    }
                 }
             }
             .foregroundStyle(onPhoto ? Theme.onPhoto : Theme.ink)
             .shadow(color: onPhoto ? Theme.shade.opacity(0.35) : .clear, radius: 6)
             .padding(.horizontal, 24)
-            .padding(.top, 4)
+            .padding(.top, 14)
             .opacity(drag > 0 ? max(0.35, 1 - drag / Self.downDistance) : 1)
             Spacer()
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// The gesture hints show on a real post, for the first 5 posts and again after 14 days away (SPEC 7c story 3).
+    private var showsHints: Bool {
+        away == nil && !queue.isEmpty && Teaching.showsHints(postsSeen: postsSeen)
+    }
+
+    /// + New, bottom right above the lid, on every Today state (SPEC 7c story 3): a glass word on a photo, a plain word on Plum.
+    /// The "Pull down when it's done" hint shares its row, at the left, while the moves are still being taught.
+    private var newRow: some View {
+        let onPhoto = away == nil && queue.first?.imageData != nil
+        return VStack {
+            Spacer()
+            HStack(alignment: .center) {
+                if showsHints {
+                    Text("Pull down when it's done")
+                        .scaledFont(size: 13)
+                        .foregroundStyle(Theme.bone.opacity(0.6))
+                        .shadow(color: Theme.shade.opacity(0.35), radius: 3)
+                        .accessibilityHidden(true)
+                }
+                Spacer(minLength: 12)
+                Button { showAdd = true } label: {
+                    if onPhoto {
+                        Text("+ New")
+                            .scaledFont(size: 17, weight: .semibold)
+                            .foregroundStyle(Theme.onPhoto)
+                            .padding(.horizontal, 16)
+                            .frame(minWidth: 88, minHeight: Metrics.touchMin)
+                            .glassEffect(.regular.tint(Theme.shade.opacity(0.22)),
+                                         in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                    } else {
+                        Text("+ New")
+                            .scaledFont(size: 17, weight: .semibold)
+                            .foregroundStyle(Theme.ink)
+                            .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .trailing)
+                            .contentShape(Rectangle())
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Keep something new")
+            }
+            .padding(.horizontal, onPhoto ? 12 : 24)
+            .padding(.bottom, Self.stripHeight + 12)
         }
     }
 
@@ -381,35 +470,36 @@ struct TodayView: View {
     private var strip: some View {
         let ready = crossed == -1
         let leaning = drag > 40 && !ready
+        // The day's end: the lid has settled level (SPEC 7c story 4).
+        let settled = queue.isEmpty && !showWelcome && away == nil
         return VStack(spacing: 0) {
             Spacer()
             ZStack(alignment: .top) {
+                // The line under the lid is for "Let go to put it away" (and Undo, which sits beside it). The count is on the lid.
                 HStack(alignment: .center, spacing: 12) {
-                    // The drop hint, or what is in the box ("7 in your Shoebox"), never both at once so neither clips.
                     if ready {
                         Text("Let go to put it away")
                             .scaledFont(size: 17, weight: .semibold)
                             .foregroundStyle(Theme.lid)
                             .lineLimit(1).minimumScaleFactor(0.7)
                         Spacer()
-                    } else {
-                        Spacer()
-                        Text(TodayRules.boxLine(boxCount))
-                            .scaledFont(size: 17)
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.boxText.opacity(0.85))
-                            .lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, Self.lidTop + BoxLid.height + 14)
                 .animation(.snappy, value: ready)
-                BoxLid(extraAngle: ready ? 5 : (leaning ? 1.5 : 0), glowing: ready)
+                BoxLid(extraAngle: ready ? 5 : (leaning ? 1.5 : (settled ? -BoxLid.restAngle : 0)), glowing: ready,
+                       label: TodayRules.boxLine(boxCount))
                     .padding(.horizontal, BoxLid.inset)
                     .padding(.top, Self.lidTop)
                     .keyframeAnimator(initialValue: BoxShake(), trigger: reduceMotion ? 0 : bump) { content, v in
                         content.rotationEffect(.degrees(v.angle), anchor: .leading).offset(y: v.lift)
                     } keyframes: { _ in lidShakeKeyframes }
+                    // Next: a 2 degree twitch of the lid, with the soft tap.
+                    .keyframeAnimator(initialValue: BoxShake(), trigger: reduceMotion ? 0 : twitch) { content, v in
+                        content.rotationEffect(.degrees(v.angle), anchor: .leading)
+                    } keyframes: { _ in lidTwitchKeyframes }
+                    .offset(y: -lidLift)
                     // The Shoebox sheet carries its own lid once it starts to move.
                     .modifier(BoxLidHide(pull: pull))
             }
@@ -462,16 +552,55 @@ struct TodayView: View {
         }
     }
 
-    /// Rattle the box: the lid knocks and the haptics rustle.
-    private func rattleBox(strong: Bool, after delay: Double = 0) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-            bump += 1
-            BoxRattle.play(strong: strong)
+    /// The lid's 2 degree twitch, for Next.
+    @KeyframesBuilder<BoxShake>
+    private var lidTwitchKeyframes: some Keyframes<BoxShake> {
+        KeyframeTrack(\.angle) {
+            LinearKeyframe(0, duration: 0.001)
+            CubicKeyframe(-2, duration: 0.05)
+            CubicKeyframe(0.6, duration: 0.07)
+            CubicKeyframe(0, duration: 0.08)
         }
     }
 
+    /// The feel of a move (SPEC 7c story 4): Next is one soft tap and a 2 degree lid twitch, Put away and drop in are the
+    /// full rattle, and the last post of the day settles the lid with one firm knock. Haptics play under Reduce Motion;
+    /// the twitch and the shake do not (their triggers are held at 0 there).
+    private func feel(_ move: MoveKind, after delay: Double = 0) {
+        let haptic = MoveHaptic.forMove(move, lastOfDay: queue.count == 1)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            switch haptic {
+            case .fullRattle: bump += 1
+            case .softTap: twitch += 1
+            case .knock: break
+            }
+            BoxRattle.play(haptic)
+        }
+    }
+
+    /// The lid lifts 6 pt and drops once.
+    private func liftLid() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            withAnimation(.easeOut(duration: 0.18)) { lidLift = 6 }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                withAnimation(.easeIn(duration: 0.16)) { lidLift = 0 }
+            }
+        }
+    }
+
+    /// After 3 seconds on a post while the moves are still being taught, it nudges 12 pt up and back, once
+    /// (not with Reduce Motion).
+    private func idleNudge() async {
+        guard Teaching.showsHints(postsSeen: postsSeen), MoveMotion.plan(reduceMotion: reduceMotion).nudges else { return }
+        try? await Task.sleep(for: .seconds(Teaching.idleSeconds))
+        guard !Task.isCancelled, !moving, !dragging, !busy, pull.progress < 0.02, opened == nil, editing == nil, !showAdd else { return }
+        withAnimation(.easeOut(duration: 0.18)) { nudge = -Teaching.nudgeLift }
+        try? await Task.sleep(for: .seconds(0.2))
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { nudge = 0 }
+    }
+
     /// The day's end: who we are at the top (the logo, the name and the line), then a message, not a post, with one
-    /// choice: keep going through your Shoebox. + New sits low on the right, under the thumb (`newLow`).
+    /// choice: keep going through your Shoebox. + New sits where it does on every Today state (`newRow`).
     private var stopScreen: some View {
         let more = browsable
         let head: String
@@ -538,28 +667,6 @@ struct TodayView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// + New on the day's end screen: low on the right, just above the box, where the right thumb rests.
-    /// (On a post it stays at the top, clear of the flick and the words.)
-    private var newLow: some View {
-        VStack {
-            Spacer()
-            HStack {
-                Spacer()
-                Button { showAdd = true } label: {
-                    Text("+ New")
-                        .scaledFont(size: 17, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                        .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .trailing)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Keep something new")
-            }
-            .padding(.trailing, 24)
-            .padding(.bottom, Self.stripHeight + 12)
-        }
-    }
-
     private func row(_ text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
@@ -585,11 +692,7 @@ struct TodayView: View {
     /// end screen, where there is no post, it sits above + New.
     private func toastView(_ toast: Toast, aboveNew: Bool = false) -> some View {
         UndoSpot(pull: pull, aboveNew: aboveNew, endPadding: Self.stripHeight + 14 + Metrics.touchMin + 8) {
-            UndoPill(text: toast.text) {
-                toast.undo()
-                withAnimation(.snappy) { self.toast = nil }
-                refreshPick()
-            }
+            UndoPill(text: toast.text) { undo(toast) }
         }
         .transition(.opacity.combined(with: .move(edge: aboveNew ? .bottom : .top)))
     }
@@ -603,7 +706,7 @@ struct TodayView: View {
         let canPutOff = cameBack.count > Prefs.perDay
         return ZStack(alignment: .bottom) {
             PostPhoto(id: Self.welcomeID, data: nil,
-                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 16 + 270)
+                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.postRoom + 16 + PostCard.assumedPanelHeight)
             VStack(alignment: .leading, spacing: 10) {
                 Text(report.headline)
                     .scaledFont(size: 34, weight: .bold)
@@ -630,7 +733,7 @@ struct TodayView: View {
             .padding(20)
             .glassEffect(.regular.tint(Theme.shade.opacity(PhotoGrade.none.glassTint)), in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
             .padding(.horizontal, 12)
-            .padding(.bottom, insets.bottom + Self.stripHeight + 16)
+            .padding(.bottom, insets.bottom + Self.postRoom + 16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.plumNight)
@@ -668,7 +771,7 @@ struct TodayView: View {
         let insets = geo.safeAreaInsets
         return ZStack(alignment: .bottom) {
             PostPhoto(id: Self.welcomeID, data: nil,
-                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 16 + 270)
+                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.postRoom + 16 + PostCard.assumedPanelHeight)
             VStack(alignment: .leading, spacing: 8) {
                 Text("Pull me down to put me away.")
                     .scaledFont(size: 34, weight: .bold)
@@ -685,7 +788,7 @@ struct TodayView: View {
             .padding(20)
             .glassEffect(.regular.tint(Theme.shade.opacity(PhotoGrade.none.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .padding(.horizontal, 12)
-            .padding(.bottom, insets.bottom + Self.stripHeight + 16)
+            .padding(.bottom, insets.bottom + Self.postRoom + 16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.plumNight)
@@ -724,10 +827,10 @@ struct TodayView: View {
     private func welcomeMove(up: Bool, height: CGFloat) {
         guard !busy else { return }
         if up {
-            rattleBox(strong: false)
+            feel(.next)
         } else {
             UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-            rattleBox(strong: true, after: 0.18)
+            feel(.putAway, after: 0.18)
         }
         flyOff(up: up, height: height) {
             welcomeSeen = true
@@ -860,45 +963,51 @@ struct TodayView: View {
         }
     }
 
-    /// Flies the post off, then makes the change and brings the next one in.
+    /// Flies the post off, then makes the change and brings the next one in. With Reduce Motion it cross-fades in 0.2 s
+    /// instead: no throw, no rise (SPEC 7c story 4).
     private func flyOff(up: Bool, height: CGFloat, then change: @escaping () -> Void) {
         busy = true
-        withAnimation(.easeIn(duration: 0.3)) {
-            if up {
-                fly = -height * 1.1
-            } else {
-                fly = height * 0.6
-                flyScale = 0.9
+        let plan = MoveMotion.plan(reduceMotion: reduceMotion)
+        withAnimation(.easeIn(duration: plan.fadeSeconds)) {
+            if plan.throwsCard {
+                if up {
+                    fly = -height * 1.1
+                } else {
+                    fly = height * 0.6
+                    flyScale = 0.9
+                }
             }
             flyOpacity = 0
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + plan.fadeSeconds) {
             change()
             var still = Transaction()
             still.disablesAnimations = true
+            // Up: the next post waits down at the lid, then rises out of it. Away: it comes in as before.
+            // With Reduce Motion both come in by fading, never by moving.
+            let comesIn = up || !plan.throwsCard
             withTransaction(still) {
                 drag = 0; fly = 0; flyScale = 1; flyOpacity = 1
-                // Up: the next post waits down at the lid, then rises out of it. Away: it comes in as before.
-                rise = up ? 1 : 0
+                rise = comesIn ? 1 : 0
             }
             busy = false
-            if up {
+            if comesIn {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
-                    withAnimation(reduceMotion ? .easeOut(duration: 0.25) : .spring(response: 0.42, dampingFraction: 0.82)) { rise = 0 }
+                    withAnimation(plan.throwsCard ? .spring(response: 0.42, dampingFraction: 0.82) : .easeOut(duration: plan.fadeSeconds)) { rise = 0 }
                 }
             }
         }
     }
 
     private func goNext(_ save: Save, height: CGFloat) {
-        rattleBox(strong: false)
+        feel(.next)
         flyOff(up: true, height: height) { notNow(save) }
     }
 
     private func goAway(_ save: Save, height: CGFloat) {
         // Set down firmly, then it fades away.
         UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-        rattleBox(strong: true, after: 0.18)
+        feel(.putAway, after: 0.18)
         flyOff(up: false, height: height) { putAway(save) }
     }
 
@@ -922,27 +1031,48 @@ struct TodayView: View {
     }
 
     /// Shows Undo for 5 seconds.
+    /// Every message is announced ("Put away. Undo available."). With VoiceOver or Switch Control on, Undo stays until the
+    /// next move instead of 5 seconds (SPEC 7c story 5).
     private func show(_ new: Toast) {
         withAnimation(.snappy) { toast = new }
+        UIAccessibility.post(notification: .announcement, argument: UndoPolicy.announcement(for: new.text))
+        guard !UndoPolicy.holds(voiceOver: UIAccessibility.isVoiceOverRunning,
+                                switchControl: UIAccessibility.isSwitchControlRunning) else { return }
         Task { @MainActor in
-            try? await Task.sleep(for: .seconds(5))
+            try? await Task.sleep(for: .seconds(UndoPolicy.seconds))
             if toast?.id == new.id { withAnimation { toast = nil } }
         }
+    }
+
+    /// Takes the move back and clears the message.
+    private func undo(_ toast: Toast) {
+        toast.undo()
+        withAnimation(.snappy) { self.toast = nil }
+        refreshPick()
+    }
+
+    /// One more post moved: the gesture hints count down from 5.
+    private func countMove() {
+        Prefs.postsSeen += 1
+        postsSeen = Prefs.postsSeen
     }
 
     /// Next: back when your why says (a weekday, the weekend, tonight), else tomorrow.
     /// Dated posts keep their own schedule of reminders.
     private func notNow(_ save: Save) {
+        countMove()
         perform(on: save) { actions.next($0, planner: planner, now: now) }
     }
 
     /// Delete: gone from every list, kept in backups, and Undo for 5 seconds.
     private func deleteSave(_ save: Save) {
+        countMove()
         perform("Deleted", on: save) { actions.letGo($0, now: now) }
     }
 
     /// Into the box: done, kept and searchable.
     private func putAway(_ save: Save) {
+        countMove()
         perform("Put away", on: save) { actions.done($0, now: now) }
     }
 
@@ -976,6 +1106,9 @@ struct TodayView: View {
         if ids != pickIds { pickIds = ids }
         // The first look at Today on a new day: after time away, say what happened, once.
         if Prefs.lastOpenDay != rules.dayKey(now) {
+            // Back after 14 days or more: the gesture hints start over (SPEC 7c story 3).
+            let seen = Teaching.postsSeen(Prefs.postsSeen, daysAway: rules.daysAway(since: Prefs.lastOpenDay, now: now))
+            if seen != Prefs.postsSeen { Prefs.postsSeen = seen; postsSeen = seen }
             let cameBack = rules.today(all, ids: ids, now: now).filter { $0.status == .away }.count
             away = rules.awayReport(daysAway: rules.daysAway(since: Prefs.lastOpenDay, now: now), cameBack: cameBack, passed: passed)
             Prefs.lastOpenDay = rules.dayKey(now)
@@ -1108,5 +1241,56 @@ private struct UndoSpot<Content: View>: View {
             .padding(.bottom, inBox ? 92 : (aboveNew ? endPadding : 18))
         }
         .animation(.snappy, value: inBox)
+    }
+}
+
+/// How the moves are taught (SPEC 7c story 3). Pure, so tests can say when each teaching aid shows.
+enum Teaching {
+    /// The hint lines show for the first 5 posts.
+    static let hintPosts = 5
+    /// ...and start over for 5 more after this many days away.
+    static let awayDays = 14
+    /// The lid lifts on this many launches.
+    static let liftLaunches = 3
+    /// How far the post nudges, and how long a post is left alone before it does.
+    static let nudgeLift: CGFloat = 12
+    static let idleSeconds: Double = 3
+
+    static func showsHints(postsSeen: Int) -> Bool { postsSeen < hintPosts }
+
+    /// The count of posts seen once Today opens on a new day: back to 0 after `awayDays` or more away, else unchanged.
+    static func postsSeen(_ seen: Int, daysAway: Int?) -> Int {
+        (daysAway ?? 0) >= awayDays ? 0 : seen
+    }
+
+    /// `launch` is 1 for the first launch ever.
+    static func liftsLid(launch: Int) -> Bool { launch >= 1 && launch <= liftLaunches }
+}
+
+/// Undo for everyone (SPEC 7c story 5). Pure, so a test can inject the VoiceOver and Switch Control settings.
+enum UndoPolicy {
+    /// How long Undo stays when nothing assistive is on.
+    static let seconds: Double = 5
+
+    /// With VoiceOver or Switch Control on, Undo stays until the next move.
+    static func holds(voiceOver: Bool, switchControl: Bool) -> Bool { voiceOver || switchControl }
+
+    /// What VoiceOver says after a move: "Put away. Undo available."
+    static func announcement(for text: String) -> String {
+        let sentence = text.hasSuffix(".") ? text : text + "."
+        return sentence + " Undo available."
+    }
+}
+
+/// Counts each launch once, and says whether this is the first time Today has appeared in it.
+@MainActor
+enum LaunchCount {
+    private static var counted = false
+
+    static func register() -> (count: Int, first: Bool) {
+        if counted { return (Prefs.launchCount, false) }
+        counted = true
+        Prefs.launchCount += 1
+        return (Prefs.launchCount, true)
     }
 }
