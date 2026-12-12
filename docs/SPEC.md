@@ -306,6 +306,8 @@ Builds on 1.0.1's one card per person (`Prefs.mailFor`, one line each). Goal: a 
 
 ## 7a. Planned for 1.2 (approved November 20, 2026)
 
+**1.2 scope frozen December 11, 2026:** this section and 7c. New ideas go to the next version.
+
 From the Fable strategy review of family sharing (November 19): no shared family Shoebox in 1.2; Send a post, free; sync decided only on evidence. Security review (Fable) at Stage 3. Always reviewed.
 
 **Send a post.** As a parent, I want to send a post to someone as a picture so that they can read it anywhere and, if they have Shoebox, keep it in theirs.
