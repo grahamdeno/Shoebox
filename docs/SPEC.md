@@ -323,6 +323,64 @@ From the Fable strategy review of family sharing (November 19): no shared family
 
 **Partner feedback row.** Settings › Help and about: "Want to share a Shoebox with a partner? Tell us", opening Mail to support with the subject "Sharing a Shoebox" and the line "I'd like to share a Shoebox with:". Without Mail, it opens inmyshoebox.com/support. Nothing is recorded.
 
+## 7c. Planned for 1.2: the design pass (approved December 11, 2026)
+
+From a cold design review by Fable (December 11; findings DR-1 to DR-31, `claude/shoebox-design-review-fable-dec11.md` in the Claude project) and the mockups Graham approved the same day (design canvas "Shoebox design review mockups"). Everything approved except the bold idea, card edges behind the lid. Where this section and sections 2 and 5 disagree, this section wins once built; the build brings 2 and 5 in line. Opus reviews the build in full (core flow).
+
+**1. A post without a photo is designed (DR-4).** As a parent, I want a post without a photo to show me what matters at a glance so that the screen I see most never looks empty.
+- A dated post sets its day in the open space above the panel, left aligned at 24 pt: weekday 22 semibold Sunflower, day number 120 bold Bone, month 22 Bone. The panel then holds headline, countdown, snippet and source.
+- An undated post sets its headline in the open space at 34 to 44 pt (the largest that fits in four lines). The panel holds the reason and source only.
+- A stock picture is used only when Apple Intelligence chose it with confidence; otherwise the post is drawn this way.
+
+**2. One order in the panel (DR-5, DR-6, DR-7).**
+- Order: reason, headline, date line, snippet (at most two lines), source. A leading date in the snippet that matches the date line is removed.
+- On Today the date line is the countdown inside 5 days ("Today", "Tomorrow", "In 3 days", with the time if it has one) and the date beyond.
+- "Back Nov 23, then every day." leaves Today. The opened post says "You'll see this again Nov 23, then daily."
+- The panel is measured, not a fixed 270 pt, and the photo is framed on its subject above the measured panel.
+- The source line drops "You," and starts with a capital ("Your Shoebox email", "Maple Grove newsletter").
+
+**3. The moves are taught by the screen (DR-8, DR-9, DR-10).**
+- For the first 5 posts ever, and after 14 days away: "Flick up for the next" under the counter and "Pull down when it's done" above the lid, 13 pt Bone at 60%. After 3 seconds idle on those posts the card nudges 12 pt up and back once (not with Reduce Motion).
+- Press and hold a post: Next, Put away, Open, Edit. The same four are VoiceOver actions.
+- The count sits on the lid: "12 in your Shoebox", Plum Ink 15 semibold. The line under the lid is for "Let go to put it away" and Undo. On the first three launches the lid lifts 6 pt and drops once (not with Reduce Motion).
+- "+ New" has one home on every Today state: bottom right above the lid, a glass word, 17 semibold.
+
+**4. Haptics and motion (DR-11, DR-29).** Replaces "rattles on every flick up".
+- Next: one soft tap (intensity 0.4) and a 2 degree lid twitch. Put away and drop in: the full rattle. The last post of the day: the lid settles level with one firm knock, then "That's all for today."
+- With Reduce Motion, Next and Put away cross-fade in 0.2 s; no throw, nudge, lift or twitch.
+
+**5. Undo for everyone (DR-12).** Every move posts a VoiceOver announcement ("Put away. Undo available."). With VoiceOver or Switch Control on, Undo stays until the next move, and Undo is also an action on the next post.
+
+**6. The opened post (DR-13, DR-14).** The reason is Sunflower 19 semibold text, never a filled shape. The header is left aligned at 20 pt in Today's order (reason, headline, date line, return line, source), and Today's panel grows into it (matched transition).
+
+**7. Edit (DR-15, DR-16, DR-17).**
+- One exit: "Done" in the Sunflower spot at the bottom right. No Close at the top. "Saved" shows under it as changes save.
+- "Date" becomes "It's on" (what the post is about); "When" becomes "Show me" (when it comes back), here and on every writing screen. Values: "Sat, Nov 28 · 5:00 PM"; "Today", "Tomorrow", "Saturday", "5 days before".
+- The Show me sheet is titled "When do you want to see it?", with the post's date under it and the choices as words (Today, Tomorrow, 5 days before, The day before, On the day, Pick a day); the current one in Sunflower.
+- "Change photo" at the bottom left opens Photo Library, Take Photo, Remove photo. Delete is a quiet last word under the panel, with Undo.
+
+**8. First run (DR-18, DR-19).**
+- Two screens: (1) the icon, "Keep it. It comes back to you.", "Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top." and Start; (2) Today with the welcome post and two more teaching posts, learned by doing the moves.
+- The notification ask moves to after the first real save: "Kept. Back Friday." then "Want a few each morning?", "One quiet notification when your posts are ready. Nothing else.", Time 7:30 AM, Not now, Turn on.
+- One name for each thing everywhere (app, website, store, SPEC): Next (flick up), Put away (pull down), reason (in sentences; "Why" stays the field label), post, It's on, Show me.
+
+**9. Writing screens and the share sheet (DR-20, DR-21).** Two action styles only: quiet Bone 17 medium words (Photo or file, Paste, Change photo; no underline, no grey capsule) and the one Sunflower action. The share sheet joins the `[screens]` run, plays a success haptic on Keep, and is checked on iPhone SE at the largest text size.
+
+**10. Shoebox and Settings (DR-22 to DR-25).** Quiet text on sheets becomes `#D6C8D8` (5.33 to 1 on the sheet, 6.95 on cards; cards use `#4A3352`). With Increase Contrast, quiet text is Bone. Placeholders at 60% Bone. Coming up rows: "In 3 days · Maple Grove newsletter". Chevrons are the chevron.right symbol, hidden from VoiceOver. "Each day" becomes "Posts each day".
+
+**11. The system (DR-26, DR-27, DR-28).**
+- Action rule (replaces "words, never pills"): on a photo a word sits on glass (16 pt corners); on Plum a word stands alone; one filled shape per screen, the Sunflower action; the reason is never filled.
+- Named type styles replace numbers at call sites, each tied to a Dynamic Type style: caption 13 (Footnote), meta 15 (Subheadline), body 17 (Body), lead 19 (Title 3), title 22 (Title 2), writing 24 (Title 2), headline 28 (Title 1), display 34 (Large Title), day 120 (Large Title, scaled). Tracking only at 28 and up. SPEC 2.1 reads 28, not 30.
+- No Dynamic Type caps and no 80% headline scale. At accessibility sizes the post panel scrolls and drops the snippet; the writing panel takes the full height.
+
+**12. The widget acts (DR-30).** The medium widget shows the current post with Next and Put away (App Intents). Checked in tinted and clear Home Screen modes. Notifications say only the count and the timing ("6 for today. One is tomorrow."), never a name.
+
+**13. Store and icon (DR-1, DR-2, DR-3; Stage 6).** One line everywhere: "Keep it. It comes back to you." Name "Shoebox: It Comes Back" and subtitle "Keep it now. See it on the day." (changes the App Store record: Grok sets them on the 1.2 ship go). Five shots: Today with a bright photo, "Share it. Say why.", the Shoebox, the newsletter dates (with Shoebox Plus), the widget with "A few a day. Then it ends." New icon: a box front with a rim, an open Sunflower lid, three uneven Bone cards (final art from the sketch on the canvas, approved by Graham before it ships).
+
+**14. Docs (DR-31).** SPEC 2.1, 2.4, 2.7 and 5.1, the TodayView comments and the website ("Shoebox 1", "dark mode" alt text) brought in line.
+
+**Out of scope.** Card edges behind the lid (dropped by Graham). Light mode. Any change to how posts are chosen each day.
+
 ## 7b. Sharing between people (decisions of November 20, 2026)
 
 - **Syncing one person's devices through iCloud: not planned.** Shoebox is iPhone only, and backups already cover a new phone.
