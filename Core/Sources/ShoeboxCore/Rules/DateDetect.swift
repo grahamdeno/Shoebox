@@ -14,13 +14,32 @@ enum DateDetect {
         let ns = text as NSString
         return detector.matches(in: text, range: NSRange(location: 0, length: ns.length)).compactMap { m in
             guard let date = m.date else { return nil }
-            let cal = Calendar.current
-            let hasTime = cal.component(.hour, from: date) != 0 || cal.component(.minute, from: date) != 0
+            let parts = civilComponents(date)
+            let hasTime = (parts.hour ?? 0) != 0 || (parts.minute ?? 0) != 0
             return Hit(date: date, phrase: ns.substring(with: m.range), hasTime: hasTime)
         }
         #else
         return linuxMonthDays(in: text)
         #endif
+    }
+
+    /// NSDataDetector returns midnight in the current time zone. Rebuild that civil day on the caller's calendar
+    /// so a UTC runner does not shift "Nov 28" to the evening before in New York.
+    static func onCalendar(_ date: Date, calendar: Calendar) -> Date {
+        let parts = civilComponents(date)
+        var c = DateComponents()
+        c.year = parts.year
+        c.month = parts.month
+        c.day = parts.day
+        c.hour = parts.hour
+        c.minute = parts.minute
+        return calendar.date(from: c) ?? date
+    }
+
+    static func civilComponents(_ date: Date) -> DateComponents {
+        var source = Calendar(identifier: .gregorian)
+        source.timeZone = .current
+        return source.dateComponents([.year, .month, .day, .hour, .minute], from: date)
     }
 
     #if !canImport(Darwin)
@@ -47,6 +66,6 @@ enum DateDetect {
     #endif
 
     static func days(in text: String, calendar: Calendar) -> [Date] {
-        matches(in: text).map { calendar.startOfDay(for: $0.date) }
+        matches(in: text).map { calendar.startOfDay(for: onCalendar($0.date, calendar: calendar)) }
     }
 }

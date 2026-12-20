@@ -24,8 +24,11 @@ public enum DateParse {
     public static func read(_ text: String, now: Date, calendar: Calendar = .current) -> ParsedDate? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        if let found = detector(trimmed, now: now, calendar: calendar) { return found }
+        // Phrases and written month-days use the caller's `now` and calendar. NSDataDetector
+        // resolves against the device clock, so it comes after those and is rebuilt on this calendar.
         if let found = phrases(trimmed, now: now, calendar: calendar) { return found }
+        if let found = writtenMonthDay(trimmed, now: now, calendar: calendar) { return found }
+        if let found = detector(trimmed, now: now, calendar: calendar) { return found }
         return nil
     }
 
@@ -60,14 +63,15 @@ public enum DateParse {
     static func detector(_ text: String, now: Date, calendar: Calendar) -> ParsedDate? {
         let start = calendar.startOfDay(for: now)
         for hit in DateDetect.matches(in: text) {
-            let day = calendar.startOfDay(for: hit.date)
+            let placed = DateDetect.onCalendar(hit.date, calendar: calendar)
+            let day = calendar.startOfDay(for: placed)
             guard day >= start else { continue }
             let hasTime = hit.hasTime
-            let shown = hasTime ? hit.date : (calendar.date(byAdding: .hour, value: fallbackHour, to: day) ?? day)
+            let shown = hasTime ? placed : (calendar.date(byAdding: .hour, value: fallbackHour, to: day) ?? day)
             return ParsedDate(date: shown, hasTime: hasTime, phrase: hit.phrase,
                               label: previewLabel(shown, now: now, calendar: calendar))
         }
-        return writtenMonthDay(text, now: now, calendar: calendar)
+        return nil
     }
 
     /// "November 28", "Nov 28" when the detector is missing or found nothing still ahead.

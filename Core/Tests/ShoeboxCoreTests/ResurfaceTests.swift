@@ -103,14 +103,18 @@ struct DateParseTests {
     @Test func beforeThursdayShowsThatThursday() {
         let parsed = DateParse.read("Book fair volunteer sign-up before Thursday", now: now, calendar: cal)
         #expect(parsed != nil)
-        #expect(cal.component(.weekday, from: parsed!.date) == 5)
+        let day = cal.startOfDay(for: parsed!.date)
+        #expect(cal.component(.weekday, from: day) == 5)
+        #expect(cal.component(.month, from: day) == 11)
+        #expect(cal.component(.day, from: day) == 26)
         #expect(DateParse.previewLine(parsed!, now: now, calendar: cal).contains("Thu"))
     }
 
     @Test func onTheFourteenth() {
         let parsed = DateParse.read("Pay rent on the 14th", now: now, calendar: cal)
         #expect(parsed != nil)
-        #expect(cal.component(.day, from: parsed!.date) == 14)
+        let day = cal.startOfDay(for: parsed!.date)
+        #expect(cal.component(.day, from: day) == 14)
         #expect(parsed!.date > now)
     }
 
@@ -123,8 +127,9 @@ struct DateParseTests {
     @Test func writtenDateUsesDetectorOrPhrases() {
         let parsed = DateParse.read("Concert on November 28", now: now, calendar: cal)
         #expect(parsed != nil)
-        #expect(cal.component(.month, from: parsed!.date) == 11)
-        #expect(cal.component(.day, from: parsed!.date) == 28)
+        let day = cal.startOfDay(for: parsed!.date)
+        #expect(cal.component(.month, from: day) == 11)
+        #expect(cal.component(.day, from: day) == 28)
     }
 
     @Test func fallbackIsTomorrowMorning() {

@@ -3,7 +3,12 @@ import Testing
 @testable import ShoeboxCore
 
 struct EmailRulesTests {
-    static var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "America/New_York")!; return c }
+    static var cal: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "America/New_York")!
+        c.locale = Locale(identifier: "en_US_POSIX")
+        return c
+    }
     static let received = Date(timeIntervalSince1970: 1_793_818_800)   // Wed Nov 4 2026
 
     @Test func uspsIsPromotional() {

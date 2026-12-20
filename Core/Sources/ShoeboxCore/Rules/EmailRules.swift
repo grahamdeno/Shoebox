@@ -157,7 +157,8 @@ public enum EmailRules {
             if lower.contains(names[w - 1]) { out.insert(calendar.startOfDay(for: d)) }
         }
         // Month-day pairs written without a year ("Nov 20", "November 20th") resolve to the next such day.
-        let months = calendar.shortMonthSymbols.map { $0.lowercased() }
+        // English prefixes, not the calendar's locale symbols: a runner with no locale still reads "Nov 11".
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
         let scanner = lower.replacingOccurrences(of: ",", with: " ").replacingOccurrences(of: ".", with: " ")
         let tokens = scanner.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).map(String.init)
         // The same pairs written day first ("20 Nov", "20th of November"): the capital of "May" is read from the original.
