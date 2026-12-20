@@ -43,10 +43,11 @@ struct SettingsView: View {
     @State private var importing = false
     @State private var importNote = ""
     @State private var exportURL: URL?
+    @State private var showPlus = false
+    @State private var appearance = Prefs.appearance
 
     var body: some View {
-        // The same glass as the Shoebox over the blurred Today post; no lid here (SPEC 2.8).
-        GlassSheet(inPresentation: true) {
+        NavigationStack {
             ZStack {
                 if let page {
                     screen(page)
@@ -57,6 +58,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .sheet(isPresented: $showPlus) { PlusSheet() }
         // Settings shows a new set of colors the moment it is chosen. Only the drawing is rebuilt: which screen you are
         // on is kept here, outside it. The rest of the app follows when Settings closes.
         .id(colors)
@@ -81,78 +83,108 @@ struct SettingsView: View {
 
     // MARK: The list
 
-    /// Laid out like Scales' Settings: a few short groups under small titles, each row showing its answer, one quiet
-    /// line under a group where it helps, and who we are at the end.
+    /// Native Settings: groups, SF Symbols, each row showing its answer. No developer diagnostics.
     private var root: some View {
         let email = Plus.emailRow(hasAddress: address != nil, owned: plusOwned)
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    title("Settings")
-                    Spacer()
-                    Button("Close") { dismiss() }
-                        .scaledFont(size: 17, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                        .frame(minWidth: Metrics.touchMin, minHeight: Metrics.touchMin, alignment: .trailing)
-                }
-                .padding(.top, 20)
-
-                group("Your day")
-                card {
-                    link("Each day", dayAnswer, .day)
-                    hair
-                    // Pictures are part of how posts look, so they live on the Look screen (GD-21).
-                    link("Look", (colors == "stone" ? "Stone" : "Plum") + (stock ? "" : ", no pictures"), .look)
-                }
-
-                // From the first day (1.0.1 item B). Never in the first run, and never a prompt on Today (SPEC 9).
-                group("Email")
-                card { link("Your Shoebox address", email.answer, .email) }
-                note(email.note)
-
-                group("Back up")
-                card { link("Backups", "Automatic", .backups) }
-                note(backupWhere)
-
-                group("Help and about")
-                card {
-                    link("How Shoebox works", nil, .help)
-                    hair
-                    outside("Send feedback", "mailto:support@inmyshoebox.com?subject=Shoebox%20feedback")
-                    hair
-                    outside("Support", "https://inmyshoebox.com/support")
-                    hair
-                    link("Privacy", nil, .privacy)
-                    // Always here: a buyer on a new phone, or a family member, can restore on the first day.
-                    hair
-                    Button { restorePurchases() } label: { rowLabel("Restore purchases", nil, arrow: false) }
-                        .buttonStyle(.plain)
-                    hair
-                    rowLabel("Version", version, arrow: false)
-                }
-                if !restoreNote.isEmpty { note(restoreNote) }
-                // Delete everything asks the relay again until it confirms (D-6).
-                if removing { note("Removing your address from the server.") }
-
-                quietWord("Delete everything") { page = .deleteAll }
-                    .padding(.top, 22)
-                    .padding(.leading, 6)
-
-                HStack(spacing: 10) {
-                    AppLogo(size: 30)
-                    Text("Your posts stay on your phone.")
-                        .scaledFont(size: 14)
+        return Form {
+            Section {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("Shoebox Plus", systemImage: "envelope")
+                        .typeRole(.lead, weight: .semibold)
+                    Text("Every school date, from one forward.")
+                        .typeRole(.meta)
                         .foregroundStyle(Theme.quiet)
+                    Button("Try one newsletter free") { showPlus = true }
+                        .typeRole(.body, weight: .semibold)
+                        .foregroundStyle(Theme.lidInk)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(Theme.sunflower, in: Capsule())
+                    Text("$9.99 once · Family Sharing · No subscription")
+                        .typeRole(.caption)
+                        .foregroundStyle(Theme.quiet)
+                        .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 28)
-                .accessibilityElement(children: .combine)
+                .padding(.vertical, 6)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 40)
+            Section("Your day") {
+                Button { page = .day } label: {
+                    HStack {
+                        Label("Posts each day", systemImage: "slider.horizontal.3")
+                        Spacer()
+                        Text(dayAnswer).foregroundStyle(Theme.quiet)
+                    }
+                }
+                Button { page = .day } label: {
+                    HStack {
+                        Label("Morning reminder", systemImage: "bell.fill")
+                        Spacer()
+                        Text(notificationsOn ? time.formatted(date: .omitted, time: .shortened) : "Off")
+                            .foregroundStyle(Theme.quiet)
+                    }
+                }
+                Picker(selection: $appearance) {
+                    Text("System").tag(0)
+                    Text("Light").tag(1)
+                    Text("Dark").tag(2)
+                } label: {
+                    Label("Appearance", systemImage: "circle.lefthalf.filled")
+                }
+                .onChange(of: appearance) { _, v in Prefs.appearance = v }
+                Button { page = .look } label: {
+                    HStack {
+                        Label("Look", systemImage: "paintpalette")
+                        Spacer()
+                        Text(colors == "stone" ? "Stone" : "Plum").foregroundStyle(Theme.quiet)
+                    }
+                }
+            }
+            Section("Email") {
+                Button { page = .email } label: {
+                    HStack {
+                        Label("Your Shoebox address", systemImage: "envelope")
+                        Spacer()
+                        Text(email.answer).foregroundStyle(Theme.quiet)
+                    }
+                }
+            }
+            Section("Your stuff") {
+                Button { page = .backups } label: {
+                    HStack {
+                        Label("Backups", systemImage: "arrow.clockwise.circle")
+                        Spacer()
+                        Text("Daily").foregroundStyle(Theme.quiet)
+                    }
+                }
+                Button { page = .privacy } label: {
+                    Label("Privacy", systemImage: "lock.fill")
+                }
+            }
+            Section("Help") {
+                Button { page = .help } label: {
+                    Label("How Shoebox works", systemImage: "book")
+                }
+                Link(destination: URL(string: "mailto:support@inmyshoebox.com?subject=Shoebox%20feedback")!) {
+                    Label("Send feedback", systemImage: "bubble.left")
+                }
+                Button("Restore purchases") { restorePurchases() }
+                LabeledContent("Version", value: version)
+            }
+            Section {
+                Button("Delete everything", role: .destructive) { page = .deleteAll }
+            } footer: {
+                Text("Your posts stay on your phone.")
+            }
+            if !restoreNote.isEmpty { Text(restoreNote) }
+            if removing { Text("Removing your address from the server.") }
         }
-        // Whether Plus is already this Apple Account's (bought, restored or shared by family), so the Email row is honest.
-        // StoreKit answers from the phone; nobody is asked to sign in here.
+        .scrollContentBackground(.hidden)
+        .background(Theme.ground)
+        .navigationTitle("Settings")
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") { dismiss() }
+            }
+        }
         .task { await Plus.checkStore(); plusOwned = await Plus.proof() != nil || Plus.inSandbox }
     }
 
@@ -282,9 +314,6 @@ struct SettingsView: View {
                 choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
             }
             line("Your words stay on your phone.")
-            if sandbox, let last = pictureSummary {
-                line(last)
-            }
         }
     }
 
@@ -297,10 +326,6 @@ struct SettingsView: View {
                 choice("Off", !stock) { stock = false; Prefs.stockPictures = false }
             }
             line("Your words stay on your phone.")
-            // What the last look found is for testers, not customers (GD-19).
-            if sandbox, let last = pictureSummary {
-                line(last)
-            }
         }
     }
 

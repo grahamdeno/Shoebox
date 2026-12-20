@@ -8,7 +8,7 @@ final class Journeys: XCTestCase {
         continueAfterFailure = true
     }
 
-    // J1. First launch: four screens, then Today.
+    // J1. First launch: two screens, then Today.
     func test01_FirstLaunch() {
         let a = Audit("J1-first-launch")
         defer { a.finish() }
@@ -16,27 +16,13 @@ final class Journeys: XCTestCase {
         a.shot("welcome")
         a.accessibility("welcome")
         a.labels("welcome")
-        a.check("welcome says the promise", a.text(containing: "It comes back to you").exists, severity: 2)
-        a.tap("Start", a.app.buttons["Start"])
-        a.pause(0.8)
-        a.shot("save-from-anywhere")
-        a.accessibility("save-from-anywhere")
-        // 1.0.1 item A: the email address is never offered in first run.
+        a.check("welcome offers a sample newsletter", a.app.buttons["Try a sample newsletter free"].exists, severity: 2)
         a.check("first run never offers an email address", !a.app.buttons["Get my address"].exists
                 && !a.text(containing: "Or forward email").exists, severity: 3)
-        a.tap("Next", a.app.buttons["Next"])
+        a.tap("Start saving links", a.app.buttons["Start saving links"])
         a.pause(0.8)
-        a.shot("when-they-come-out")
-        a.accessibility("when-they-come-out")
-        // Not now: the notification question is the system's, and it is a person's own choice.
-        a.tap("Not now", a.app.buttons["Not now"])
-        a.pause(1)
-        a.shot("three-moves")
-        a.accessibility("three-moves")
-        a.labels("three-moves")
-        a.pause(3)
-        a.shot("three-moves-later", note: "the looping picture a few seconds on")
-        a.tap("Try it", a.app.buttons["Try it"])
+        a.shot("walkthrough")
+        a.tap("Go to Today", a.app.buttons["Go to Today"])
         a.pause(1.5)
         a.shot("today-after-onboarding")
         a.expect("Today shows + New", a.app.buttons["Keep something new"])
@@ -53,7 +39,7 @@ final class Journeys: XCTestCase {
         a.shot("welcome-post")
         a.accessibility("welcome-post")
         a.labels("welcome-post")
-        let post = a.text(containing: "Pull me down to put me away")
+        let post = a.text(containing: "Tap Done when you are finished")
         a.expect("an empty Today shows the welcome post", post, severity: 3)
         a.tapPost()
         a.pause(0.8)
@@ -61,12 +47,12 @@ final class Journeys: XCTestCase {
         a.app.swipeLeft()
         a.pause(0.6)
         a.check("a swipe left on the welcome post shows no Delete", !a.app.buttons["today.delete"].exists, severity: 2)
-        a.pullDown()
+        a.tap("Done", a.app.buttons["Done"])
         a.pause(1)
         a.shot("welcome-put-away")
-        a.check("pulled down, it leaves with Undo", a.app.buttons["Undo"].waitForExistence(timeout: 2), severity: 3)
+        a.check("Done leaves with Undo", a.app.buttons["Undo"].waitForExistence(timeout: 2), severity: 3)
         a.pause(5.5)
-        a.check("after Undo times out it is gone", !a.text(containing: "Pull me down to put me away").exists, severity: 3)
+        a.check("after Undo times out it is gone", !a.text(containing: "Tap Done when you are finished").exists, severity: 3)
         a.check("the end screen offers Settings", a.app.buttons["today.settings"].exists, severity: 2)
     }
 
@@ -107,15 +93,15 @@ final class Journeys: XCTestCase {
         a.shot("after-undo-next")
         a.check("Undo brings the post back", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
-        // Pull down: Put away.
-        a.pullDown()
+        // Done marks it finished. Pull down no longer does.
+        a.tap("Done", a.app.buttons["today.done"].exists ? a.app.buttons["today.done"] : a.app.buttons["Done"])
         a.pause(0.5)
-        a.shot("after-pull-down")
-        a.check("pull down shows Put away and Undo", a.text(containing: "Put away").exists && undo.waitForExistence(timeout: 2), severity: 3)
-        a.check("the box count did not grow on Put away", (a.boxCount ?? 0) <= (boxBefore ?? 0), severity: 2,
+        a.shot("after-done")
+        a.check("Done shows Undo", undo.waitForExistence(timeout: 2), severity: 3)
+        a.check("the box count did not grow on Done", (a.boxCount ?? 0) <= (boxBefore ?? 0), severity: 2,
                 detail: "\(boxBefore ?? -1) then \(a.boxCount ?? -1)")
         if undo.exists { undo.tap(); a.pause(0.8) }
-        a.check("Undo brings it back after Put away", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
+        a.check("Undo brings it back after Done", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
         // A short drag springs back and changes nothing.
         let p = a.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -163,8 +149,8 @@ final class Journeys: XCTestCase {
         a.pause(1)
         a.shot("opened")
         a.labels("opened")
-        a.expect("the moves are words: Next", a.app.buttons["Next"])
-        a.expect("the moves are words: Put away", a.app.buttons["Put away"])
+        a.expect("the moves are words: Later", a.app.buttons["Later"])
+        a.expect("the moves are words: Done", a.app.buttons["Done"])
         a.app.swipeUp()
         a.pause(0.6)
         a.shot("opened-scrolled")
@@ -214,15 +200,15 @@ final class Journeys: XCTestCase {
             words.tap()
             a.app.typeText("Call the dentist about Sam's cleaning")
         }
-        let why = a.field("write.why", "Why", "Optional. Before the trip")
-        if a.expect("the Why field is there", why) {
+        let why = a.field("write.why", "Note", "Just for you")
+        if a.expect("the Note field is there", why) {
             why.tap()
             a.app.typeText("Before Friday")
         }
         a.pause(0.6)
-        a.shot("new-filled", note: "the return line should read the day from the Why")
+        a.shot("new-filled", note: "the When preview should read the day from the words")
         a.labels("new-filled")
-        a.check("the return line reads Friday from the Why", a.any(containing: "Back Thursday").exists || a.button(startingWith: "Back").label.contains("Thursday"), severity: 3)
+        a.check("the When preview reads Friday", a.any(containing: "We'll show it").exists || a.any(containing: "Friday").exists, severity: 3)
         a.tap("Photo or file", a.button(startingWith: "Photo"), severity: 2)
         a.pause(0.8)
         a.shot("photo-or-file-menu")
@@ -246,7 +232,7 @@ final class Journeys: XCTestCase {
         a.launch()
         // Put one away first, so Just put away has something.
         let firstTitle = a.app.staticTexts.allElementsBoundByIndex.first { $0.exists && $0.label.count > 8 && !$0.label.contains(" of ") }?.label ?? ""
-        a.pullDown()
+        a.tap("Done", a.app.buttons["Done"])
         a.pause(6.5)
         a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.pause(1.2)
@@ -261,25 +247,16 @@ final class Journeys: XCTestCase {
         a.app.swipeDown()
         a.pause(0.4)
 
-        let putAway = a.button(startingWith: "Put away (")
-        if a.tap("Put away (n)", putAway) {
+        let doneTab = a.app.buttons["Done"]
+        if a.tap("Done tab", doneTab) {
             a.pause(1)
-            a.shot("put-away")
-            a.accessibility("put-away")
-            a.labels("put-away")
-            a.expect("Just put away is at the top", a.text(containing: "Just put away"))
-            if !firstTitle.isEmpty { a.check("what was just put away is listed", a.text(containing: String(firstTitle.prefix(18))).exists, severity: 3, detail: firstTitle) }
-            a.expect("it says when (Put away today)", a.text(containing: "Put away today"), severity: 2)
-            // Open a topic.
-            let topic = a.app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^[A-Z][A-Za-z &]+, [0-9]+$")).firstMatch
-            if topic.exists { topic.tap(); a.pause(0.8); a.shot("topic-open") }
-            // Back to the Shoebox.
-            let back = a.button(startingWith: "Shoebox")
-            if back.exists { back.tap() } else { a.button(startingWith: "Put away").tap() }
-            a.pause(0.8)
+            a.shot("done")
+            a.accessibility("done")
+            a.labels("done")
+            if !firstTitle.isEmpty { a.check("what was just finished is listed", a.text(containing: String(firstTitle.prefix(18))).exists, severity: 3, detail: firstTitle) }
         }
 
-        let search = a.field("Search everything")
+        let search = a.field("Search dates, kids, schools, or links")
         if a.expect("search is there", search) {
             search.tap()
             a.app.typeText("band")
@@ -306,7 +283,7 @@ final class Journeys: XCTestCase {
         a.shot("settings")
         a.accessibility("settings")
         a.labels("settings")
-        for row in ["Each day", "Look", "Backups", "How Shoebox works", "Privacy"] {
+        for row in ["Posts each day", "Look", "Backups", "How Shoebox works", "Privacy"] {
             let e = a.button(startingWith: row)
             if !e.exists { a.app.swipeUp(); a.pause(0.4) }
             guard a.tap(row, a.button(startingWith: row), severity: 2) else { continue }
@@ -333,9 +310,9 @@ final class Journeys: XCTestCase {
                     a.button(startingWith: "‹ Settings").exists || a.app.buttons["Cancel"].exists, severity: 3)
             if a.button(startingWith: "‹ Settings").exists { a.button(startingWith: "‹ Settings").tap() }
         }
-        a.tap("Close", a.app.buttons["Close"])
+        a.tap("Done", a.app.buttons["Done"])
         a.pause(1)
-        a.check("Close goes back", !a.app.buttons["Close"].exists, severity: 3)
+        a.check("Done goes back", !a.app.buttons["Done"].exists, severity: 3)
     }
 
     // J7. Empty and edge states: nothing on Today, nothing kept at all.

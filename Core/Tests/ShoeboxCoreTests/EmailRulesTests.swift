@@ -3,7 +3,12 @@ import Testing
 @testable import ShoeboxCore
 
 struct EmailRulesTests {
-    static var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "America/New_York")!; return c }
+    static var cal: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "America/New_York")!
+        c.locale = Locale(identifier: "en_US_POSIX")
+        return c
+    }
     static let received = Date(timeIntervalSince1970: 1_793_818_800)   // Wed Nov 4 2026
 
     @Test func uspsIsPromotional() {
@@ -45,9 +50,9 @@ struct EmailRulesTests {
         let days = EmailRules.days(in: "No school Nov 11. Club Day on Friday. Turkey Trot November 24th.", received: Self.received, calendar: Self.cal)
         func d(_ m: Int, _ day: Int) -> Date { Self.cal.startOfDay(for: Self.cal.date(from: DateComponents(year: 2026, month: m, day: day))!) }
         #expect(days.contains(d(11, 11)))
-        #expect(days.contains(d(11, 6)))     // Friday after it arrived
+        #expect(days.contains(d(11, 6)))     // Friday after it arrived, not the Friday after the test runs
         #expect(days.contains(d(11, 24)))
-        #expect(!days.contains(d(12, 25)))
+        #expect(!days.contains(d(12, 25)))   // NSDataDetector must not date "Friday" from a Sunday in December
     }
 
     @Test func htmlBecomesText() {

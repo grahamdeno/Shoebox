@@ -3,211 +3,173 @@ import ShoeboxCore
 import SwiftUI
 import UIKit
 
-/// The Shoebox: everything you are not done with, in the order the stack will bring it. What you put away
-/// (done) is out of the list until you ask for it with one word at the top right. Searching looks everywhere.
+/// The library: Today, Later, Done, All saved. Search looks at title, note, snippet, body, URL, date, child and source.
 struct BoxView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Save.createdAt) private var all: [Save]
     @State private var search = ""
-    @State private var showPutAway = false
-    /// The topics that are open in Put away. All start closed.
-    @State private var openTopics: Set<String> = []
+    @State private var tab: LibraryTab = .allSaved
+    @State private var person = "All"
     @State private var opened: OpenedPost?
     @State private var toast: Toast?
-    /// How high the keyboard stands over the bottom of the screen, so the search field rides it.
-    @State private var keyboard: CGFloat = 0
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     let planner: LaterPlanner
-    /// Tells the Shoebox when it has been closed, so a showing Undo can move to Today.
     var pull: BoxPull?
-    /// Today is already showing an opened post: this sheet opens none until it is closed, so two covers never stack.
     var otherPostOpen = false
-    /// Closes the Shoebox (it is a sheet that slides out from behind the box on Today).
     var onClose: () -> Void = {}
     var onBringBack: (Save) -> Void
-    /// "Go through your Shoebox": close the Shoebox and bring them out on Today.
     var onBrowse: () -> Void = {}
-    /// Settings is shown by Today, not by the Shoebox sheet, so it opens the same way every time.
     var onSettings: () -> Void = {}
-    /// The Box is closing while its Undo is still showing: Today shows it instead, so it can still be undone.
     var onHandOff: (Toast) -> Void = { _ in }
-    /// Pulling down on the top of the Shoebox closes it. Buttons there still tap.
     var pullGesture: AnyGesture<Void> = AnyGesture(DragGesture(minimumDistance: 100_000).map { _ in () })
 
     private let rules = TodayRules()
     private let actions = SaveActions()
     private var now: Date { Clock.now }
 
+    private var live: [Save] { all.filter { $0.deletedAt == nil } }
+
+    private var people: [String] {
+        var names: [String] = []
+        var seen = Set<String>()
+        for s in live {
+            for n in s.peopleNames where seen.insert(n).inserted { names.append(n) }
+        }
+        return names
+    }
+
+    private func place(_ s: Save) -> PostPlace? {
+        LibraryState.place(status: s.status.rawValue, onToday: rules.isOnToday(s, now: now), deleted: s.deletedAt != nil)
+    }
+
     private func matches(_ s: Save) -> Bool {
-        search.isEmpty || s.title.localizedCaseInsensitiveContains(search)
-            || s.note.localizedCaseInsensitiveContains(search)
-            || s.snippet.localizedCaseInsensitiveContains(search)
-            || s.body.localizedCaseInsensitiveContains(search)
-            || (s.urlString ?? "").localizedCaseInsensitiveContains(search)
+        let q = search.trimmingCharacters(in: .whitespaces)
+        if person != "All" {
+            let hit = s.peopleNames.contains(person) || s.forWhom.localizedCaseInsensitiveContains(person)
+            if !hit { return false }
+        }
+        guard !q.isEmpty else { return true }
+        let date = s.eventDate.map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? ""
+        let fields = [s.title, s.headline, s.note, s.snippet, s.body, s.urlString ?? "", date, s.forWhom, s.origin, s.sourceGroup, s.emailSubject ?? ""]
+        return fields.contains { $0.localizedCaseInsensitiveContains(q) }
     }
 
-    private var searching: Bool { !search.trimmingCharacters(in: .whitespaces).isEmpty }
-    private var putAwayAll: [Save] { rules.kept(all) }
-    private var putAway: [Save] { putAwayAll.filter(matches) }
-    private let putAwayLog = PutAwayLog.shared
-
-    /// How far ahead Coming up looks. Anything dated later waits in Everything else until it's close.
-    private var horizon: Date { Calendar.current.date(byAdding: .month, value: 2, to: now) ?? now }
-
-    private func isComingUp(_ s: Save) -> Bool {
-        guard let day = s.eventDate else { return false }
-        return day <= horizon
+    private var shown: [Save] {
+        live.filter { s in
+            guard let p = place(s) else { return false }
+            return LibraryState.matches(tab: tab, place: p) && matches(s)
+        }
     }
 
-    /// Posts dated in the next two months, soonest first. A fact about the post, not a guess.
-    private var comingUp: [Save] {
-        rules.library(all, now: now).filter { isComingUp($0) && matches($0) }
-            .sorted { ($0.eventDate ?? .distantFuture) < ($1.eventDate ?? .distantFuture) }
-    }
-
-    /// Everything else not put away, newest first.
-    private var everythingElse: [Save] {
-        rules.library(all, now: now).filter { !isComingUp($0) && matches($0) }
-            .sorted { $0.createdAt > $1.createdAt }
-    }
-
-    private var filterWord: String? {
-        if showPutAway { return "Shoebox" }
-        return putAwayAll.isEmpty ? nil : "Put away (\(putAwayAll.count))"
+    private var groups: [(String, [Save])] {
+        var order: [String] = []
+        var map: [String: [Save]] = [:]
+        for s in shown.sorted(by: { ($0.eventDate ?? $0.createdAt) < ($1.eventDate ?? $1.createdAt) }) {
+            let key = s.sourceGroup
+            if map[key] == nil { order.append(key) }
+            map[key, default: []].append(s)
+        }
+        return order.map { ($0, map[$0] ?? []) }
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Button("Today") { onClose() }
-                        .scaledFont(size: 17, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                        .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
+                        .typeRole(.body, weight: .semibold)
+                        .frame(minHeight: Metrics.touchMin)
                         .contentShape(Rectangle())
                     Spacer()
                     Button("Settings") { onSettings() }
-                        .scaledFont(size: 17)
-                        .foregroundStyle(Theme.ink)
-                        .frame(minWidth: 110, minHeight: 56, alignment: .trailing)
+                        .typeRole(.body)
+                        .frame(minHeight: Metrics.touchMin)
                         .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
-
-                // Side by side while they fit; at large text the word goes under the title, and the title never
-                // breaks mid-word (UX audit: "Shoebo / x" at the largest size).
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline) {
-                        boxTitle
-                        Spacer()
-                        filterButton
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
-                        boxTitle
-                        filterButton
-                    }
-                }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 8)
-                }
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
                 .simultaneousGesture(pullGesture)
 
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Shoebox")
+                        .typeRole(.display, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                    Spacer()
+                    Text("\(live.count) saved")
+                        .typeRole(.meta)
+                        .foregroundStyle(Theme.quiet)
+                }
+                .padding(.horizontal, 20)
+
+                Picker("Library", selection: $tab) {
+                    ForEach(LibraryTab.allCases, id: \.self) { t in
+                        Text(t.title).tag(t)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 20)
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        personChip("All")
+                        ForEach(people, id: \.self) { personChip($0) }
+                    }
+                    .padding(.horizontal, 20)
+                }
+
                 List {
-                    if showPutAway {
-                        if putAway.isEmpty { plain(empty(searching ? "Nothing found." : "Nothing put away yet.")) }
-                        if searching {
-                            ForEach(putAway, id: \.id) { listRow($0, dim: true) }
-                        } else {
-                            // What you put away in the last 3 days, newest first, always open, above the topics (SPEC 2.4).
-                            let recent = putAwayLog.recent(putAway, now: now)
-                            if !recent.isEmpty {
-                                plain(sectionTitle("Just put away"))
-                                ForEach(recent, id: \.id) { listRow($0, dim: true, quietLine: putAwayLog.line($0, now: now)) }
-                                plain(sectionTitle("By topic"))
-                            }
-                            // Put away by topic, each one closed until tapped, like Scales' Insights (SPEC 2.4).
-                            let byID = Dictionary(putAway.map { ($0.id.uuidString, $0) }, uniquingKeysWith: { a, _ in a })
-                            ForEach(Tidy.topics(putAway.map(\.tidyItem)), id: \.topic) { group in
-                                plain(topicHeader(group, byID))
-                                if openTopics.contains(group.topic.rawValue) {
-                                    ForEach(group.rows, id: \.id) { r in
-                                        if let s = byID[r.id] { listRow(s, dim: true) }
+                    if shown.isEmpty {
+                        Text(search.isEmpty ? "Nothing here yet." : "Nothing found.")
+                            .foregroundStyle(Theme.quiet)
+                            .listRowBackground(Color.clear)
+                    }
+                    ForEach(groups, id: \.0) { title, rows in
+                        Section {
+                            ForEach(rows, id: \.id) { s in
+                                row(s)
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                        Button(role: .destructive) {
+                                            perform(on: s) { actions.letGo($0, now: now); return "Deleted" }
+                                        } label: { Text("Delete") }
+                                        .tint(Theme.brick)
                                     }
-                                }
                             }
+                        } header: {
+                            HStack {
+                                Text(title.uppercased())
+                                Spacer()
+                                Text("\(rows.count) \(rows.count == 1 ? "item" : "items")")
+                            }
+                            .typeRole(.caption, weight: .semibold)
+                            .foregroundStyle(Theme.quiet)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.ground)
                         }
-                    } else {
-                        let up = comingUp
-                        let rest = everythingElse
-                        if up.isEmpty && rest.isEmpty && !(searching && !putAway.isEmpty) {
-                            plain(empty(searching ? "Nothing found." : "Nothing waiting. Everything is put away."))
-                        }
-                        if !up.isEmpty {
-                            plain(sectionTitle("Coming up"))
-                            ForEach(up, id: \.id) { listRow($0, dim: false, dated: true) }
-                        }
-                        if !rest.isEmpty {
-                            plain(sectionTitle("Everything else"))
-                            ForEach(rest, id: \.id) { listRow($0, dim: false) }
-                        }
-                        // Searching looks everywhere, so what you put away can still be found.
-                        if searching && !putAway.isEmpty {
-                            plain(sectionTitle("Put away"))
-                            ForEach(putAway, id: \.id) { listRow($0, dim: true) }
-                        }
-                        if !searching && !(up.isEmpty && rest.isEmpty) {
-                            plain(
-                                Button(action: onBrowse) {
-                                    HStack {
-                                        Text("Go through your Shoebox")
-                                            .scaledFont(size: 16, weight: .semibold)
-                                            .foregroundStyle(Theme.ink)
-                                        Spacer()
-                                        Text("\u{203A}").scaledFont(size: 22).foregroundStyle(Theme.quiet)
-                                    }
-                                    .frame(minHeight: 52)
-                                    .contentShape(Rectangle())
-                                    .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
-                                }
-                                .buttonStyle(.plain)
-                                .padding(.top, 26)
-                            )
-                        }
+                    }
+                    if tab != .done {
+                        Button("Go through your Shoebox", action: onBrowse)
+                            .foregroundStyle(Theme.ink)
                     }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                // The list is a UIKit collection underneath; hide it here too, not only on the sheet around it.
-                .accessibilityHidden((pull?.progress ?? 1) <= 0.02 && !(pull?.dragging ?? false))
-                // The last row stops well above the home indicator, not on it.
-                .contentMargins(.bottom, 130, for: .scrollContent)
-                .environment(\.defaultMinListRowHeight, 1)
-                .scrollDismissesKeyboard(.interactively)
+                .safeAreaPadding(.bottom, 72)
             }
-
-            searchField
-
-            if let toast {
-                HStack {
-                    Spacer()
-                    UndoPill(text: toast.text) {
-                        toast.undo()
-                        withAnimation(.snappy) { self.toast = nil }
-                    }
-                }
-                .padding(.trailing, 16)
-                .padding(.bottom, 92 + keyboard)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
-            }
+            .background(Theme.ground)
+            .searchable(text: $search, prompt: "Search dates, kids, schools, or links")
+            .navigationBarHidden(true)
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
-            guard let end = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-            let screen = UIScreen.main.bounds.height
-            withAnimation(.easeOut(duration: 0.25)) { keyboard = max(0, screen - end.minY) }
+        .overlay(alignment: .bottomTrailing) {
+            if let toast {
+                UndoPill(text: toast.text) {
+                    toast.undo()
+                    self.toast = nil
+                }
+                .padding(16)
+            }
         }
         .fullScreenCover(item: $opened) { item in
             let save = item.save
@@ -215,7 +177,7 @@ struct BoxView: View {
                 save: save,
                 onClose: { opened = nil },
                 onNotNow: { opened = nil; perform(on: save) { actions.next($0, planner: planner, now: now) } },
-                onPutAway: { opened = nil; perform(on: save) { actions.done($0, now: now); return "Put away" } },
+                onPutAway: { opened = nil; perform(on: save) { actions.done($0, now: now); return "Done" } },
                 onBringBack: { opened = nil; onBringBack(save) },
                 onDelete: { opened = nil; perform(on: save) { actions.letGo($0, now: now); return "Deleted" } }
             )
@@ -225,218 +187,65 @@ struct BoxView: View {
         }
     }
 
-    /// Search sits at the bottom, under the thumb: a glass field with no outline, riding the keyboard. The list fades into it.
-    private var searchField: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            ZStack(alignment: .bottom) {
-                LinearGradient(colors: [Theme.boxGlass.opacity(0), Theme.boxGlass.opacity(0.9)], startPoint: .top, endPoint: .init(x: 0.5, y: 0.6))
-                    .frame(height: 130)
-                    .allowsHitTesting(false)
-                HStack(spacing: 10) {
-                    Image(systemName: "magnifyingglass")
-                        .scaledFont(size: 16, weight: .medium)
-                        .foregroundStyle(Theme.quiet)
-                        .accessibilityHidden(true)
-                    TextField("Search everything", text: $search)
-                        .scaledFont(size: 17)
-                        .foregroundStyle(Theme.ink)
-                        .tint(Theme.accent)
-                        .submitLabel(.search)
-                        .frame(minHeight: 44)
-                }
-                .padding(.horizontal, 16)
-                .frame(height: 50)
-                .background {
-                    let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    if reduceTransparency {
-                        shape.fill(Theme.card)
-                    } else {
-                        Color.clear.glassEffect(.regular, in: shape)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, max(30, keyboard + 8))
+    private func personChip(_ name: String) -> some View {
+        Button { person = name } label: {
+            HStack(spacing: 6) {
+                if name != "All" { Circle().fill(Theme.accent).frame(width: 8, height: 8) }
+                Text(name).typeRole(.meta, weight: .semibold)
             }
+            .foregroundStyle(person == name ? Theme.lidInk : Theme.ink)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(person == name ? Theme.sunflower : Theme.card, in: Capsule())
         }
-        .ignoresSafeArea(.keyboard)
+        .buttonStyle(.plain)
     }
 
-    /// Makes the change, keeps it, and shows Undo for 5 seconds.
+    private func row(_ s: Save) -> some View {
+        Button { if opened == nil, !otherPostOpen { opened = OpenedPost(save: s) } } label: {
+            HStack(spacing: 12) {
+                if let day = s.eventDate {
+                    VStack(spacing: 0) {
+                        Text(day.formatted(.dateTime.weekday(.abbreviated)).uppercased())
+                            .typeRole(.caption, weight: .semibold)
+                            .foregroundStyle(Theme.quiet)
+                        Text(day.formatted(.dateTime.day()))
+                            .typeRole(.title, weight: .medium)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .frame(width: 40)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(s.listTitle.isEmpty ? s.headline : s.listTitle)
+                        .typeRole(.body, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                    HStack {
+                        if !s.forWhom.isEmpty { PersonTag(name: s.forWhom) }
+                        Text(s.whenLine ?? s.byline(now: now))
+                            .typeRole(.meta)
+                            .foregroundStyle(Theme.quiet)
+                            .lineLimit(1)
+                    }
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(Theme.quiet)
+                    .accessibilityHidden(true)
+            }
+            .padding(.vertical, 6)
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(Theme.sheet)
+    }
+
     private func perform(on save: Save, _ change: (Save) -> String) {
         let snapshot = SaveSnapshot(save)
         let text = change(save)
         try? context.save()
-        let new = Toast(text: text, undo: { snapshot.restore(save); try? context.save() })
-        withAnimation(.snappy) { toast = new }
+        toast = Toast(text: text, undo: { snapshot.restore(save); try? context.save() })
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(5))
-            if toast?.id == new.id { withAnimation { toast = nil } }
+            if toast?.text == text { toast = nil }
         }
-    }
-
-    /// A list row that is not a post: no separator, no background, the same side margins as a post.
-    private func plain<V: View>(_ content: V) -> some View {
-        content
-            .listRowInsets(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 24))
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
-    }
-
-    /// A post row. Swipe left to delete it: it leaves every list at once, stays in backups, and Undo shows for 5 seconds.
-    private func listRow(_ s: Save, dim: Bool, dated: Bool = false, quietLine: String? = nil) -> some View {
-        plain(row(s, dim: dim, dated: dated, quietLine: quietLine))
-            // Delete always needs a tap, as on Today (PLAN rule 3, GD-16).
-            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                Button(role: .destructive) {
-                    perform(on: s) { actions.letGo($0, now: now); return "Deleted" }
-                } label: {
-                    Text("Delete").foregroundStyle(Theme.bone)
-                }
-                .tint(Theme.brick)
-            }
-    }
-
-    /// A topic in Put away: its count large, its name, and the newest post in one quiet line. Tap to open or close.
-    private func topicHeader(_ group: Tidy.Group, _ byID: [String: Save]) -> some View {
-        let key = group.topic.rawValue
-        let open = openTopics.contains(key)
-        let newest = group.rows.first.flatMap { byID[$0.id] }
-        return Button {
-            withAnimation(.snappy) { if open { openTopics.remove(key) } else { openTopics.insert(key) } }
-        } label: {
-            HStack(alignment: .center, spacing: 18) {
-                Text("\(group.count)")
-                    .scaledFont(size: 34, weight: .semibold)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 64, alignment: .leading)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(key)
-                        .scaledFont(size: 18, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                    if let newest {
-                        Text(newest.listTitle)
-                            .scaledFont(size: 14)
-                            .foregroundStyle(Theme.quiet)
-                            .lineLimit(1)
-                    }
-                }
-                Spacer(minLength: 0)
-                Text("\u{203A}").scaledFont(size: 22).foregroundStyle(Theme.quiet)
-                    .rotationEffect(.degrees(open ? 90 : 0))
-            }
-            .padding(.vertical, 16)
-            .contentShape(Rectangle())
-            .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(key), \(group.count)")
-        .accessibilityHint(open ? "Closes this topic" : "Shows these posts")
-    }
-
-    private func empty(_ text: String) -> some View {
-        Text(text)
-            .scaledFont(size: 17)
-            .foregroundStyle(Theme.quiet)
-            .padding(.top, 24)
-    }
-
-    private func sectionTitle(_ text: String) -> some View {
-        Text(text)
-            .scaledFont(size: 12, weight: .semibold)
-            .textCase(.uppercase)
-            .tracking(0.9)
-            .foregroundStyle(Theme.quiet)
-            .padding(.top, 22)
-            .padding(.bottom, 4)
-    }
-
-    private var boxTitle: some View {
-        Text(showPutAway ? "Put away" : "Shoebox")
-            .scaledFont(size: 34, weight: .semibold)
-            .tracking(-0.8)
-            .foregroundStyle(Theme.ink)
-            .lineLimit(1)
-            .fixedSize()
-    }
-
-    @ViewBuilder private var filterButton: some View {
-        if let word = filterWord {
-            Button(word) {
-                withAnimation(.snappy) { showPutAway.toggle() }
-            }
-            .scaledFont(size: 16, weight: .semibold)
-            .foregroundStyle(Theme.ink)
-            .lineLimit(1)
-            .fixedSize()
-            .frame(minHeight: Metrics.touchMin)
-            .contentShape(Rectangle())
-        }
-    }
-
-    /// One shape for every row: a date, or a picture only when the post has one; the words on up to two lines; one quiet
-    /// line of where it came from. When you wrote a reason, the reason leads and the title moves to the quiet line.
-    private func row(_ s: Save, dim: Bool, dated: Bool = false, quietLine: String? = nil) -> some View {
-        let reason = s.note.trimmingCharacters(in: .whitespacesAndNewlines)
-        // A post with no title still leads with words: what it says, or a plain name for its link (UX audit: blank rows).
-        let title = s.listTitle.isEmpty ? s.headline : s.listTitle
-        let leads = reason.isEmpty ? title : reason
-        let second = quietLine ?? meta(s)
-        let quiet = (reason.isEmpty || reason == title) ? second : "\(title), \(second)"
-        return Button { if opened == nil, !otherPostOpen { opened = OpenedPost(save: s) } } label: {
-            HStack(spacing: 16) {
-                if dated, let day = s.eventDate {
-                    VStack(spacing: 0) {
-                        Text(day.formatted(.dateTime.month(.abbreviated)).uppercased())
-                            .scaledFont(size: 11, weight: .semibold)
-                            .tracking(0.8)
-                            .lineLimit(1)
-                            .fixedSize()
-                            .foregroundStyle(Theme.quiet)
-                        Text(day.formatted(.dateTime.day()))
-                            .scaledFont(size: 24, weight: .medium)
-                            .monospacedDigit()
-                            .lineLimit(1)
-                            .fixedSize()
-                            .foregroundStyle(dim ? Theme.quiet : (soon(day) ? Theme.lid : Theme.ink))
-                    }
-                    .frame(minWidth: 40)
-                } else if s.imageData != nil {
-                    // A tile only for a real picture: never an empty or colored square.
-                    RowThumb(save: s)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(leads)
-                        .scaledFont(size: 17)
-                        .foregroundStyle(dim ? Theme.quiet : Theme.ink)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(quiet)
-                        .scaledFont(size: 14)
-                        .foregroundStyle(Theme.quiet)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-            .overlay(alignment: .bottom) { Rectangle().fill(Theme.bone.opacity(0.10)).frame(height: 1) }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
-    /// A day within the next 7 days, today included.
-    private func soon(_ day: Date) -> Bool {
-        let cal = Calendar.current
-        let n = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: day)).day ?? 99
-        return n >= 0 && n <= 7
-    }
-
-    /// "2 weeks ago, from Safari"
-    private func meta(_ s: Save) -> String {
-        s.byline().replacingOccurrences(of: "You, ", with: "")
     }
 }

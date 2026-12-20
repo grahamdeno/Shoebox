@@ -85,6 +85,23 @@ struct ScaledFont: ViewModifier {
 
 /// The type ramp, at the default text size: caption, meta, body, lead, title, writing, headline, display. Matches
 /// design/tokens.json `font.size`.
+enum TypeRole {
+    case caption, meta, body, lead, title, writing, headline, display
+
+    var size: CGFloat {
+        switch self {
+        case .caption: return TypeRamp.caption
+        case .meta: return TypeRamp.meta
+        case .body: return TypeRamp.body
+        case .lead: return TypeRamp.lead
+        case .title: return TypeRamp.title
+        case .writing: return TypeRamp.writing
+        case .headline: return TypeRamp.headline
+        case .display: return TypeRamp.display
+        }
+    }
+}
+
 enum TypeRamp {
     static let caption: CGFloat = 13
     static let meta: CGFloat = 15
@@ -108,5 +125,9 @@ enum TypeRamp {
 extension View {
     func scaledFont(size: CGFloat, weight: Font.Weight = .regular) -> some View {
         modifier(ScaledFont(size: size, weight: weight))
+    }
+
+    func typeRole(_ role: TypeRole, weight: Font.Weight = .regular) -> some View {
+        modifier(ScaledFont(size: role.size, weight: weight))
     }
 }

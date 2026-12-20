@@ -1,6 +1,7 @@
 import Foundation
 import ShoeboxCore
 
+
 /// Finds the date a post is about, in the post's own words, so it can come back at the right time.
 /// Plain rules on the phone, no network. Only dates still ahead of the day the post was kept count:
 /// a date already past is history, not an event.

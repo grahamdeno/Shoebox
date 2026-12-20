@@ -134,6 +134,7 @@ enum Prefs {
     }
 
     /// Find a stock picture for posts that have none. On unless turned off in Settings.
+    /// A link's own preview is preferred; a stock picture fills the rest. Health, money and legal posts are never looked up.
     static var stockPictures: Bool {
         get { d.object(forKey: "stockPictures") as? Bool ?? true }
         set { d.set(newValue, forKey: "stockPictures") }
@@ -279,5 +280,11 @@ enum Prefs {
     static var lastOpenDay: String? {
         get { d.string(forKey: "lastOpenDay") }
         set { d.set(newValue, forKey: "lastOpenDay") }
+    }
+
+    /// The notification ask has been shown after the first save.
+    static var askedNotifyAfterSave: Bool {
+        get { d.bool(forKey: "askedNotifyAfterSave") }
+        set { d.set(newValue, forKey: "askedNotifyAfterSave") }
     }
 }

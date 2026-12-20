@@ -148,10 +148,21 @@ public enum EmailRules {
     /// Days the email itself names: written dates, and weekdays within the two weeks after it arrived.
     public static func days(in text: String, received: Date, calendar: Calendar) -> Set<Date> {
         var out = Set<Date>()
-        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
-            for m in detector.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
-                if let d = m.date { out.insert(calendar.startOfDay(for: d)) }
+        // NSDataDetector dates a bare weekday from the day the phone reads the mail, not the day it arrived.
+        // Weekdays are resolved from `received` below, so a Sunday read does not turn "Friday" into Christmas.
+        for hit in DateDetect.matches(in: text) where !DateDetect.isBareWeekday(hit.phrase) {
+            var placed = DateDetect.onCalendar(hit.date, calendar: calendar)
+            if !DateDetect.hasYear(hit.phrase) {
+                var parts = calendar.dateComponents([.month, .day], from: placed)
+                parts.year = calendar.component(.year, from: received)
+                if var d = calendar.date(from: parts) {
+                    if d < calendar.date(byAdding: .day, value: -60, to: received) ?? received {
+                        d = calendar.date(byAdding: .year, value: 1, to: d) ?? d
+                    }
+                    placed = d
+                }
             }
+            out.insert(calendar.startOfDay(for: placed))
         }
         let lower = text.lowercased()
         let names = calendar.weekdaySymbols.map { $0.lowercased() }
@@ -161,7 +172,8 @@ public enum EmailRules {
             if lower.contains(names[w - 1]) { out.insert(calendar.startOfDay(for: d)) }
         }
         // Month-day pairs written without a year ("Nov 20", "November 20th") resolve to the next such day.
-        let months = calendar.shortMonthSymbols.map { $0.lowercased() }
+        // English prefixes, not the calendar's locale symbols: a runner with no locale still reads "Nov 11".
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
         let scanner = lower.replacingOccurrences(of: ",", with: " ").replacingOccurrences(of: ".", with: " ")
         let tokens = scanner.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).map(String.init)
         // The same pairs written day first ("20 Nov", "20th of November"): the capital of "May" is read from the original.

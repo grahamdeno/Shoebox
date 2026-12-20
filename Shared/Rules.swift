@@ -1,4 +1,5 @@
 import Foundation
+import ShoeboxCore
 
 /// What is on Today right now. Pure logic, no UI, so it can be tested.
 struct TodayRules {
@@ -69,14 +70,12 @@ struct TodayRules {
         let fresh = due.filter { $0.status == .today && !datedSoon($0, now: now) && $0.seenOn == nil
             && calendar.isDate($0.createdAt, inSameDayAs: now) }.sorted { $0.createdAt < $1.createdAt }
         let freshIds = Set(fresh.map(\.id))
-        let pile = due.filter { $0.status == .today && !datedSoon($0, now: now) && !freshIds.contains($0.id) }.sorted { a, b in
-            switch (a.seenOn, b.seenOn) {
-            case let (x?, y?): return x < y
-            case (.some, nil): return true
-            case (nil, .some): return false
-            case (nil, nil): return a.createdAt < b.createdAt
-            }
-        }
+        let pileSaves = due.filter { $0.status == .today && !datedSoon($0, now: now) && !freshIds.contains($0.id) }
+        let ranked = QueueRank.order(pileSaves.map {
+            RankItem(id: $0.id.uuidString, seenOn: $0.seenOn, createdAt: $0.createdAt, eventDate: $0.eventDate, returnDate: $0.returnDate)
+        })
+        let byRank = Dictionary(pileSaves.map { ($0.id.uuidString, $0) }, uniquingKeysWith: { a, _ in a })
+        let pile = ranked.compactMap { byRank[$0.id] }
         if previousDay == dayKey(now) {
             var ids = previousIds
             for s in returning + fresh where !ids.contains(s.id.uuidString) { ids.append(s.id.uuidString) }
@@ -195,8 +194,8 @@ struct AwayReport: Equatable {
     var line: String {
         var parts: [String] = []
         if cameBack > 0 { parts.append("\(cameBack) came back.") }
-        if passed == 1 { parts.append("1 event passed; it's in Put away.") }
-        else if passed > 1 { parts.append("\(passed) events passed; they're in Put away.") }
+        if passed == 1 { parts.append("1 event passed; it's in Done.") }
+        else if passed > 1 { parts.append("\(passed) events passed; they're in Done.") }
         return parts.joined(separator: " ")
     }
 }
@@ -205,26 +204,30 @@ struct AwayReport: Equatable {
 struct SaveActions {
     var calendar: Calendar = .current
 
-    /// Reminder days for a dated save: 5 days before, 1 day before, on the day, at 8 AM.
+    /// Reminder days for a dated save: 5 days before and 1 day before, at 8 AM. At most twice.
     func reminders(for eventDate: Date) -> [Date] {
-        let day = calendar.startOfDay(for: eventDate)
-        return [-5, -1, 0].compactMap { offset in
-            guard let d = calendar.date(byAdding: .day, value: offset, to: day) else { return nil }
-            return calendar.date(byAdding: .hour, value: 8, to: d)
-        }
+        DatedReminders.reminders(for: eventDate, calendar: calendar)
     }
 
-    /// Swipe up. Seen once, gone until tomorrow. A dated save seen before its window waits for 5 days before
-    /// the day; from then on it comes back every day until you put it away (after its day it moves to Kept).
-    func pass(_ s: Save, now: Date) {
+    /// Later. Seen once. A dated save waits for the next of its two reminders, never every day.
+    /// An undated save backs off 1, 3, 7, then 21 days.
+    func pass(_ s: Save, now: Date, log: SkipLog = .shared) {
         s.seenOn = now
-        if let event = s.eventDate, let start = reminders(for: event).first,
-           calendar.startOfDay(for: now) < calendar.startOfDay(for: start) {
+        let skips = log.bump(s.id)
+        if let event = s.eventDate {
+            if let next = DatedReminders.next(after: now, event: event, calendar: calendar) {
+                s.status = .away
+                s.returnDate = next
+            } else {
+                // Both reminders have passed: wait until the day after, then it moves to Done.
+                let day = calendar.startOfDay(for: event)
+                let after = calendar.date(byAdding: .day, value: 1, to: day) ?? day
+                s.status = .away
+                s.returnDate = calendar.date(byAdding: .hour, value: 8, to: after) ?? after
+            }
+        } else {
             s.status = .away
-            s.returnDate = start
-        } else if s.eventDate != nil {
-            s.status = .today
-            s.returnDate = nil
+            s.returnDate = Resurface.returnDate(afterSkip: skips, now: now, calendar: calendar)
         }
         s.updatedAt = now
     }
@@ -267,15 +270,18 @@ struct SaveActions {
 }
 
 extension SaveActions {
-    /// Next (flick up): back when your why says (a weekday, the weekend, tonight), else tomorrow.
-    /// Dated posts keep their own schedule of reminders. Returns the words for the Undo message.
+    /// Later (flick up or the Later button): back when your why says, else the skip backoff.
+    /// Dated posts keep their two reminders. After 3 skips, ask if it is still wanted.
     func next(_ s: Save, planner: LaterPlanner, now: Date) -> String {
         if s.eventDate == nil, let when = planner.match(words: s.note, now: now) {
             later(s, until: when.date, now: now)
+            SkipLog.shared.bump(s.id)
             return "Back " + (when.label == "Tomorrow" ? "tomorrow" : when.label)
         }
         pass(s, now: now)
-        // Say the day, not the rule: "Back Monday", "Back Nov 9" (UX-8: "Back 5 days before" never said when).
+        if Resurface.stillWantThis(skipCount: SkipLog.shared.count(s.id)), s.eventDate == nil {
+            return "Still want this?"
+        }
         if s.status == .away, let back = s.returnDate {
             let label = LaterPlanner(calendar: calendar).label(for: back, now: now)
             return "Back " + (["Today", "Tomorrow", "This weekend"].contains(label) ? label.lowercased() : label)
@@ -294,8 +300,10 @@ struct SaveSnapshot {
     /// When it was put away, if it was, so Undo puts "Just put away" back as it was.
     let putAwayAt: Date?
     let log: PutAwayLog
+    let skipCount: Int
+    let skips: SkipLog
 
-    init(_ s: Save, log: PutAwayLog = .shared) {
+    init(_ s: Save, log: PutAwayLog = .shared, skips: SkipLog = .shared) {
         status = s.status
         returnDate = s.returnDate
         seenOn = s.seenOn
@@ -303,6 +311,8 @@ struct SaveSnapshot {
         updatedAt = s.updatedAt
         putAwayAt = log.at(s.id)
         self.log = log
+        skipCount = skips.count(s.id)
+        self.skips = skips
     }
 
     func restore(_ s: Save) {
@@ -312,5 +322,6 @@ struct SaveSnapshot {
         s.deletedAt = deletedAt
         s.updatedAt = updatedAt
         log.set(s.id, putAwayAt)
+        skips.set(s.id, skipCount)
     }
 }

@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
 import UIKit
@@ -22,7 +23,6 @@ struct EditSheet: View {
     @State private var hasDate: Bool
     @State private var hasTime: Bool
     @State private var date: Date
-    @State private var status = "Changes save as you go."
     @State private var anySaved = false
     @State private var deleted = false
     @State private var pending: Task<Void, Never>?
@@ -39,7 +39,9 @@ struct EditSheet: View {
     private let dateFloor: Date
     /// When it comes back. Let my words decide keeps where it is now.
     @State private var choice: ReturnChoice = .auto
-    @State private var showReturn = false
+    @State private var who: String
+    @State private var photoItem: PhotosPickerItem?
+    @State private var photoData: Data?
     /// Where the post was when Edit opened, so "Let my words decide" puts it back.
     private let startStatus: SaveStatus
     private let startReturn: Date?
@@ -67,6 +69,12 @@ struct EditSheet: View {
         startReturn = save.returnDate
         startSeen = save.seenOn
         dateFloor = Calendar.current.startOfDay(for: min(save.eventDate ?? Clock.now, Clock.now))
+        _who = State(initialValue: save.forWhom)
+        _photoData = State(initialValue: save.imageData)
+    }
+
+    private var people: [String] {
+        People.load().people.map(\.name).filter { !$0.isEmpty }
     }
 
     /// Your own writing can be edited in full. A page's text is the page's, so it is left alone.
@@ -74,12 +82,8 @@ struct EditSheet: View {
 
     var body: some View {
         WritingSurface(leading: "Close", onLeading: { dismiss() }) {
-            PostPhoto(id: save.id, data: save.imageData, topClear: 100, bottomClear: 330)
+            PostPhoto(id: save.id, data: photoData, topClear: 100, bottomClear: 330)
         } panel: {
-            Text(status)
-                .scaledFont(size: 13, weight: status == "Saved" ? .semibold : .regular)
-                .foregroundStyle(status == "Saved" ? Theme.sunflower : Theme.onPhoto.opacity(0.75))
-
             TextField("Title", text: $title,
                       prompt: Text("Title").foregroundStyle(Theme.onPhoto.opacity(0.45)), axis: .vertical)
                 .scaledFont(size: 24, weight: .semibold)
@@ -104,22 +108,34 @@ struct EditSheet: View {
                 dateRow
             }
 
-            // Bring it back on a day you choose, for a post you already have (GD-7).
-            SurfaceWhen(text: whenText) { showReturn = true }
+            whenChips
+            whoChips
+            photoRow
 
             HStack {
-                // Soft and to the left, away from Keep.
-                Button(action: delete) { SurfaceWord(text: "Delete", quiet: true) }
-                    .buttonStyle(.plain)
+                Button(action: delete) {
+                    Text("Delete")
+                        .scaledFont(size: 17, weight: .medium)
+                        .foregroundStyle(Theme.brick)
+                        .frame(minHeight: Metrics.touchMin)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
                 Spacer(minLength: 0)
-                SurfaceKeep(action: keep)
+                SurfaceKeep(text: "Done", action: keep)
             }
         }
-        .sheet(isPresented: $showReturn) {
-            ReturnSheet(choice: $choice, autoLine: autoWhen)
-                .presentationDetents([.height(420)])
+        .onChange(of: photoItem) { _, item in
+            Task {
+                guard let data = try? await item?.loadTransferable(type: Data.self) else { return }
+                photoData = data
+                save.imageData = data
+                save.imageSource = "photo"
+                save.updatedAt = Clock.now
+                try? context.save()
+                anySaved = true
+            }
         }
-        .onChange(of: choice) { _, c in applyWhen(c) }
         .presentationDetents([.large])
         .presentationBackground(Theme.plumNight)
         .onChange(of: title) { _, _ in changed() }
@@ -143,36 +159,130 @@ struct EditSheet: View {
                     .labelsHidden()
                     .datePickerStyle(.compact)
                     .tint(Theme.sunflower)
-                HStack(spacing: 22) {
-                    word(hasTime ? "No time" : "Add a time") { hasTime.toggle() }
-                    word("Clear date") { hasDate = false; hasTime = false }
+                HStack(spacing: 8) {
+                    pill(hasTime ? "No time" : "Add a time") { hasTime.toggle() }
+                    pill("Clear date") { hasDate = false; hasTime = false }
                 }
             } else {
-                word("Add a date") { hasDate = true }
+                pill("Add a date") { hasDate = true }
             }
         }
     }
 
-    private func word(_ text: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { SurfaceWord(text: text) }
-            .buttonStyle(.plain)
+    private var whenChips: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("When")
+                .scaledFont(size: 15)
+                .foregroundStyle(Theme.onPhoto.opacity(0.6))
+            HStack(spacing: 8) {
+                pill("Today", on: save.status == .today && choice == .auto) { setWhen(.today) }
+                pill("Tomorrow", on: choice == .tomorrow) { setWhen(.tomorrow) }
+                pill("Next week", on: choice == .nextWeek) { setWhen(.nextWeek) }
+                pill("Put away", on: save.status == .kept) { setWhen(.kept) }
+            }
+        }
+        .padding(.top, 8)
+    }
+
+    private var whoChips: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("For")
+                .scaledFont(size: 15)
+                .foregroundStyle(Theme.onPhoto.opacity(0.6))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(people, id: \.self) { name in
+                        pill(name, on: who == name) {
+                            who = who == name ? "" : name
+                            save.forWhom = who
+                            save.updatedAt = Clock.now
+                            try? context.save()
+                            anySaved = true
+                        }
+                    }
+                    pill("You", on: who.isEmpty) {
+                        who = ""
+                        save.forWhom = ""
+                        save.updatedAt = Clock.now
+                        try? context.save()
+                        anySaved = true
+                    }
+                }
+            }
+        }
+    }
+
+    private var photoRow: some View {
+        HStack(spacing: 8) {
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                Text(photoData == nil ? "Add a photo" : "Swap photo")
+                    .scaledFont(size: 15, weight: .semibold)
+                    .foregroundStyle(Theme.onPhoto)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Theme.onPhoto.opacity(0.12), in: Capsule())
+            }
+            if photoData != nil {
+                Button {
+                    photoData = nil
+                    photoItem = nil
+                    save.imageData = nil
+                    save.imageSource = nil
+                    save.updatedAt = Clock.now
+                    try? context.save()
+                    anySaved = true
+                } label: {
+                    Text("Clear photo")
+                        .scaledFont(size: 15, weight: .semibold)
+                        .foregroundStyle(Theme.onPhoto)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(Theme.onPhoto.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    private func pill(_ text: String, on: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text)
+                .scaledFont(size: 15, weight: .semibold)
+                .foregroundStyle(on ? Theme.lidInk : Theme.onPhoto)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(on ? Theme.sunflower : Theme.onPhoto.opacity(0.12), in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func setWhen(_ place: SaveStatus) {
+        let now = Clock.now
+        switch place {
+        case .today:
+            choice = .auto
+            save.status = .today
+            save.returnDate = nil
+            save.seenOn = nil
+        case .away:
+            break
+        case .kept:
+            choice = .auto
+            SaveActions().done(save, now: now)
+        }
+        save.updatedAt = now
+        try? context.save()
+        anySaved = true
+    }
+
+    private func setWhen(_ c: ReturnChoice) {
+        choice = c
+        applyWhen(c)
     }
 
     // MARK: When it comes back
-
-    /// What the line says: the day you chose, or where the post is now.
-    private var whenText: String {
-        if choice != .auto { return ReturnLine.text(choice, event: nil, why: "") }
-        return autoWhen
-    }
-
-    private var autoWhen: String {
-        let now = Clock.now
-        if startStatus == .kept { return "Put away" }
-        if startStatus == .away, let r = startReturn, r > now { return ReturnLine.back(r, now: now) }
-        if hasDate, let back = save.returnsLine(now: now) { return back }
-        return "On Today now"
-    }
 
     /// A day you chose: the post waits in the Shoebox until that morning, then comes out on Today. Its date, if it
     /// has one, is kept. "Let my words decide" puts it back where it was.
@@ -191,14 +301,12 @@ struct EditSheet: View {
         save.updatedAt = now
         try? context.save()
         anySaved = true
-        status = "Saved"
     }
 
     // MARK: Saving
 
     /// Something changed: save it a moment after typing stops.
     private func changed() {
-        status = "Changes save as you go."
         pending?.cancel()
         pending = Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))
@@ -241,7 +349,6 @@ struct EditSheet: View {
         save.updatedAt = Clock.now
         try? context.save()
         anySaved = true
-        status = "Saved"
         return true
     }
 

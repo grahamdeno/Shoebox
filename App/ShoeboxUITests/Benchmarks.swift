@@ -30,13 +30,13 @@ final class Benchmarks: XCTestCase {
         a.respond("Undo to the post back") { a.counter == before }
         a.done("next, then undo", a.counter == before)
 
-        // Put away, then Undo.
-        a.begin("put away, then undo")
-        a.pullDown()
-        a.respond("pull down to Undo") { a.app.buttons["Undo"].exists }
+        // Done, then Undo.
+        a.begin("done, then undo")
+        a.tap("Done", a.app.buttons["Done"])
+        a.respond("Done to Undo") { a.app.buttons["Undo"].exists }
         a.tap("Undo", a.app.buttons["Undo"])
-        a.respond("Undo to the post back after Put away") { a.counter == before }
-        a.done("put away, then undo", a.counter == before)
+        a.respond("Undo to the post back after Done") { a.counter == before }
+        a.done("done, then undo", a.counter == before)
 
         // Keep a note with a reason that names a day.
         a.launch()
@@ -46,7 +46,7 @@ final class Benchmarks: XCTestCase {
         a.respond("+ New to the writing screen") { a.field("write.words", "What to keep", "Paste a link or write a note").exists }
         a.tap("the words", a.field("write.words", "What to keep", "Paste a link or write a note"))
         a.app.typeText("Call the dentist about Sam's cleaning")
-        a.tap("Why", a.field("write.why", "Why", "Optional. Before the trip"))
+        a.tap("Note", a.field("write.why", "Note", "Just for you, like “bring cash”"))
         a.app.typeText("Before Friday")
         a.tap("Keep", a.app.buttons["Keep"], severity: 4)
         a.respond("Keep to Today") { a.app.buttons["Keep something new"].exists }
@@ -56,13 +56,13 @@ final class Benchmarks: XCTestCase {
         // Find the post put away a moment ago.
         a.launch()
         let title = a.app.staticTexts.allElementsBoundByIndex.first { $0.exists && $0.label.count > 8 && !$0.label.contains(" of ") }?.label ?? ""
-        a.pullDown()
+        a.tap("Done", a.app.buttons["Done"])
         a.pause(6.5)
-        a.begin("find what you put away")
+        a.begin("find what you finished")
         a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.respond("box to the Shoebox") { a.app.buttons["Settings"].exists }
-        a.tap("Put away (n)", a.button(startingWith: "Put away ("))
-        a.respond("Put away (n) to the list") { a.text(containing: "Just put away").exists }
+        a.tap("Done tab", a.app.buttons["Done"])
+        a.respond("Done tab to the list") { a.app.buttons["All saved"].exists || a.app.buttons["Done"].exists }
         a.shot("found")
         a.done("find what you put away", !title.isEmpty && a.text(containing: String(title.prefix(18))).exists)
 
@@ -72,14 +72,14 @@ final class Benchmarks: XCTestCase {
         a.tap("the box", a.app.buttons["today.box"], severity: 4)
         a.respond("box to the Shoebox, again") { a.app.buttons["Settings"].exists }
         a.tap("Settings", a.app.buttons["Settings"])
-        a.respond("Settings opens") { a.button(startingWith: "Each day").exists }
-        a.tap("Each day", a.button(startingWith: "Each day"))
-        a.respond("Each day opens") { a.app.buttons["5"].exists }
+        a.respond("Settings opens") { a.button(startingWith: "Posts each day").exists }
+        a.tap("Posts each day", a.button(startingWith: "Posts each day"))
+        a.respond("Posts each day opens") { a.app.buttons["5"].exists }
         a.tap("5", a.app.buttons["5"])
         a.pause(0.6)
         a.shot("each-day-5")
         a.button(startingWith: "‹ Settings").tap()
         a.pause(0.6)
-        a.done("change how many a day", a.button(startingWith: "Each day").label.contains("5"))
+        a.done("change how many a day", a.button(startingWith: "Posts each day").label.contains("5"))
     }
 }

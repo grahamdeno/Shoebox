@@ -32,13 +32,16 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(rules.isOnToday(s, now: date(2026, 10, 31, 8)))
     }
 
-    func testPassNeverQuiets() {
+    func testPassBacksOffInsteadOfEveryDay() {
+        SkipLog.shared.clear()
         let s = Save(title: "A")
-        for day in 0..<10 {
-            let t = date(2026, 10, 30 + 0, 9).addingTimeInterval(Double(day) * 86_400)
-            XCTAssertTrue(rules.isOnToday(s, now: t), "day \(day)")
-            actions.pass(s, now: t)
-        }
+        actions.pass(s, now: now)
+        XCTAssertEqual(s.status, .away)
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 10, 31, 7)))
+        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 10, 31, 8)))
+        actions.pass(s, now: date(2026, 10, 31, 9))
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 2, 9)))
+        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 3, 8)))
     }
 
     func testDoneLeavesToday() {
@@ -83,22 +86,22 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(rules.isOnToday(s, now: now))
     }
 
-    func testDatedSaveReturnsFiveDaysOneDayAndOnTheDay() {
+    func testDatedSaveReturnsFiveDaysAndOneDayBefore() {
+        SkipLog.shared.clear()
         let event = date(2026, 11, 12)
         XCTAssertEqual(actions.reminders(for: event), [
-            date(2026, 11, 7, 8), date(2026, 11, 11, 8), date(2026, 11, 12, 8),
+            date(2026, 11, 7, 8), date(2026, 11, 11, 8),
         ])
         let s = Save(title: "Picture day", status: .away, returnDate: date(2026, 11, 7, 8), eventDate: event)
         XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 6, 20)))
         XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 7, 9)))
-        // From 5 days before, Next only skips today: it is back every day until put away.
         actions.pass(s, now: date(2026, 11, 7, 9))
-        XCTAssertEqual(s.status, .today)
-        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 7, 20)))
-        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 8, 7)))
-        actions.pass(s, now: date(2026, 11, 12, 9))
-        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 12, 9)) == false)
-        // After its day it is past, off Today, and moves to Kept.
+        XCTAssertEqual(s.status, .away)
+        XCTAssertEqual(s.returnDate, date(2026, 11, 11, 8))
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 8, 7)))
+        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 11, 9)))
+        actions.pass(s, now: date(2026, 11, 11, 9))
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 12, 9)))
         XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 13, 9)))
         XCTAssertEqual(rules.retirePast([s], now: date(2026, 11, 13, 9)), 1)
         XCTAssertEqual(s.status, .kept)
@@ -145,13 +148,13 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(rules.today(all, ids: ids, now: now).map(\.title), ["Picture day", "p1", "p2"])
     }
 
-    func testPassedPostsComeBackFirstTomorrow() {
+    func testUnseenPostsComeBeforeSkipped() {
         let a = Save(title: "a", createdAt: date(2026, 10, 1))
         let b = Save(title: "b", createdAt: date(2026, 10, 2))
         let passed = Save(title: "passed", createdAt: date(2026, 10, 20))
         passed.seenOn = date(2026, 10, 29, 9)
         let ids = rules.pick([a, b, passed], now: now, previousDay: nil, previousIds: [], perDay: 2)
-        XCTAssertEqual(rules.today([a, b, passed], ids: ids, now: now).map(\.title), ["passed", "a"])
+        XCTAssertEqual(rules.today([a, b, passed], ids: ids, now: now).map(\.title), ["a", "b"])
     }
 
     func testPickHoldsForTheDaySoTheCountOnlyGoesDown() {
@@ -237,8 +240,8 @@ final class LaterPlannerTests: XCTestCase {
     func testNoDateFallsBackToNextWeek() {
         let s = Save(title: "Cast iron", note: "")
         let result = planner.suggestion(for: s, now: now)
-        XCTAssertEqual(result.date, date(2026, 11, 2, 8))
-        XCTAssertEqual(result.label, "Next week" )
+        XCTAssertEqual(result.date, date(2026, 10, 31, 8))
+        XCTAssertEqual(result.label, "Tomorrow")
     }
 
     func testDatedSaveSuggestsNextReminder() {

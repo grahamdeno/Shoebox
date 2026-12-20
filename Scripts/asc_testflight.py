@@ -92,8 +92,14 @@ def main():
         return 1
     for g in chosen:
         status, data = call("POST", "/betaGroups/%s/relationships/builds" % g["id"], {"data": [{"type": "builds", "id": build}]})
-        print("Added to %s: %s" % (g["attributes"].get("name"), "ok" if status in (200, 204) else "HTTP %s" % status))
-        if status not in (200, 204):
+        name = g["attributes"].get("name")
+        if status in (200, 204):
+            print("Added to %s: ok" % name)
+        elif status in (409, 422):
+            # Internal groups such as "Me" auto-distribute. Already there is not a failure.
+            print("Added to %s: already there (HTTP %s)" % (name, status))
+        else:
+            print("Added to %s: HTTP %s" % (name, status))
             return 1
 
     # External group and Beta App Review. TestFlight's auto-notify on the group decides who hears; nothing here does.
@@ -109,10 +115,13 @@ def main():
         print("::warning::No external TestFlight group named %r" % external)
         return 1
     status, data = call("POST", "/betaGroups/%s/relationships/builds" % group["id"], {"data": [{"type": "builds", "id": build}]})
-    if status not in (200, 204):
+    if status in (200, 204):
+        print("Added to %s: ok" % external)
+    elif status in (409, 422):
+        print("Added to %s: already there (HTTP %s)" % (external, status))
+    else:
         print("::warning::Could not add build %s to %s (HTTP %s): %s" % (number, external, status, errors(data)))
         return 1
-    print("Added to %s: ok" % external)
     status, data = call("POST", "/betaAppReviewSubmissions",
                         {"data": {"type": "betaAppReviewSubmissions",
                                   "relationships": {"build": {"data": {"type": "builds", "id": build}}}}})

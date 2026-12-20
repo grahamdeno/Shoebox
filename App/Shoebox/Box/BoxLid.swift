@@ -97,11 +97,9 @@ struct GlassSheet<Content: View>: View {
         let background = GlassPlumBackground(scheme: scheme, topRadius: topRadius)
         if inPresentation {
             content
-                .environment(\.colorScheme, .dark)
                 .presentationBackground { background }
         } else {
             content
-                .environment(\.colorScheme, .dark)
                 .background { background }
         }
     }

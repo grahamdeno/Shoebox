@@ -1,4 +1,5 @@
 import Foundation
+import ShoeboxCore
 import SwiftData
 import UserNotifications
 
@@ -13,8 +14,8 @@ enum Notifier {
 
     /// The two buttons, registered once at launch.
     nonisolated static func registerActions() {
-        let next = UNNotificationAction(identifier: nextAction, title: "Next", options: [])
-        let away = UNNotificationAction(identifier: awayAction, title: "Put away", options: [])
+        let next = UNNotificationAction(identifier: nextAction, title: "Later", options: [])
+        let away = UNNotificationAction(identifier: awayAction, title: "Done", options: [])
         let daily = UNNotificationCategory(identifier: category, actions: [next, away], intentIdentifiers: [], options: [])
         UNUserNotificationCenter.current().setNotificationCategories([daily])
     }
@@ -89,8 +90,8 @@ enum Notifier {
             let posts = rules.today(all, ids: ids, now: at)
             guard let first = posts.first else { continue }
             out.append(Planned(at: at,
-                               title: posts.count == 1 ? "1 came out of the box" : "\(posts.count) came out of the box",
-                               body: posts.count == 1 ? first.headline : "\(first.headline), plus \(posts.count - 1) more.",
+                               title: NotificationCopy.title(firstHeadline: first.headline, count: posts.count),
+                               body: posts.count == 1 ? "Ready when you are." : "Open Today to go through them.",
                                post: first.id.uuidString))
         }
         return out

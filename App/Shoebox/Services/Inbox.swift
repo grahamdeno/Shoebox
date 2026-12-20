@@ -219,7 +219,18 @@ enum Inbox {
         })
         if unopened > 0 { noteUnopened(unopened) }
         if !saved { return 0 }
+        if added > 0 { arrivalNote(added: added, context: context, now: now) }
         return added
+    }
+
+    /// A quiet confirmation post when forwarded mail lands, so the first newsletter is visible on Today.
+    private static func arrivalNote(added: Int, context: ModelContext, now: Date) {
+        let title = added == 1 ? "A newsletter arrived" : "A newsletter arrived: \(added) dates"
+        let s = Save(title: title, snippet: "The dates are in your Shoebox, back before the day.",
+                     body: "Forwarded mail landed and became posts on this phone.",
+                     origin: "your Shoebox email", kind: .note, createdAt: now)
+        context.insert(s)
+        try? context.save()
     }
 
     // MARK: Sealed mail

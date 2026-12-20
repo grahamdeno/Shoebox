@@ -38,6 +38,16 @@ final class Audit {
         app.launchArguments = a
         app.launch()
         pause(settle)
+        skipComingUp()
+    }
+
+    /// Demo data has dated posts, so Today opens on Coming up. Journeys that need a post flick past it.
+    func skipComingUp() {
+        let next = app.buttons["today.comingUp.next"]
+        if next.waitForExistence(timeout: 1.2) {
+            next.tap()
+            pause(0.6)
+        }
     }
 
     func pause(_ s: Double) { Thread.sleep(forTimeInterval: s) }

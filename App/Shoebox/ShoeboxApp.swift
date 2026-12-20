@@ -48,10 +48,10 @@ struct ShoeboxApp: App {
             let colors = UserDefaults.standard.string(forKey: "colors") ?? "pistachio"
             AppGroup.defaults.set(colors, forKey: "colors")
             AppGroup.defaults.set(colors, forKey: "colorsApplied")
-            AppGroup.defaults.set(0, forKey: "appearance")
+            AppGroup.defaults.set(UserDefaults.standard.integer(forKey: "appearance"), forKey: "appearance")
             // The daily limit starts at its default every demo launch, so a journey that changes it never changes the next.
             Prefs.perDay = Prefs.defaultPerDay
-            // Stock pictures on, except in the audit's no-photos run.
+            // Stock pictures stay on unless a demo asks for none.
             Prefs.stockPictures = (UserDefaults.standard.string(forKey: "dataset") ?? "") != "nophotos"
             // Plus in the audit (`-plusState store` or `beta`): the store's offer (shown from the first day since 1.0.1), or a tester's
             // free address. Never touches StoreKit's real state or the relay.
@@ -137,13 +137,13 @@ struct RootView: View {
     }
 }
 
-/// Shoebox is Plum, always: the light half was mostly forced dark already, and the jump to a bright end screen was the
-/// one place it showed (GD-17). Stone stays as a second set of colors.
+/// Follows the phone's Light and Dark mode, or the Appearance choice in Settings. Stone stays as a second set of colors.
 private struct AppearanceModifier: ViewModifier {
     /// Pistachio or Stone, as applied when Settings last closed. The colors read the choice each time they are drawn;
     /// changing this redraws everything. It follows the choice only once Settings is closed, so the redraw (which starts
     /// Today fresh) never happens under an open sheet.
     @AppStorage("colorsApplied", store: AppGroup.defaults) private var colors = "pistachio"
+    @AppStorage("appearance", store: AppGroup.defaults) private var appearance = 0
 
     func body(content: Content) -> some View {
         content
@@ -151,7 +151,7 @@ private struct AppearanceModifier: ViewModifier {
             // Text grows with the person's text size up to the second accessibility size; past that a full-screen post
             // and its panel no longer fit a phone.
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(appearance == 1 ? .light : appearance == 2 ? .dark : nil)
     }
 }
 
