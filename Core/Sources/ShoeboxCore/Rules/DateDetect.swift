@@ -68,4 +68,18 @@ enum DateDetect {
     static func days(in text: String, calendar: Calendar) -> [Date] {
         matches(in: text).map { calendar.startOfDay(for: onCalendar($0.date, calendar: calendar)) }
     }
+
+    /// "Friday", "next Monday": a weekday with no month or day number.
+    static func isBareWeekday(_ phrase: String) -> Bool {
+        let lower = phrase.lowercased()
+        let names = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+        guard names.contains(where: { lower.contains($0) }) else { return false }
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        if months.contains(where: { lower.contains($0) }) { return false }
+        return !lower.contains(where: \.isNumber)
+    }
+
+    static func hasYear(_ phrase: String) -> Bool {
+        phrase.range(of: #"\b\d{4}\b"#, options: .regularExpression) != nil
+    }
 }

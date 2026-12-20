@@ -148,7 +148,22 @@ public enum EmailRules {
     /// Days the email itself names: written dates, and weekdays within the two weeks after it arrived.
     public static func days(in text: String, received: Date, calendar: Calendar) -> Set<Date> {
         var out = Set<Date>()
-        for d in DateDetect.days(in: text, calendar: calendar) { out.insert(d) }
+        // NSDataDetector dates a bare weekday from the day the phone reads the mail, not the day it arrived.
+        // Weekdays are resolved from `received` below, so a Sunday read does not turn "Friday" into Christmas.
+        for hit in DateDetect.matches(in: text) where !DateDetect.isBareWeekday(hit.phrase) {
+            var placed = DateDetect.onCalendar(hit.date, calendar: calendar)
+            if !DateDetect.hasYear(hit.phrase) {
+                var parts = calendar.dateComponents([.month, .day], from: placed)
+                parts.year = calendar.component(.year, from: received)
+                if var d = calendar.date(from: parts) {
+                    if d < calendar.date(byAdding: .day, value: -60, to: received) ?? received {
+                        d = calendar.date(byAdding: .year, value: 1, to: d) ?? d
+                    }
+                    placed = d
+                }
+            }
+            out.insert(calendar.startOfDay(for: placed))
+        }
         let lower = text.lowercased()
         let names = calendar.weekdaySymbols.map { $0.lowercased() }
         for add in 0...14 {
