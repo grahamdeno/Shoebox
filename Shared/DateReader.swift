@@ -138,9 +138,6 @@ enum DateReader {
         if found == nil, !s.note.isEmpty {
             found = read(s.note, created: when, calendar: calendar, allowWeekdays: false)
         }
-        if found == nil, let parsed = DateParse.read(parts.joined(separator: "\n") + "\n" + s.note, now: when, calendar: calendar) {
-            found = DateReading(event: parsed.date, hasTime: parsed.hasTime, others: [])
-        }
         guard let r = found else { return false }
         s.eventDate = r.event
         s.eventHasTime = r.hasTime

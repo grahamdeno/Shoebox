@@ -40,7 +40,7 @@ enum SampleNewsletter {
         let lines = text.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         var made: [Save] = []
         for line in lines {
-            guard let parsed = DateReader.read(line, created: now) ?? DateParseBridge.read(line, now: now) else { continue }
+            guard let parsed = DateParseBridge.read(line, now: now) else { continue }
             let title = line.replacingOccurrences(of: parsed.phrase, with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             let s = Save(title: title.isEmpty ? line : String(title.prefix(90)), snippet: line, body: line,
                          origin: "a pasted newsletter", kind: .email, eventDate: parsed.date, createdAt: now)
