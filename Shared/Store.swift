@@ -133,9 +133,10 @@ enum Prefs {
         set { d.set(newValue, forKey: "datesBackfilled1") }
     }
 
-    /// Find a stock picture for posts that have none. On unless turned off in Settings.
+    /// Find a stock picture for posts that have none. Off unless turned on in Settings.
+    /// Email and dated posts never take a stock picture; real saved photos stay.
     static var stockPictures: Bool {
-        get { d.object(forKey: "stockPictures") as? Bool ?? true }
+        get { d.object(forKey: "stockPictures") as? Bool ?? false }
         set { d.set(newValue, forKey: "stockPictures") }
     }
 
@@ -279,5 +280,11 @@ enum Prefs {
     static var lastOpenDay: String? {
         get { d.string(forKey: "lastOpenDay") }
         set { d.set(newValue, forKey: "lastOpenDay") }
+    }
+
+    /// The notification ask has been shown after the first save.
+    static var askedNotifyAfterSave: Bool {
+        get { d.bool(forKey: "askedNotifyAfterSave") }
+        set { d.set(newValue, forKey: "askedNotifyAfterSave") }
     }
 }

@@ -42,6 +42,8 @@ enum StockPhoto {
     @discardableResult
     static func fill(_ s: Save) async -> Outcome {
         guard Prefs.stockPictures, s.imageData == nil, s.deletedAt == nil, s.kind != .photo else { return .skipped }
+        // Fake stock pictures stay off for email and dated posts. Real saved photos still show.
+        if s.kind == .email || s.eventDate != nil { return .skipped }
         if recentlyTried(s) { return .skipped }
         let previous = s.stockTriedAt
         s.stockTriedAt = Clock.now

@@ -40,7 +40,7 @@ final class TimeReplay: XCTestCase {
                 a.check("day 9: Picture day is on Today", found, severity: 4)
                 if found {
                     a.shot("day9-picture-day")
-                    a.pullDown(); a.pause(6)
+                    a.tap("Done", a.app.buttons["Done"]); a.pause(6)
                 }
                 a.launch(args)
             }
@@ -49,22 +49,21 @@ final class TimeReplay: XCTestCase {
             a.pause(1.2)
             a.shot("day\(day)-shoebox")
             a.labels("day\(day)-shoebox")
-            let putAway = a.button(startingWith: "Put away (")
-            if putAway.exists {
-                putAway.tap(); a.pause(1)
-                a.shot("day\(day)-put-away")
-                a.labels("day\(day)-put-away")
-                let just = a.text(containing: "Just put away").exists
+            let doneTab = a.app.buttons["Done"]
+            if doneTab.exists {
+                doneTab.tap(); a.pause(1)
+                a.shot("day\(day)-done")
+                a.labels("day\(day)-done")
                 let picture = a.text(containing: "Picture day").exists
                 switch day {
-                case 11: a.check("day 11: Picture day is under Just put away", just && picture, severity: 3)
-                case 13: a.check("day 13: Just put away has let it go after 3 days", !just, severity: 2)
-                case 20: a.check("day 20: the week-one concert moved to Kept on its own", find(a, "Fall band concert"), severity: 3)
-                case 35: a.check("day 35: the winter concert is past and in Kept", find(a, "Winter band concert"), severity: 3)
+                case 11: a.check("day 11: Picture day is under Done", picture, severity: 3)
+                case 13: a.check("day 13: Picture day is still in Done", picture, severity: 2)
+                case 20: a.check("day 20: the week-one concert moved to Done on its own", find(a, "Fall band concert"), severity: 3)
+                case 35: a.check("day 35: the winter concert is past and in Done", find(a, "Winter band concert"), severity: 3)
                 default: break
                 }
             } else if day >= 11 {
-                a.check("day \(day): Put away (n) is offered", false, severity: 3)
+                a.check("day \(day): Done is offered", false, severity: 3)
             }
         }
     }
@@ -72,7 +71,7 @@ final class TimeReplay: XCTestCase {
     /// On screen, or found by searching Put away (topics are closed until tapped).
     private func find(_ a: Audit, _ title: String) -> Bool {
         if a.text(containing: title).exists { return true }
-        let search = a.field("Search everything")
+        let search = a.field("Search dates, kids, schools, or links")
         guard search.waitForExistence(timeout: 2) else { return false }
         search.tap()
         a.app.typeText(title)

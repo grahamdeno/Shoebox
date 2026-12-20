@@ -1,6 +1,7 @@
 import Foundation
 import ShoeboxCore
 
+
 /// Finds the date a post is about, in the post's own words, so it can come back at the right time.
 /// Plain rules on the phone, no network. Only dates still ahead of the day the post was kept count:
 /// a date already past is history, not an event.
@@ -136,6 +137,9 @@ enum DateReader {
         var found = read(parts.joined(separator: "\n"), created: when, calendar: calendar)
         if found == nil, !s.note.isEmpty {
             found = read(s.note, created: when, calendar: calendar, allowWeekdays: false)
+        }
+        if found == nil, let parsed = DateParse.read(parts.joined(separator: "\n") + "\n" + s.note, now: when, calendar: calendar) {
+            found = DateReading(event: parsed.date, hasTime: parsed.hasTime, others: [])
         }
         guard let r = found else { return false }
         s.eventDate = r.event

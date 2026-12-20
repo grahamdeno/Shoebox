@@ -1,15 +1,13 @@
 import PhotosUI
+import ShoeboxCore
 import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Keep something by hand. Most saves come from the share sheet or email.
-/// You write on the post you are making: its photo is the ground, the words and the why sit on one glass
-/// panel, and the bottom row holds Add and when it comes back. SPEC 2.5.
+/// + New: words, a live When preview, optional For and Note, Photo or file, Keep.
 struct AddSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    /// What was kept, so Today can say "Kept" with Undo for 5 seconds, as the share sheet does (1.0.1 item D).
     var onKept: ([Save]) -> Void = { _ in }
 
     @State private var text = ""
@@ -21,94 +19,109 @@ struct AddSheet: View {
     @State private var showPhotos = false
     @State private var showFiles = false
     @State private var showCamera = false
-    @State private var showReturn = false
+    @State private var showDay = false
     @State private var choice: ReturnChoice = .auto
+    @State private var who = ""
     @State private var groundID = UUID()
-    /// What the phone read from the photo. Shown lighter until you change it.
-    @State private var suggestedWords: String?
-    @State private var suggestedWhy: String?
-    @State private var reading = false
-    @State private var readTask: Task<Void, Never>?
     @FocusState private var focused: Bool
-    @FocusState private var whyFocused: Bool
+
+    private var people: [String] {
+        People.load().people.map(\.name).filter { !$0.isEmpty }
+    }
 
     var body: some View {
-        WritingSurface(onLeading: { dismiss() }) {
-            PostPhoto(id: groundID, data: photoData, topClear: 110, bottomClear: 330)
-        } panel: {
-            if let note = readNote {
-                Text(note)
-                    .scaledFont(size: 13)
-                    .foregroundStyle(Theme.sunflower)
-            }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    TextField("Paste a link or write a note", text: $text, axis: .vertical)
+                        .typeRole(.writing, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(2...6)
+                        .focused($focused)
+                        .accessibilityIdentifier("write.words")
+                        .padding(14)
+                        .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-            if let pickedFile {
-                Text(pickedFile.name)
-                    .scaledFont(size: 24, weight: .semibold)
-                    .foregroundStyle(Theme.onPhoto)
-                    .lineLimit(2)
-            } else {
-                TextField("What to keep", text: $text,
-                          prompt: Text("Paste a link or write a note").foregroundStyle(Theme.onPhoto.opacity(0.45)),
-                          axis: .vertical)
-                    .scaledFont(size: 24, weight: .semibold)
-                    .foregroundStyle(Theme.onPhoto.opacity(wordsDim ? 0.68 : 1))
-                    .lineLimit(1...6)
-                    .focused($focused)
-                    .accessibilityIdentifier("write.words")
-                    .onChange(of: text) { _, _ in error = "" }
-            }
-
-            if hasSomething {
-                SurfaceLine(label: "Why") {
-                    TextField("Why", text: $why,
-                              prompt: Text("Optional. Before the trip").foregroundStyle(Theme.onPhoto.opacity(0.4)))
-                        .opacity(whyDim ? 0.72 : 1)
-                        .submitLabel(.done)
-                        .onSubmit { if canKeep { keep() } }
-                        .focused($whyFocused)
-                        .accessibilityIdentifier("write.why")
-                }
-                // A tap anywhere on the line, the word Why included, goes to the field.
-                .contentShape(Rectangle())
-                .onTapGesture { whyFocused = true }
-            }
-
-            if !error.isEmpty {
-                Text(error)
-                    .scaledFont(size: 14)
-                    .foregroundStyle(Theme.noteInk)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
-            }
-
-            SurfaceWhen(text: returnText) { focused = false; whyFocused = false; showReturn = true }
-
-            HStack(spacing: 18) {
-                leftWord
-                if !hasSomething {
-                    // Paste without press and hold, and without the paste prompt (GD-13).
-                    PasteButton(payloadType: String.self) { strings in
-                        guard let first = strings.first else { return }
-                        Task { @MainActor in text = first; error = "" }
+                    if let preview {
+                        Text(preview)
+                            .typeRole(.body, weight: .semibold)
+                            .foregroundStyle(Theme.ink)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(Theme.lid.opacity(0.4), in: Capsule())
+                        if let phrase = parsed?.phrase, !phrase.isEmpty {
+                            Text("Found “\(phrase)” in what you typed")
+                                .typeRole(.meta)
+                                .foregroundStyle(Theme.quiet)
+                        }
                     }
-                    .labelStyle(.titleOnly)
-                    .buttonBorderShape(.roundedRectangle(radius: Metrics.wordRadius))
-                    .tint(Theme.onPhoto.opacity(0.22))
-                    .accessibilityIdentifier("write.paste")
+
+                    Text("WHEN")
+                        .typeRole(.caption, weight: .semibold)
+                        .foregroundStyle(Theme.quiet)
+                    whenChips
+
+                    HStack {
+                        Text("FOR")
+                            .typeRole(.caption, weight: .semibold)
+                            .foregroundStyle(Theme.quiet)
+                        Spacer()
+                        Text("Optional").typeRole(.meta).foregroundStyle(Theme.quiet)
+                    }
+                    forChips
+
+                    HStack {
+                        Text("NOTE")
+                            .typeRole(.caption, weight: .semibold)
+                            .foregroundStyle(Theme.quiet)
+                        Spacer()
+                        Text("Optional").typeRole(.meta).foregroundStyle(Theme.quiet)
+                    }
+                    TextField("Just for you, like “bring cash”", text: $why)
+                        .typeRole(.body)
+                        .padding(14)
+                        .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .accessibilityIdentifier("write.why")
+                    Text("Your note shows on the card. It never changes the date.")
+                        .typeRole(.meta)
+                        .foregroundStyle(Theme.quiet)
+
+                    if !error.isEmpty {
+                        Text(error).typeRole(.meta).foregroundStyle(Theme.brick)
+                    }
+
+                    HStack(spacing: 12) {
+                        photoOrFile
+                        PasteButton(payloadType: String.self) { strings in
+                            guard let first = strings.first else { return }
+                            Task { @MainActor in text = first }
+                        }
+                        .labelStyle(.titleAndIcon)
+                    }
                 }
-                Spacer(minLength: 0)
-                SurfaceKeep(enabled: canKeep, action: keep)
+                .padding(20)
+            }
+            .background(Theme.ground)
+            .navigationTitle("New")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Keep") { keep() }
+                        .disabled(!canKeep)
+                        .fontWeight(.semibold)
+                }
             }
         }
         .presentationDetents([.large])
-        .presentationBackground(Theme.plumNight)
         .onAppear { focused = true }
         .photosPicker(isPresented: $showPhotos, selection: $photo, matching: .images)
         .onChange(of: photo) { _, item in
             Task {
                 guard let data = try? await item?.loadTransferable(type: Data.self) else { return }
-                take(photo: data)
+                photoData = data
             }
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf, .image, .plainText, .rtf, .data],
@@ -116,111 +129,98 @@ struct AddSheet: View {
             guard case .success(let urls) = result, let url = urls.first else { return }
             Task {
                 let (file, problem) = await FileKeeper.read(url)
-                if let file { removePhoto(); pickedFile = file; error = "" } else if let problem { error = problem }
+                if let file { pickedFile = file; error = "" } else if let problem { error = problem }
             }
         }
         .fullScreenCover(isPresented: $showCamera) {
-            SystemCamera { data in take(photo: data) }
-                .ignoresSafeArea()
+            SystemCamera { data in photoData = data }.ignoresSafeArea()
         }
-        .sheet(isPresented: $showReturn) {
-            ReturnSheet(choice: $choice, autoLine: ReturnLine.text(.auto, event: event, why: why))
+        .sheet(isPresented: $showDay) {
+            ReturnSheet(choice: $choice, autoLine: preview ?? "We'll show it tomorrow")
                 .presentationDetents([.height(420)])
         }
     }
 
-    // MARK: The bottom row
-
-    @ViewBuilder private var leftWord: some View {
-        if photoData != nil {
-            Button { removePhoto() } label: { SurfaceWord(text: "Remove photo") }.buttonStyle(.plain)
-        } else if pickedFile != nil {
-            Button { pickedFile = nil } label: { SurfaceWord(text: "Remove file") }.buttonStyle(.plain)
-        } else {
-            Menu {
-                Button("Photo Library") { focused = false; showPhotos = true }
-                if SystemCamera.isAvailable {
-                    Button("Take Photo") { focused = false; showCamera = true }
-                }
-                Button("Choose File") { focused = false; showFiles = true }
-            } label: {
-                SurfaceWord(text: "Photo or file")
-            }
+    private var parsed: ParsedDate? {
+        let words = [text, why].joined(separator: " ")
+        return DateParse.read(words, now: Clock.now) ?? DateReader.read(words, created: Clock.now).map {
+            ParsedDate(date: $0.event, hasTime: $0.hasTime, phrase: "", label: DateParse.previewLabel($0.event, now: Clock.now))
         }
     }
 
-    private var returnText: String {
-        ReturnLine.text(choice, event: event, why: why)
-    }
-
-    /// The date the words are about, so the line can say when it comes back.
-    private var event: Date? {
-        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !t.isEmpty else { return nil }
-        return DateReader.read(t, created: Clock.now)?.event
-    }
-
-    // MARK: Suggestions from a photo
-
-    private var wordsDim: Bool { suggestedWords != nil && text == suggestedWords }
-    private var whyDim: Bool { suggestedWhy != nil && why == suggestedWhy }
-
-    private var readNote: String? {
-        if reading { return "Reading the photo…" }
-        if wordsDim || whyDim { return "Read from the photo. Tap to change." }
+    private var preview: String? {
+        if let start = choice.start(now: Clock.now) {
+            return "We'll show it \(DateParse.previewLabel(start, now: Clock.now))"
+        }
+        if let parsed { return DateParse.previewLine(parsed, now: Clock.now) }
+        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return DateParse.previewLine(DateParse.showDate(in: text, now: Clock.now), now: Clock.now)
+        }
         return nil
     }
 
-    private var hasSomething: Bool {
-        photoData != nil || pickedFile != nil || !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    private func take(photo data: Data) {
-        pickedFile = nil
-        photoData = data
-        groundID = UUID()
-        error = ""
-        read(data)
-    }
-
-    private func removePhoto() {
-        readTask?.cancel()
-        reading = false
-        if let s = suggestedWords, text == s { text = "" }
-        if let s = suggestedWhy, why == s { why = "" }
-        suggestedWords = nil
-        suggestedWhy = nil
-        photoData = nil
-        photo = nil
-        groundID = UUID()
-    }
-
-    /// Reads the photo on the phone and fills what is still empty. Anything you have typed is left alone.
-    private func read(_ data: Data) {
-        readTask?.cancel()
-        if let s = suggestedWords, text == s { text = "" }
-        if let s = suggestedWhy, why == s { why = "" }
-        suggestedWords = nil
-        suggestedWhy = nil
-        reading = true
-        readTask = Task { @MainActor in
-            let found = await PhotoRead.recognizedText(in: data)
-            let gist = await PhotoRead.gist(from: found)
-            guard !Task.isCancelled else { return }
-            reading = false
-            guard let gist else { return }
-            if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                text = gist.words
-                suggestedWords = gist.words
+    private var whenChips: some View {
+        let chips: [(String, ReturnChoice)] = [
+            ("Tomorrow", .tomorrow),
+            ("This weekend", .weekend),
+            ("Next week", .nextWeek),
+        ]
+        return VStack(alignment: .leading, spacing: 8) {
+            if let parsed {
+                chip(DateParse.previewLabel(parsed.date, now: Clock.now), on: choice == .auto) { choice = .auto }
             }
-            if why.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !gist.why.isEmpty {
-                why = gist.why
-                suggestedWhy = gist.why
+            HStack {
+                ForEach(chips, id: \.0) { name, value in
+                    chip(name, on: choice == value) { choice = value }
+                }
             }
+            Button { showDay = true } label: {
+                Label("Pick a day", systemImage: "calendar")
+                    .typeRole(.body, weight: .medium)
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Theme.card, in: Capsule())
+            }
+            .buttonStyle(.plain)
         }
     }
 
-    // MARK: Keeping
+    private var forChips: some View {
+        HStack {
+            ForEach(people, id: \.self) { name in
+                chip(name, on: who == name) { who = who == name ? "" : name }
+            }
+            chip("Everyone", on: who == "Everyone") { who = who == "Everyone" ? "" : "Everyone" }
+        }
+    }
+
+    private func chip(_ name: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(name)
+                .typeRole(.meta, weight: .semibold)
+                .foregroundStyle(on ? Theme.ground : Theme.ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(on ? Theme.plum : Theme.card, in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private var photoOrFile: some View {
+        Menu {
+            Button("Photo Library") { showPhotos = true }
+            if SystemCamera.isAvailable { Button("Take Photo") { showCamera = true } }
+            Button("Choose File") { showFiles = true }
+        } label: {
+            Label("Photo or file", systemImage: "photo")
+                .typeRole(.body, weight: .medium)
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 14)
+                .frame(minHeight: Metrics.touchMin)
+                .background(Theme.card, in: Capsule())
+        }
+    }
 
     private var canKeep: Bool {
         photoData != nil || pickedFile != nil || !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -232,15 +232,9 @@ struct AddSheet: View {
         var saves: [Save] = []
         if let photoData {
             let s = Capture.save(photo: photoData, note: note, origin: "your photos", now: now)
-            // Words over a photo (read from it or yours) are its title and details, and are read for a date.
             let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
             if !words.isEmpty {
-                let parts = words.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: true)
-                s.title = String((parts.first ?? "").prefix(90))
-                if parts.count > 1 {
-                    s.body = String(parts[1])
-                    s.snippet = String(parts[1].prefix(200)).replacingOccurrences(of: "\n", with: " ")
-                }
+                s.title = String(words.prefix(90))
                 Capture.place(s, note: note, now: now)
             }
             saves = [s]
@@ -248,14 +242,20 @@ struct AddSheet: View {
             saves = [FileKeeper.save(pickedFile, note: note, now: now)]
         } else {
             let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty else {
-                error = "Add a link or a note first."
-                return
-            }
+            guard !trimmed.isEmpty else { error = "Add a link or a note first."; return }
             saves = Capture.saves(fromText: trimmed, note: note, origin: "", now: now)
             for s in saves where s.kind == .note || s.kind == .quote { s.origin = "a note" }
         }
+        if let parsed, choice == .auto {
+            for s in saves where s.eventDate == nil {
+                s.eventDate = parsed.date
+                s.eventHasTime = parsed.hasTime
+            }
+        }
         choice.apply(to: saves, now: now)
+        if !who.isEmpty {
+            for s in saves { s.forWhom = who == "Everyone" ? "" : who }
+        }
         var added: [Save] = []
         for s in saves where !Capture.isDuplicate(s, in: context) {
             context.insert(s)

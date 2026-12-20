@@ -67,7 +67,7 @@ final class Edges: XCTestCase {
                 a.shot("opened-long-title")
                 a.accessibility("opened-long-title")
                 a.labels("opened-long-title")
-                a.check("the opened post has its moves", a.app.buttons["Put away"].exists, severity: 3)
+                a.check("the opened post has its moves", a.app.buttons["Done"].exists, severity: 3)
             }
         }
         a.check("still running at the end", a.app.state == .runningForeground, severity: 4)

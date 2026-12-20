@@ -1,88 +1,144 @@
 import SwiftUI
 import UIKit
 
-/// One post, full screen: its picture fills the screen and the words sit on Liquid Glass near the bottom.
-/// A post with no picture gets Plum lit warm from the top corner so the glass still has something to sit on.
+/// One post, full screen. A real saved photo fills the screen. A text-only or email post uses a deliberate
+/// typographic layout on the ground, with no empty void above a bottom-pushed panel.
 struct PostCard: View {
     let save: Save
     let now: Date
     /// The screen's safe area, because the card itself runs edge to edge.
     var insets: EdgeInsets
-    /// Room left at the bottom for the box.
+    /// Room left at the bottom for the box and the Later / Done buttons.
     var bottomRoom: CGFloat
+    var stillWantThis = false
+
+    private var hasRealPhoto: Bool {
+        save.imageData != nil && save.imageSource != "stock"
+    }
 
     var body: some View {
-        let grade = PhotoCache.grade(id: save.id, data: save.imageData)
-        ZStack(alignment: .bottom) {
-            // The subject sits in the clear space above the words, below the top buttons.
-            PostPhoto(id: save.id, data: save.imageData,
-                      topClear: insets.top + 64, bottomClear: insets.bottom + bottomRoom + 16 + 270)
-            words(grade)
-                .padding(.horizontal, 12)
-                .padding(.bottom, insets.bottom + bottomRoom + 16)
+        let grade = PhotoCache.grade(id: save.id, data: hasRealPhoto ? save.imageData : nil)
+        ZStack(alignment: hasRealPhoto ? .bottom : .top) {
+            if hasRealPhoto {
+                PostPhoto(id: save.id, data: save.imageData,
+                          topClear: insets.top + 64, bottomClear: insets.bottom + bottomRoom + 16 + 220)
+                words(grade, onPhoto: true)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, insets.bottom + bottomRoom + 16)
+            } else {
+                Theme.ground
+                words(grade, onPhoto: false)
+                    .padding(.horizontal, 24)
+                    .padding(.top, insets.top + 72)
+                    .padding(.bottom, insets.bottom + bottomRoom + 16)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.plumNight)
-        .environment(\.colorScheme, .dark)
+        .background(hasRealPhoto ? Theme.plumNight : Theme.ground)
     }
 
-    private func words(_ grade: PhotoGrade) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Who it's for, small, above everything (SPEC 6a): Sunflower on Plum, Bone on a photo.
+    private func words(_ grade: PhotoGrade, onPhoto: Bool) -> some View {
+        let ink = onPhoto ? Theme.onPhoto : Theme.ink
+        let quiet = onPhoto ? Theme.onPhoto.opacity(0.9) : Theme.quiet
+        return VStack(alignment: .leading, spacing: 12) {
             if !save.forWhom.isEmpty {
-                Text(save.forWhom)
-                    .scaledFont(size: 15, weight: .semibold)
-                    .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
-                    .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
-                    .accessibilityLabel("For \(save.forWhom)")
-            }
-            if !save.note.isEmpty {
-                Text(save.note)
-                    .scaledFont(size: 17, weight: .semibold)
-                    .foregroundStyle(Theme.lid)
-                    .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
+                PersonTag(name: save.forWhom)
             }
             Text(save.headline)
-                .scaledFont(size: save.imageData == nil ? 34 : 30, weight: .bold)
+                .typeRole(.display, weight: .bold)
                 .tracking(-0.6)
-                .foregroundStyle(Theme.onPhoto)
+                .foregroundStyle(ink)
                 .lineLimit(5)
-                .minimumScaleFactor(0.8)
                 .fixedSize(horizontal: false, vertical: true)
-                .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
+            if save.eventDate != nil, let when = save.whenLine {
+                DateChip(text: when)
+            }
+            if let place = placeLine {
+                Label(place, systemImage: "mappin")
+                    .typeRole(.body)
+                    .foregroundStyle(quiet)
+                    .labelStyle(.titleAndIcon)
+            }
+            if !save.note.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("YOUR NOTE")
+                        .typeRole(.caption, weight: .semibold)
+                        .foregroundStyle(quiet)
+                    Text(save.note)
+                        .typeRole(.lead, weight: .semibold)
+                        .foregroundStyle(ink)
+                }
+                .padding(.leading, 12)
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(Theme.lid).frame(width: 3)
+                }
+            }
             if !save.snippet.isEmpty {
                 Text(save.snippet)
-                    .scaledFont(size: 17)
+                    .typeRole(.body)
                     .lineSpacing(3)
-                    .foregroundStyle(Theme.onPhoto.opacity(0.95))
-                    .lineLimit(3)
-                    .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
+                    .foregroundStyle(quiet)
+                    .lineLimit(4)
             }
-            if save.eventDate != nil, let when = save.whenLine {
-                // The day leads, in the post's own words color, because it is what a parent needs most (GD-8).
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(when)
-                        .scaledFont(size: 17, weight: .semibold)
-                        .foregroundStyle(Theme.onPhoto)
-                    if let back = save.returnsLine(now: now) {
-                        Text(back)
-                            .scaledFont(size: 15)
-                            .foregroundStyle(Theme.onPhoto.opacity(0.9))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .shadow(color: Theme.shade.opacity(0.35), radius: 1.5, y: 1)
+            if let back = save.returnsLine(now: now) {
+                Label(back, systemImage: "bell")
+                    .typeRole(.meta)
+                    .foregroundStyle(quiet)
             }
-            Text(save.byline(now: now))
-                .scaledFont(size: 13)
-                .foregroundStyle(Theme.onPhoto.opacity(0.82))
-                .lineLimit(1)
+            if stillWantThis {
+                Text("Still want this?")
+                    .typeRole(.body, weight: .semibold)
+                    .foregroundStyle(Theme.accent)
+            }
+            if hasRealPhoto { Spacer(minLength: 0) }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20)
-        .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .frame(maxWidth: .infinity, maxHeight: hasRealPhoto ? nil : .infinity, alignment: .topLeading)
+        .padding(onPhoto ? 20 : 0)
+        .background {
+            if onPhoto {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(.clear)
+                    .glassEffect(.regular.tint(Theme.shade.opacity(grade.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            }
+        }
     }
 
+    /// A short place from the snippet or body, when the words name one.
+    private var placeLine: String? {
+        let text = [save.snippet, save.body].joined(separator: " ")
+        if let r = text.range(of: #"\b(?:at|in)\s+([A-Z][^.]{2,40})"#, options: .regularExpression) {
+            return String(text[r]).replacingOccurrences(of: #"^(at|in)\s+"#, with: "", options: [.regularExpression, .caseInsensitive])
+        }
+        return nil
+    }
+}
+
+struct PersonTag: View {
+    let name: String
+    var body: some View {
+        HStack(spacing: 6) {
+            Circle().fill(Theme.accent).frame(width: 8, height: 8)
+            Text(name.hasPrefix("For ") ? name : "For \(name)")
+                .typeRole(.meta, weight: .semibold)
+        }
+        .foregroundStyle(Theme.ink)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Theme.card, in: Capsule())
+        .accessibilityLabel("For \(name)")
+    }
+}
+
+struct DateChip: View {
+    let text: String
+    var body: some View {
+        Label(text, systemImage: "calendar")
+            .typeRole(.body, weight: .semibold)
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Theme.lid.opacity(0.35), in: Capsule())
+    }
 }
 
 extension Save {
@@ -94,16 +150,44 @@ extension Save {
         return day + " · " + event.formatted(.dateTime.hour().minute())
     }
 
-    /// When a dated post shows, as the rules do it: once now, back 5 days before at 8 AM, then every day until put away.
-    /// "Back Nov 7, then every day." Inside the 5 days: "Here every day until you put it away." Short enough for one line
-    /// on the smallest phone at the default text size (the first wording was cut off on the App Store pictures).
+    /// When a dated post shows: at most twice, a few days before and the day before.
     func returnsLine(now: Date, calendar: Calendar = .current) -> String? {
         guard let event = eventDate else { return nil }
         if calendar.isDate(event, inSameDayAs: now) { return "Today." }
         guard event > now else { return nil }
-        if let start = SaveActions().reminders(for: event).first, start > now {
-            return "Back \(start.formatted(.dateTime.month(.abbreviated).day())), then every day."
+        let reminders = SaveActions().reminders(for: event).filter { $0 > now }
+        if reminders.count >= 2 {
+            return "Back \(reminders[0].formatted(.dateTime.month(.abbreviated).day())), then \(reminders[1].formatted(.dateTime.month(.abbreviated).day()))."
         }
-        return "Here every day until you put it away."
+        if let next = reminders.first {
+            return "Back \(next.formatted(.dateTime.month(.abbreviated).day()))."
+        }
+        return "On the day."
+    }
+
+    /// Who this post is for, split into names. Empty when it is personal.
+    var peopleNames: [String] {
+        forWhom.split(separator: ",").flatMap { $0.split(separator: "&") }
+            .map { $0.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " and ", with: "") }
+            .filter { !$0.isEmpty && $0 != "School" }
+    }
+
+    var shareText: String {
+        var parts = [headline]
+        if let when = whenLine { parts.append(when) }
+        if !note.isEmpty { parts.append(note) }
+        if !snippet.isEmpty { parts.append(snippet) }
+        if let url { parts.append(url.absoluteString) }
+        return parts.joined(separator: "\n")
+    }
+
+    /// The source label used to group the library.
+    var sourceGroup: String {
+        if origin.localizedCaseInsensitiveContains("newsletter") || origin.localizedCaseInsensitiveContains("email") {
+            if let subject = emailSubject, !subject.isEmpty { return subject }
+            return origin.replacingOccurrences(of: "via ", with: "").replacingOccurrences(of: "from ", with: "")
+        }
+        if origin.isEmpty { return "Saved by you" }
+        return origin
     }
 }

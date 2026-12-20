@@ -2,9 +2,8 @@ import QuickLook
 import SwiftUI
 import UIKit
 
-/// A post opened full screen: the picture behind (darker than on Today, so the words lead), the words on
-/// Liquid Glass, and the same two moves as Today as words at the bottom: Next and Put away.
-/// A put away post has one word instead: Bring back. Edit is a word at the top right.
+/// A post opened full screen. Add to Calendar and Share sit under the note. Later and Done sit at the bottom.
+/// The source byline is tucked at the bottom of the opened post only.
 struct OpenedView: View {
     let save: Save
     var onClose: () -> Void
@@ -13,16 +12,11 @@ struct OpenedView: View {
     var onBringBack: () -> Void
     var onDelete: () -> Void
 
-    /// Close asks the host to clear its item. If the host's change is swallowed by another presentation in flight,
-    /// this cover dismisses itself a moment later. It never does both at once: two dismissals in the same frame
-    /// are what made Close unreliable, and a second tap on Close is ignored.
     @Environment(\.dismiss) private var dismiss
     @State private var closing = false
     @State private var gone = false
     @State private var showEdit = false
     @State private var savedFlash = false
-    /// One move per opening. A second tap before the post closes would take its Undo copy after the first move,
-    /// and Undo would put it back to the wrong place.
     @State private var acted = false
     @State private var previewFile: URL?
 
@@ -30,7 +24,6 @@ struct OpenedView: View {
         { guard !acted else { return }; acted = true; move() }
     }
 
-    /// The full text with links made tappable: the email, the note, or the page's text.
     private var reading: AttributedString {
         let text = save.body.isEmpty ? save.snippet : save.body
         var out = AttributedString(text)
@@ -44,100 +37,126 @@ struct OpenedView: View {
         return out
     }
 
+    private var hasRealPhoto: Bool { save.imageData != nil && save.imageSource != "stock" }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             backdrop
 
             ScrollView {
-                VStack(spacing: 16) {
-                    // The photo shows through first; the words sit low, like a poster.
-                    Color.clear.frame(height: save.imageData == nil ? 120 : 330)
+                VStack(alignment: .leading, spacing: 16) {
+                    if hasRealPhoto { Color.clear.frame(height: 220) }
 
-                    VStack(spacing: 8) {
-                        if !save.forWhom.isEmpty {
-                            Text(save.forWhom)
-                                .scaledFont(size: 15, weight: .semibold)
-                                .foregroundStyle(save.imageData == nil ? Theme.sunflower : Theme.onPhoto)
-                                .accessibilityLabel("For \(save.forWhom)")
-                        }
-                        Text(save.headline)
-                            .scaledFont(size: 34, weight: .bold)
-                            .tracking(-0.6)
-                            .multilineTextAlignment(.center)
-                            .textSelection(.enabled)
-                        // The day it is about, right under the headline (GD-9).
-                        if let when = save.whenLine {
-                            Text(when)
-                                .scaledFont(size: 19, weight: .semibold)
-                                .multilineTextAlignment(.center)
-                        }
-                        Text(save.byline())
-                            .scaledFont(size: 15)
-                            .opacity(0.8)
+                    if !save.forWhom.isEmpty { PersonTag(name: save.forWhom) }
+                    Text(save.headline)
+                        .typeRole(.display, weight: .bold)
+                        .foregroundStyle(ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 8) {
+                        if let when = save.whenLine { DateChip(text: when) }
                     }
-                    .foregroundStyle(Theme.onPhoto)
-                    .shadow(color: Theme.shade.opacity(0.35), radius: 12, y: 2)
-                    .padding(.horizontal, 12)
-
                     if !save.note.isEmpty {
-                        Text(save.note)
-                            .scaledFont(size: 17, weight: .semibold)
-                            .foregroundStyle(Theme.lidInk)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 18).padding(.vertical, 10)
-                            .glassEffect(.regular.tint(Theme.lid.opacity(0.85)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("YOUR NOTE")
+                                .typeRole(.caption, weight: .semibold)
+                                .foregroundStyle(quiet)
+                            Text(save.note)
+                                .typeRole(.lead, weight: .semibold)
+                                .foregroundStyle(ink)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.lid.opacity(0.28), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+
+                    HStack(spacing: 10) {
+                        if save.eventDate != nil {
+                            Button { CalendarAdd.present(for: save) } label: {
+                                Label("Add to Calendar", systemImage: "calendar.badge.plus")
+                                    .typeRole(.body, weight: .semibold)
+                                    .foregroundStyle(Theme.ground)
+                                    .padding(.horizontal, 14)
+                                    .frame(minHeight: Metrics.touchMin)
+                                    .background(Theme.plum, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        ShareLink(item: save.shareText) {
+                            Label("Send to Partner", systemImage: "square.and.arrow.up")
+                                .typeRole(.body, weight: .semibold)
+                                .foregroundStyle(ink)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: Metrics.touchMin)
+                                .background(Theme.card, in: Capsule())
+                        }
                     }
 
                     if save.fileData != nil {
                         Button { previewFile = FileKeeper.tempURL(for: save) } label: {
                             Text("Open \(save.fileName ?? "the file")")
-                                .scaledFont(size: 16, weight: .semibold)
-                                .foregroundStyle(Theme.onPhoto)
-                                .lineLimit(1)
-                                .padding(.horizontal, 18)
-                                .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .typeRole(.body, weight: .semibold)
+                                .foregroundStyle(ink)
                         }
-                        .buttonStyle(GlassPress())
-                        // Attached here, not to the whole screen, so it does not compete with the Edit sheet.
                         .quickLookPreview($previewFile)
                     }
 
                     if let url = save.url {
                         Link(destination: url) {
                             Text("Open the page on \(save.host ?? "the web")")
-                                .scaledFont(size: 16, weight: .semibold)
-                                .foregroundStyle(Theme.onPhoto)
-                                .padding(.horizontal, 18)
-                                .frame(minHeight: Metrics.touchMin)
-                                .glassEffect(.regular.tint(Theme.shade.opacity(0.35)), in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
-                                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
+                                .typeRole(.body, weight: .semibold)
+                                .foregroundStyle(ink)
                         }
-                        .buttonStyle(GlassPress())
                     }
 
                     if !reading.characters.isEmpty {
-                        Text(reading)
-                            .scaledFont(size: 18)
-                            .lineSpacing(6)
-                            .foregroundStyle(Theme.onPhoto)
-                            .tint(Theme.onPhoto)
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(22)
-                            .glassEffect(.regular.tint(Theme.shade.opacity(min(0.7, grade.glassTint + 0.2))), in: RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(save.kind == .email ? "FROM THE NEWSLETTER" : "THE POST")
+                                .typeRole(.caption, weight: .semibold)
+                                .foregroundStyle(quiet)
+                            Text(reading)
+                                .typeRole(.body)
+                                .foregroundStyle(ink)
+                                .textSelection(.enabled)
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
 
+                    if let back = save.returnsLine(now: Clock.now) {
+                        Label(back, systemImage: "bell")
+                            .typeRole(.body)
+                            .foregroundStyle(quiet)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+
+                    if !save.forWhom.isEmpty {
+                        HStack {
+                            Label("For", systemImage: "person.2")
+                            Spacer()
+                            Text(save.forWhom)
+                        }
+                        .typeRole(.body)
+                        .foregroundStyle(ink)
+                        .padding(14)
+                        .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+
+                    Text(save.byline())
+                        .typeRole(.caption)
+                        .foregroundStyle(quiet)
+
                     if save.imageSource == "stock", let credit = save.imageCredit {
-                        creditLine(credit)
+                        Text(credit).typeRole(.caption).foregroundStyle(quiet)
                     }
                 }
-                .padding(.horizontal, 18)
+                .padding(.horizontal, 20)
+                .padding(.top, 64)
                 .padding(.bottom, 32)
             }
             .scrollIndicators(.hidden)
-            // Pull down from the top to close, as in Photos (GD-10). Close at the top left stays.
             .onScrollGeometryChange(for: CGFloat.self) { geo in
                 geo.contentOffset.y + geo.contentInsets.top
             } action: { _, pulled in
@@ -156,21 +175,21 @@ struct OpenedView: View {
                     UndoPill(text: "Saved", action: nil).padding(.top, 10)
                     Spacer()
                 }
-                .transition(.opacity.combined(with: .move(edge: .top)))
                 .allowsHitTesting(false)
             }
         }
-        .environment(\.colorScheme, .dark)
+        .background(Theme.ground.ignoresSafeArea())
         .task { if save.enrichedAt == nil { await Relay.enrich(save) } }
         .onDisappear { gone = true }
         .onChange(of: previewFile) { old, new in if new == nil { FileKeeper.cleanUp(old) } }
-        // Outside the dark override, so the edit screen follows the app's own look.
         .sheet(isPresented: $showEdit) {
             EditSheet(save: save, onSaved: flashSaved, onDelete: once(onDelete))
         }
     }
 
-    /// The sure sign that an edit was kept.
+    private var ink: Color { hasRealPhoto ? Theme.onPhoto : Theme.ink }
+    private var quiet: Color { hasRealPhoto ? Theme.onPhoto.opacity(0.85) : Theme.quiet }
+
     private func flashSaved() {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         withAnimation(.snappy) { savedFlash = true }
@@ -180,39 +199,18 @@ struct OpenedView: View {
         }
     }
 
-    /// The photo, full screen and still while the words scroll over it. Without one,
-    /// Plum lit warm from the top corner so the glass still has something to sit on.
     private var backdrop: some View {
         GeometryReader { geo in
-            // The words start about 330 pt down, so the subject sits in the space above them.
-            ZStack {
-                PostPhoto(id: save.id, data: save.imageData, topClear: 100, bottomClear: max(0, geo.size.height - 330))
-                // Darker than on Today: a little over everything, a lot behind the words.
-                Theme.shade.opacity(save.imageData == nil ? 0 : 0.22)
-                if save.imageData != nil {
-                    LinearGradient(stops: [.init(color: .clear, location: 0.0),
-                                           .init(color: Theme.shade.opacity(0.28), location: 0.34),
-                                           .init(color: Theme.shade.opacity(0.52), location: 0.7),
-                                           .init(color: Theme.shade.opacity(0.62), location: 1)],
-                                   startPoint: .top, endPoint: .bottom)
+            if hasRealPhoto {
+                ZStack {
+                    PostPhoto(id: save.id, data: save.imageData, topClear: 100, bottomClear: max(0, geo.size.height - 330))
+                    Theme.shade.opacity(0.22)
                 }
+            } else {
+                Theme.ground
             }
         }
         .ignoresSafeArea()
-    }
-
-    /// Pixabay's credit for a stock picture, small, under the words.
-    @ViewBuilder
-    private func creditLine(_ credit: String) -> some View {
-        let text = Text(credit)
-            .scaledFont(size: 13)
-            .foregroundStyle(Theme.onPhoto.opacity(0.75))
-            .shadow(color: Theme.shade.opacity(0.4), radius: 2, y: 1)
-        if let s = save.imageCreditURL, let url = URL(string: s) {
-            Link(destination: url) { text.underline() }
-        } else {
-            text
-        }
     }
 
     private func close() {
@@ -225,15 +223,27 @@ struct OpenedView: View {
         }
     }
 
-    private var grade: PhotoGrade { PhotoCache.grade(id: save.id, data: save.imageData) }
-
-    /// Close at the left, Edit at the right.
     private var topWords: some View {
         VStack {
             HStack {
-                glassWord("Close") { close() }
+                Button(action: close) {
+                    Image(systemName: "chevron.down")
+                        .typeRole(.body, weight: .semibold)
+                        .foregroundStyle(ink)
+                        .frame(width: Metrics.touchMin, height: Metrics.touchMin)
+                        .background(Theme.card, in: Circle())
+                }
+                .accessibilityLabel("Close")
                 Spacer()
-                glassWord("Edit") { showEdit = true }
+                Button { showEdit = true } label: {
+                    Label("Edit", systemImage: "pencil")
+                        .typeRole(.body, weight: .semibold)
+                        .foregroundStyle(ink)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: Metrics.touchMin)
+                        .background(Theme.card, in: Capsule())
+                }
+                .accessibilityLabel("Edit")
             }
             Spacer()
         }
@@ -241,24 +251,8 @@ struct OpenedView: View {
         .padding(.top, 6)
     }
 
-    private func glassWord(_ text: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(text)
-                .scaledFont(size: 16, weight: .semibold)
-                .foregroundStyle(Theme.onPhoto)
-                .padding(.horizontal, 16)
-                .frame(minHeight: Metrics.touchMin)
-                // Not .interactive(): interactive glass takes the touch for its own bounce, and the button
-                // then often never gets the tap. That was the Close that pressed but did not close.
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: Metrics.wordRadius, style: .continuous))
-        }
-        .buttonStyle(GlassPress())
-    }
-
-    /// The two moves, as words on glass. A put away post has one: Bring back.
     private var strip: some View {
-        HStack {
+        HStack(spacing: 12) {
             if save.status == .kept {
                 Spacer()
                 Button(action: once(onBringBack)) {
@@ -266,30 +260,22 @@ struct OpenedView: View {
                 }
             } else {
                 Button(action: once(onNotNow)) {
-                    Text("Next").frame(minWidth: 88, minHeight: 52, alignment: .leading).contentShape(Rectangle())
+                    Label("Later", systemImage: "clock")
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Theme.card, in: Capsule())
                 }
-                Spacer()
                 Button(action: once(onPutAway)) {
-                    Text("Put away").frame(minWidth: 88, minHeight: 52, alignment: .trailing).contentShape(Rectangle())
+                    Label("Done", systemImage: "checkmark")
+                        .foregroundStyle(Theme.ground)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Theme.plum, in: Capsule())
                 }
             }
         }
-        .scaledFont(size: 18, weight: .semibold)
-        .foregroundStyle(Theme.onPhoto)
+        .typeRole(.body, weight: .semibold)
+        .foregroundStyle(Theme.ink)
         .buttonStyle(.plain)
-        .padding(.horizontal, 22)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 20)
         .padding(.bottom, 8)
-    }
-}
-
-/// A press you can see without interactive glass: the word dips a little while held.
-private struct GlassPress: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.94 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
     }
 }

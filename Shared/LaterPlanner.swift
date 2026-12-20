@@ -1,4 +1,5 @@
 import Foundation
+import ShoeboxCore
 
 struct LaterSuggestion: Equatable {
     var date: Date
@@ -70,13 +71,18 @@ struct LaterPlanner {
             return LaterSuggestion(date: upcoming, label: label(for: upcoming, now: now), reason: "before the date")
         }
         if let m = match(words: s.note + " " + s.title, now: now) { return m }
-        let d = next(weekday: 2, hour: 8, after: now)
-        return LaterSuggestion(date: d, label: "Next week", reason: "no date in your note")
+        if let parsed = DateParse.read(s.note + " " + s.title, now: now, calendar: calendar) {
+            return LaterSuggestion(date: parsed.date, label: label(for: parsed.date, now: now), reason: parsed.phrase)
+        }
+        let d = DateParse.tomorrowMorning(now: now, calendar: calendar)
+        return LaterSuggestion(date: d, label: "Tomorrow", reason: "no date in your note")
     }
 
-    /// When a brand new save first comes back.
+    /// When a brand new save first comes back. Same fallback as Add: tomorrow morning.
     func firstReturn(note: String, now: Date) -> Date {
-        match(words: note, now: now)?.date ?? tomorrow(hour: 8, now: now)
+        match(words: note, now: now)?.date
+            ?? DateParse.read(note, now: now, calendar: calendar)?.date
+            ?? DateParse.tomorrowMorning(now: now, calendar: calendar)
     }
 
     /// The fixed choices under the suggestion.

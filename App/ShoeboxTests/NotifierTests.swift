@@ -33,8 +33,8 @@ final class NotifierTests: XCTestCase {
     func testOnePostIsNamed() {
         let s = Save(title: "Call the dentist", createdAt: now - 3_600)
         let first = Notifier.plan([s], now: now, minute: 480, perDay: Prefs.noLimit, calendar: cal).first
-        XCTAssertEqual(first?.title, "1 came out of the box")
-        XCTAssertEqual(first?.body, "Call the dentist")
+        XCTAssertEqual(first?.title, "Call the dentist")
+        XCTAssertEqual(first?.body, "Ready when you are.")
     }
 
     func testSeveralNameTheFirstAndCountTheRest() {
@@ -42,20 +42,20 @@ final class NotifierTests: XCTestCase {
         let b = Save(title: "Field trip form", createdAt: now - 3_600)
         let c = Save(title: "Cast iron care", createdAt: now - 1_800)
         let first = Notifier.plan([a, b, c], now: now, minute: 480, perDay: Prefs.noLimit, calendar: cal).first
-        XCTAssertEqual(first?.title, "3 came out of the box")
-        XCTAssertEqual(first?.body, "Call the dentist, plus 2 more.")
+        XCTAssertEqual(first?.title, "Call the dentist, plus 2 more")
+        XCTAssertEqual(first?.body, "Open Today to go through them.")
     }
 
     func testTheDailyLimitHoldsTheCount() {
         let posts = (0..<8).map { Save(title: "Post \($0)", createdAt: now - Double(8 - $0) * 600) }
         let first = Notifier.plan(posts, now: now, minute: 480, perDay: 5, calendar: cal).first
-        XCTAssertEqual(first?.title, "5 came out of the box")
+        XCTAssertEqual(first?.title, "Post 0, plus 4 more")
     }
 
     func testAPostAwayUntilTuesdayIsInTuesdaysNotification() {
         let s = Save(title: "Renew the car tag", status: .away, returnDate: date(2026, 11, 3, 8), createdAt: now - 86_400)
         let plan = Notifier.plan([s], now: now, minute: 480, perDay: Prefs.noLimit, calendar: cal)
         XCTAssertEqual(plan.first?.at, date(2026, 11, 3, 8))
-        XCTAssertEqual(plan.first?.body, "Renew the car tag")
+        XCTAssertEqual(plan.first?.title, "Renew the car tag")
     }
 }

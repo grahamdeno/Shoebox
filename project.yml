@@ -12,7 +12,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
+    MARKETING_VERSION: "1.2"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: 7MHDTK68M2
     CODE_SIGN_STYLE: Automatic
@@ -55,6 +55,10 @@ targets:
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "To keep a photo you pick."
         INFOPLIST_KEY_NSCameraUsageDescription: "To take a photo and keep it."
+        INFOPLIST_KEY_NSCalendarsUsageDescription: "To add a date from Shoebox to your calendar."
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: "To add a date from Shoebox to your calendar."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "To add a date from Shoebox to your calendar."
+        INFOPLIST_KEY_NSContactsUsageDescription: "To add your Shoebox address to Contacts so Mail can fill it in."
   ShoeboxShare:
     type: app-extension
     platform: iOS

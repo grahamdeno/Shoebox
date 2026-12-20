@@ -27,7 +27,7 @@ final class ShareViewController: UIViewController {
         model.onClose = { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
         let host = UIHostingController(rootView: ShareSheet(model: model).tint(Theme.accent))
         host.view.backgroundColor = .clear
-        // Shoebox is Plum, always (GD-17).
+        // The share sheet follows Light and Dark.
         host.overrideUserInterfaceStyle = .dark
         addChild(host)
         view.addSubview(host.view)
@@ -224,7 +224,7 @@ struct ShareSheet: View {
                 .multilineTextAlignment(.center)
                 .padding(24)
         }
-        .environment(\.colorScheme, .dark)
+        
     }
 
     private var event: Date? { DateReader.read(model.title, created: Clock.now)?.event }

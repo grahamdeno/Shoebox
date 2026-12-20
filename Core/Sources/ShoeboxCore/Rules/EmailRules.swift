@@ -148,11 +148,7 @@ public enum EmailRules {
     /// Days the email itself names: written dates, and weekdays within the two weeks after it arrived.
     public static func days(in text: String, received: Date, calendar: Calendar) -> Set<Date> {
         var out = Set<Date>()
-        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) {
-            for m in detector.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
-                if let d = m.date { out.insert(calendar.startOfDay(for: d)) }
-            }
-        }
+        for d in DateDetect.days(in: text, calendar: calendar) { out.insert(d) }
         let lower = text.lowercased()
         let names = calendar.weekdaySymbols.map { $0.lowercased() }
         for add in 0...14 {

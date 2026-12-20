@@ -52,7 +52,7 @@ struct PersonFlow: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .environment(\.colorScheme, .dark)
+        
     }
 
     // MARK: Setup, one question per screen

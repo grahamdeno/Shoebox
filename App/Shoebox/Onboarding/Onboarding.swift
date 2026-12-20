@@ -1,179 +1,172 @@
 import SwiftData
 import SwiftUI
 
-/// First run. One idea per screen, one clear choice, the bar across the bottom.
-/// 1 Welcome (and what came over from Shoebox 1) · 2 Save from anywhere · 3 When it comes out · 4 The three moves.
+/// First run, two screens. Screen 1 is the value and a sample. Screen 2 is the first save or the sample walkthrough.
+/// The notification ask waits until after the first item is saved.
 struct Onboarding: View {
     @Environment(\.modelContext) private var context
     var onFinish: () -> Void
 
     @State private var step = 0
     @State private var report = Prefs.importReport
-    @State private var time = DailyTime.date(fromMinute: Prefs.dailyMinute)
+    @State private var paste = ""
+    @State private var showPaste = false
 
     var body: some View {
         ZStack {
             Theme.ground.ignoresSafeArea()
-            switch step {
-            case 0: welcome
-            case 1: saveFromAnywhere
-            case 2: whenItComesOut
-            default: ThreeMoves(button: "Try it", onDone: finish)
-            }
+            if step == 0 { welcome } else { walkthrough }
         }
         .animation(.snappy, value: step)
-        .onAppear {
-            #if DEBUG
-            switch UserDefaults.standard.string(forKey: "screen") {
-            case "share": step = 1
-            case "time": step = 2
-            case "learn": step = 3
-            default: break
-            }
-            #endif
-        }
         .task { if report == nil { report = await Backups.autoImport(context) } }
+        .sheet(isPresented: $showPaste) { pasteSheet }
     }
 
-    private func next() { withAnimation(.snappy) { step += 1 } }
-
     private func finish() {
-        Prefs.dailyMinute = DailyTime.minute(of: time)
         Prefs.onboarded = true
         onFinish()
     }
 
-    // MARK: Screens
-
     private var welcome: some View {
-        page(button: "Start", action: next) {
-            AppLogo(size: 120).padding(.bottom, 16)
-            title("Keep it.\nIt comes back to you.")
-            para("Save the things you mean to come back to. Each morning they come back out of the box, with your reason on top. Swipe past, put away, or deal with it.")
-            if let report {
-                Text(report)
-                    .scaledFont(size: 16)
-                    .foregroundStyle(Theme.noteInk)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 4))
-            }
-        }
-    }
-
-    /// The three share-sheet steps only. The email address is never offered here: it comes with Shoebox Plus, in
-    /// Settings (SPEC 2.7, 9; 1.0.1 item A).
-    private var saveFromAnywhere: some View {
-        page(button: "Next", action: next, quiet: ("Skip", next)) {
-            title("Save from anywhere.")
-            numbered(1, "Tap Share", "In Safari, Photos, or any app.")
-            numbered(2, "Tap Shoebox", "Not in the row? Swipe to the end, tap More, then add Shoebox.")
-            numbered(3, "Say why, tap Keep", "\"Before Saturday\" brings it back Friday evening.")
-        }
-    }
-
-    private var whenItComesOut: some View {
-        page(button: "Turn on", action: {
-            Prefs.dailyMinute = DailyTime.minute(of: time)
-            Task { _ = await Notifier.ask(); next() }
-        }, quiet: ("Not now", next)) {
-            title("When should they come out?")
-            para("One notification a day, at a time you choose. It says how many came out of the box. Tap it and you're on the first one.")
-            DatePicker("", selection: $time, displayedComponents: .hourAndMinute)
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-                .frame(maxWidth: .infinity)
-        }
-    }
-
-    // MARK: Pieces
-
-    private func page<Content: View>(button: String, action: @escaping () -> Void, quiet: (String, () -> Void)? = nil,
-                                     @ViewBuilder _ content: () -> Content) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 26) { content() }
-                .padding(.horizontal, 32)
-                .padding(.top, 80)
-                .padding(.bottom, 40)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomBar(leading: quiet?.0, leadingQuiet: true, onLeading: quiet?.1 ?? {},
-                      trailing: button, onTrailing: action)
-        }
-    }
-
-    private func title(_ text: String) -> some View {
-        Text(text)
-            .scaledFont(size: 34, weight: .semibold)
-            .tracking(-0.8)
-            .foregroundStyle(Theme.ink)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func para(_ text: String) -> some View {
-        Text(text)
-            .scaledFont(size: 18)
-            .lineSpacing(3)
-            .foregroundStyle(Theme.quiet)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func numbered(_ n: Int, _ head: String, _ text: String) -> some View {
-        NumberedStep(n: n, head: head, text: text)
-    }
-}
-
-struct NumberedStep: View {
-    let n: Int
-    let head: String
-    let text: String
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 16) {
-            Text("\(n)")
-                .scaledFont(size: 17, weight: .semibold)
-                .frame(width: 36, height: 36)
-                .foregroundStyle(Theme.ink)
-                .background(Theme.card, in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(head).scaledFont(size: 19, weight: .semibold).foregroundStyle(Theme.ink)
-                Text(text).scaledFont(size: 16).lineSpacing(2).foregroundStyle(Theme.quiet)
+            VStack(alignment: .leading, spacing: 18) {
+                progress(1)
+                AppLogo(size: 56)
+                Text("Forward the school newsletter. Every date comes back before the day.")
+                    .typeRole(.display, weight: .bold)
+                    .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
+                Text("One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.")
+                    .typeRole(.body)
+                    .foregroundStyle(Theme.quiet)
+                previewCard
+                if let report {
+                    Text(report)
+                        .typeRole(.body)
+                        .foregroundStyle(Theme.noteInk)
+                        .padding(8)
+                        .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 8))
+                }
+                Button {
+                    SampleNewsletter.install(into: context)
+                    withAnimation(.snappy) { step = 1 }
+                } label: {
+                    Text("Try a sample newsletter free")
+                        .typeRole(.lead, weight: .semibold)
+                        .foregroundStyle(Theme.ground)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .background(Theme.plum, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                Button {
+                    withAnimation(.snappy) { step = 1 }
+                } label: {
+                    Text("Start saving links")
+                        .typeRole(.lead, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .background(Theme.card, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                Text("No account. Nothing leaves your phone.")
+                    .typeRole(.meta)
+                    .foregroundStyle(Theme.quiet)
+                    .frame(maxWidth: .infinity)
             }
+            .padding(.horizontal, 24)
+            .padding(.top, 56)
+            .padding(.bottom, 32)
         }
     }
-}
 
-/// "Three moves. That's the whole app."
-struct ThreeMoves: View {
-    let button: String
-    var onDone: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 34) {
-            Text("Three moves.\nThat's the whole app.")
-                .scaledFont(size: 34, weight: .semibold)
-                .tracking(-0.8)
+    private var walkthrough: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            progress(2)
+            Text("You're in.")
+                .typeRole(.display, weight: .bold)
                 .foregroundStyle(Theme.ink)
-            NumberedStep(n: 1, head: "Flick up", text: "Next one. It comes back when your why says, or tomorrow.")
-            NumberedStep(n: 2, head: "Pull down", text: "Put it away. You're done with it. It's kept, and search finds it.")
-            NumberedStep(n: 3, head: "Tap it", text: "Open it. Edit is there too.")
-            // Not a fourth move: where everything else is (1.0.1 item E).
-            Text("**Tap the lid:** everything you kept, and search.")
-                .scaledFont(size: 17)
+            Text("Today shows what is coming up. Later puts a post off. Done means you are finished. Tap a post to open it, add it to Calendar, or send it to a partner.")
+                .typeRole(.body)
                 .foregroundStyle(Theme.quiet)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 52)
             Spacer()
+            Button("Paste a newsletter") { showPaste = true }
+                .typeRole(.lead, weight: .semibold)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Theme.card, in: Capsule())
+            Button("Go to Today") { finish() }
+                .typeRole(.lead, weight: .semibold)
+                .foregroundStyle(Theme.ground)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Theme.plum, in: Capsule())
         }
-        .padding(.horizontal, 32)
-        .padding(.top, 80)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Theme.ground.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomBar(trailing: button, onTrailing: onDone)
+        .padding(.horizontal, 24)
+        .padding(.top, 56)
+        .padding(.bottom, 32)
+    }
+
+    private var previewCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Image(systemName: "envelope")
+                VStack(alignment: .leading) {
+                    Text("Maple Grove Elementary").typeRole(.body, weight: .semibold)
+                    Text("This week at Maple Grove · Nov 19").typeRole(.meta).foregroundStyle(Theme.quiet)
+                }
+            }
+            Text("BECOMES 3 DATED POSTS")
+                .typeRole(.caption, weight: .semibold)
+                .foregroundStyle(Theme.quiet)
+                .frame(maxWidth: .infinity)
+            previewRow("MON", "30", "Picture day", "Sam")
+            previewRow("THU", "3", "Early release", "Sam")
+            previewRow("MON", "7", "Field trip form due", "Ava")
+        }
+        .padding(16)
+        .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private func previewRow(_ dow: String, _ day: String, _ title: String, _ who: String) -> some View {
+        HStack {
+            VStack {
+                Text(dow).typeRole(.caption, weight: .semibold).foregroundStyle(Theme.quiet)
+                Text(day).typeRole(.title, weight: .semibold).foregroundStyle(Theme.ink)
+            }
+            .frame(width: 44)
+            Text(title).typeRole(.body, weight: .semibold).foregroundStyle(Theme.ink)
+            Spacer()
+            PersonTag(name: who)
+        }
+    }
+
+    private func progress(_ n: Int) -> some View {
+        HStack {
+            Capsule().fill(Theme.plum).frame(width: n == 1 ? 28 : 10, height: 6)
+            Capsule().fill(n == 2 ? Theme.plum : Theme.line).frame(width: n == 2 ? 28 : 10, height: 6)
+            Spacer()
+            Text("\(n) of 2").typeRole(.meta).foregroundStyle(Theme.quiet)
+        }
+    }
+
+    private var pasteSheet: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Paste a newsletter to see it work")
+                    .typeRole(.title, weight: .semibold)
+                TextEditor(text: $paste)
+                    .frame(minHeight: 180)
+                    .padding(8)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+                Button("Make the posts") {
+                    _ = SampleNewsletter.fromPaste(paste, into: context)
+                    showPaste = false
+                    finish()
+                }
+                .disabled(paste.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Spacer()
+            }
+            .padding(20)
+            .background(Theme.ground)
         }
     }
 }

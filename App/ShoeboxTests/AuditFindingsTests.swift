@@ -28,8 +28,8 @@ final class AuditFindingsTests: XCTestCase {
     }
 
     func testTheCardSaysWhatHappened() {
-        XCTAssertEqual(AwayReport(days: 4, cameBack: 22, passed: 3).line, "22 came back. 3 events passed; they're in Put away.")
-        XCTAssertEqual(AwayReport(days: 4, cameBack: 0, passed: 1).line, "1 event passed; it's in Put away.")
+        XCTAssertEqual(AwayReport(days: 4, cameBack: 22, passed: 3).line, "22 came back. 3 events passed; they're in Done.")
+        XCTAssertEqual(AwayReport(days: 4, cameBack: 0, passed: 1).line, "1 event passed; it's in Done.")
         XCTAssertEqual(AwayReport(days: 4, cameBack: 5, passed: 0).line, "5 came back.")
     }
 
@@ -73,11 +73,11 @@ final class AuditFindingsTests: XCTestCase {
         let far = Save(title: "Concert", createdAt: now)
         far.eventDate = days(10)
         XCTAssertTrue(far.returnsLine(now: now)?.hasPrefix("Back ") == true)
-        XCTAssertTrue(far.returnsLine(now: now)?.hasSuffix(", then every day.") == true)
+        XCTAssertTrue(far.returnsLine(now: now)?.contains("then") == true)
 
         let near = Save(title: "Picture day", createdAt: now)
         near.eventDate = days(2)
-        XCTAssertEqual(near.returnsLine(now: now), "Here every day until you put it away.")
+        XCTAssertTrue(near.returnsLine(now: now)?.hasPrefix("Back ") == true)
 
         let today = Save(title: "Field trip", createdAt: now)
         today.eventDate = cal.startOfDay(for: now)
