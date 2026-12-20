@@ -96,9 +96,9 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.quiet)
                     Button("Try one newsletter free") { showPlus = true }
                         .typeRole(.body, weight: .semibold)
-                        .foregroundStyle(Theme.ground)
+                        .foregroundStyle(Theme.lidInk)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(Theme.plum, in: Capsule())
+                        .background(Theme.sunflower, in: Capsule())
                     Text("$9.99 once · Family Sharing · No subscription")
                         .typeRole(.caption)
                         .foregroundStyle(Theme.quiet)

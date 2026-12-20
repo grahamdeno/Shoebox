@@ -133,10 +133,10 @@ enum Prefs {
         set { d.set(newValue, forKey: "datesBackfilled1") }
     }
 
-    /// Find a stock picture for posts that have none. Off unless turned on in Settings.
-    /// Email and dated posts never take a stock picture; real saved photos stay.
+    /// Find a stock picture for posts that have none. On unless turned off in Settings.
+    /// A link's own preview is preferred; a stock picture fills the rest. Health, money and legal posts are never looked up.
     static var stockPictures: Bool {
-        get { d.object(forKey: "stockPictures") as? Bool ?? false }
+        get { d.object(forKey: "stockPictures") as? Bool ?? true }
         set { d.set(newValue, forKey: "stockPictures") }
     }
 

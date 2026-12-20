@@ -53,9 +53,9 @@ struct Onboarding: View {
                 } label: {
                     Text("Try a sample newsletter free")
                         .typeRole(.lead, weight: .semibold)
-                        .foregroundStyle(Theme.ground)
+                        .foregroundStyle(Theme.lidInk)
                         .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Theme.plum, in: Capsule())
+                        .background(Theme.sunflower, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 Button {
@@ -96,9 +96,9 @@ struct Onboarding: View {
                 .background(Theme.card, in: Capsule())
             Button("Go to Today") { finish() }
                 .typeRole(.lead, weight: .semibold)
-                .foregroundStyle(Theme.ground)
+                .foregroundStyle(Theme.lidInk)
                 .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Theme.plum, in: Capsule())
+                .background(Theme.sunflower, in: Capsule())
         }
         .padding(.horizontal, 24)
         .padding(.top, 56)

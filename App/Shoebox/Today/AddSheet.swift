@@ -199,10 +199,10 @@ struct AddSheet: View {
         Button(action: action) {
             Text(name)
                 .typeRole(.meta, weight: .semibold)
-                .foregroundStyle(on ? Theme.ground : Theme.ink)
+                .foregroundStyle(on ? Theme.lidInk : Theme.ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(on ? Theme.plum : Theme.card, in: Capsule())
+                .background(on ? Theme.sunflower : Theme.card, in: Capsule())
         }
         .buttonStyle(.plain)
     }

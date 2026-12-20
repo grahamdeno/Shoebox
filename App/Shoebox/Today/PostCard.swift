@@ -12,19 +12,24 @@ struct PostCard: View {
     var bottomRoom: CGFloat
     var stillWantThis = false
 
-    private var hasRealPhoto: Bool {
-        save.imageData != nil && save.imageSource != "stock"
+    /// A saved photo, a link preview, or a stock picture when pictures are on.
+    private var showsPhoto: Bool {
+        guard save.imageData != nil else { return false }
+        if save.imageSource == "stock" { return Prefs.stockPictures }
+        return true
     }
 
     var body: some View {
-        let grade = PhotoCache.grade(id: save.id, data: hasRealPhoto ? save.imageData : nil)
-        ZStack(alignment: hasRealPhoto ? .bottom : .top) {
-            if hasRealPhoto {
+        let grade = PhotoCache.grade(id: save.id, data: showsPhoto ? save.imageData : nil)
+        ZStack(alignment: showsPhoto ? .bottom : .top) {
+            if showsPhoto {
                 PostPhoto(id: save.id, data: save.imageData,
                           topClear: insets.top + 64, bottomClear: insets.bottom + bottomRoom + 16 + 220)
                 words(grade, onPhoto: true)
                     .padding(.horizontal, 20)
+                    .padding(.top, insets.top + 64)
                     .padding(.bottom, insets.bottom + bottomRoom + 16)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             } else {
                 Theme.ground
                 words(grade, onPhoto: false)
@@ -34,7 +39,7 @@ struct PostCard: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(hasRealPhoto ? Theme.plumNight : Theme.ground)
+        .background(showsPhoto ? Theme.plumNight : Theme.ground)
     }
 
     private func words(_ grade: PhotoGrade, onPhoto: Bool) -> some View {
@@ -90,9 +95,9 @@ struct PostCard: View {
                     .typeRole(.body, weight: .semibold)
                     .foregroundStyle(Theme.accent)
             }
-            if hasRealPhoto { Spacer(minLength: 0) }
+            if showsPhoto { Spacer(minLength: 0) }
         }
-        .frame(maxWidth: .infinity, maxHeight: hasRealPhoto ? nil : .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: showsPhoto ? nil : .infinity, alignment: .topLeading)
         .padding(onPhoto ? 20 : 0)
         .background {
             if onPhoto {

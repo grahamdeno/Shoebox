@@ -43,9 +43,9 @@ struct PlusSheet: View {
                         dismiss()
                     }
                     .typeRole(.lead, weight: .semibold)
-                    .foregroundStyle(Theme.ground)
+                    .foregroundStyle(Theme.lidInk)
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .background(Theme.plum, in: Capsule())
+                    .background(Theme.sunflower, in: Capsule())
 
                     Button("Paste a newsletter to see it work") { showPaste = true }
                         .typeRole(.lead, weight: .semibold)

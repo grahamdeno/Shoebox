@@ -51,8 +51,8 @@ struct ShoeboxApp: App {
             AppGroup.defaults.set(UserDefaults.standard.integer(forKey: "appearance"), forKey: "appearance")
             // The daily limit starts at its default every demo launch, so a journey that changes it never changes the next.
             Prefs.perDay = Prefs.defaultPerDay
-            // Stock pictures stay off unless a demo asks for photos.
-            Prefs.stockPictures = (UserDefaults.standard.string(forKey: "dataset") ?? "") == "photos"
+            // Stock pictures stay on unless a demo asks for none.
+            Prefs.stockPictures = (UserDefaults.standard.string(forKey: "dataset") ?? "") != "nophotos"
             // Plus in the audit (`-plusState store` or `beta`): the store's offer (shown from the first day since 1.0.1), or a tester's
             // free address. Never touches StoreKit's real state or the relay.
             switch UserDefaults.standard.string(forKey: "plusState") ?? "" {

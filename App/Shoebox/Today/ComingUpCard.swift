@@ -56,7 +56,7 @@ struct ComingUpCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("Coming up")
                 .typeRole(.display, weight: .bold)
                 .foregroundStyle(Theme.ink)
@@ -70,7 +70,7 @@ struct ComingUpCard: View {
                 }
             }
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
                     ForEach(groups, id: \.0) { title, cue, rows in
                         HStack {
                             Text(title)
@@ -84,6 +84,15 @@ struct ComingUpCard: View {
                         ForEach(rows, id: \.id) { row($0) }
                     }
                 }
+                .padding(.bottom, 20)
+            }
+            .scrollIndicators(.visible)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .bottom) {
+                LinearGradient(colors: [Theme.ground.opacity(0), Theme.ground],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: 28)
+                    .allowsHitTesting(false)
             }
             Button(action: onNext) {
                 Text(remaining > 0 ? "Swipe up for \(remaining) more in Today" : "See Today")
@@ -96,7 +105,7 @@ struct ComingUpCard: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, insets.top + 56)
-        .padding(.bottom, insets.bottom + bottomRoom + 8)
+        .padding(.bottom, insets.bottom + bottomRoom)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.ground)
         .accessibilityIdentifier("today.comingUp")
@@ -111,10 +120,10 @@ struct ComingUpCard: View {
                 Text(name)
                     .typeRole(.meta, weight: .semibold)
             }
-            .foregroundStyle(filter == name ? Theme.ground : Theme.ink)
+            .foregroundStyle(filter == name ? Theme.lidInk : Theme.ink)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(filter == name ? Theme.plum : Theme.card, in: Capsule())
+            .background(filter == name ? Theme.sunflower : Theme.card, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(filter == name ? .isSelected : [])
@@ -138,10 +147,12 @@ struct ComingUpCard: View {
                         .typeRole(.lead, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.leading)
+                        .lineLimit(2)
                     if !s.note.isEmpty {
                         Text(s.note)
                             .typeRole(.meta)
                             .foregroundStyle(Theme.quiet)
+                            .lineLimit(1)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -165,7 +176,7 @@ struct ComingUpCard: View {
             }
             .accessibilityLabel("Share")
         }
-        .padding(14)
+        .padding(12)
         .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

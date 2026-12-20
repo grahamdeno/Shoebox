@@ -78,13 +78,19 @@ struct BoxView: View {
                 HStack {
                     Button("Today") { onClose() }
                         .typeRole(.body, weight: .semibold)
+                        .frame(minHeight: Metrics.touchMin)
+                        .contentShape(Rectangle())
                     Spacer()
                     Button("Settings") { onSettings() }
                         .typeRole(.body)
+                        .frame(minHeight: Metrics.touchMin)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
+                .simultaneousGesture(pullGesture)
 
                 HStack(alignment: .firstTextBaseline) {
                     Text("Shoebox")
@@ -134,10 +140,13 @@ struct BoxView: View {
                             HStack {
                                 Text(title.uppercased())
                                 Spacer()
-                                Text("\(rows.count) \(rows.count == 1 ? "date" : "dates")")
+                                Text("\(rows.count) \(rows.count == 1 ? "item" : "items")")
                             }
                             .typeRole(.caption, weight: .semibold)
                             .foregroundStyle(Theme.quiet)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.ground)
                         }
                     }
                     if tab != .done {
@@ -147,6 +156,7 @@ struct BoxView: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
+                .safeAreaPadding(.bottom, 72)
             }
             .background(Theme.ground)
             .searchable(text: $search, prompt: "Search dates, kids, schools, or links")
@@ -175,7 +185,6 @@ struct BoxView: View {
         .onChange(of: pull?.closedTick ?? 0) { _, _ in
             if let toast { onHandOff(toast); self.toast = nil }
         }
-        .simultaneousGesture(pullGesture)
     }
 
     private func personChip(_ name: String) -> some View {
@@ -184,10 +193,10 @@ struct BoxView: View {
                 if name != "All" { Circle().fill(Theme.accent).frame(width: 8, height: 8) }
                 Text(name).typeRole(.meta, weight: .semibold)
             }
-            .foregroundStyle(person == name ? Theme.ground : Theme.ink)
+            .foregroundStyle(person == name ? Theme.lidInk : Theme.ink)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(person == name ? Theme.plum : Theme.card, in: Capsule())
+            .background(person == name ? Theme.sunflower : Theme.card, in: Capsule())
         }
         .buttonStyle(.plain)
     }
