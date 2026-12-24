@@ -17,7 +17,8 @@ struct OpenedPost: Identifiable {
 
 /// Today: one post at a time, full screen.
 /// Swipe up past 100 pt: Later. The post comes back on its skip backoff, or on a dated reminder.
-/// Later and Done are buttons above the lid. Pull down no longer marks Done.
+/// Pull down past 160 pt: Done. The lid tips open as you cross; let go and the post drops in. Later and Done are also
+/// buttons above the lid.
 /// Swipe left (clearly sideways): Delete shows beside it; a tap on Delete deletes, never the swipe alone.
 /// A quick tap opens it. Press and hold for Later, Done, Add to Calendar, Share and Delete.
 struct TodayView: View {
@@ -920,7 +921,7 @@ struct TodayView: View {
                 // Open, up and down wait until it is closed again.
                 if slideStart < 0 { return }
                 drag = dy
-                let c = -dy >= Self.upDistance ? 1 : 0
+                let c = -dy >= Self.upDistance ? 1 : (dy >= Self.downDistance ? -1 : 0)
                 if c != crossed {
                     if c != 0 { UISelectionFeedbackGenerator().selectionChanged() }
                     crossed = c
@@ -954,10 +955,12 @@ struct TodayView: View {
                     return
                 }
                 // A short, fast flick counts: Next looks at where the throw would end, as the box pull does (GD-26).
-                // Put away still needs the full pull, because it ends the post's day.
+                // Done needs the full pull, because it ends the post's day: the lid tips open with a glow as you cross,
+                // and the post drops in when you let go.
                 if dy <= -Self.upDistance || (dy <= -Self.flickMin && v.predictedEndTranslation.height <= -Self.upDistance * 1.6) {
                     goNext(current, height: height)
                 }
+                else if dy >= Self.downDistance { goAway(current, height: height) }
                 else { withAnimation(.spring(response: 0.4, dampingFraction: 0.72)) { drag = 0 } }
             }
     }
