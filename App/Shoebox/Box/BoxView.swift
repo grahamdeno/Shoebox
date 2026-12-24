@@ -103,6 +103,10 @@ struct BoxView: View {
                     Text("Shoebox")
                         .typeRole(.display, weight: .semibold)
                         .foregroundStyle(Theme.ink)
+                        // One word: at the largest text sizes it shrinks rather than breaking.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .layoutPriority(1)
                     Spacer()
                     Text(countLine)
                         .typeRole(.meta)

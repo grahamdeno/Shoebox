@@ -50,7 +50,7 @@ final class Journeys: XCTestCase {
         a.app.swipeLeft()
         a.pause(0.6)
         a.check("a swipe left on the welcome post shows no Delete", !a.app.buttons["today.delete"].exists, severity: 2)
-        a.tap("Done", a.app.buttons["Done"])
+        a.tap("Done", a.app.buttons["Done"].firstMatch)
         a.pause(1)
         a.shot("welcome-put-away")
         a.check("Done leaves with Undo", a.app.buttons["Undo"].waitForExistence(timeout: 2), severity: 3)
