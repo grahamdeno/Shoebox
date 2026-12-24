@@ -1,0 +1,125 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/Journeys/test01b_WelcomePost"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 13:14:11.448884+0000 ShoeboxUITests-Runner[11339:286436] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 13:14:25.499.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 13:14:25.513.
+Test Suite 'Journeys' started at 2026-12-24 13:14:25.561.
+Test Case '-[ShoeboxUITests.Journeys test01b_WelcomePost]' started.
+    t =     0.04s Start Test at 2026-12-24 13:14:25.617
+    t =     0.14s Set Up
+    t =     0.31s Terminate com.grahamdeno.shoebox:0
+    t =     0.31s Open com.grahamdeno.shoebox
+    t =     0.32s     Launch com.grahamdeno.shoebox
+2026-12-24 13:14:26.171 xcodebuild[10485:284274] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:14:26.171 xcodebuild[10485:284274] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.55s         Setting up automation session
+    t =    21.22s         Wait for com.grahamdeno.shoebox to idle
+    t =    34.32s Waiting 1.2s for "today.comingUp.next" Button to exist
+    t =    35.37s     Checking `Expect predicate `existsNoRetry == 1` for object "today.comingUp.next" Button`
+    t =    35.38s         Checking existence of `"today.comingUp.next" Button`
+    t =    35.89s         Capturing element debug description
+    t =    35.89s     Checking existence of `"today.comingUp.next" Button`
+    t =    36.24s Collecting debug information to assist test failure triage
+    t =    36.24s     Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    52.98s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    53.29s Waiting 4.0s for StaticText (First Match) to exist
+    t =    54.33s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    54.33s         Checking existence of `StaticText (First Match)`
+    t =    54.39s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    54.99s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    55.25s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    55.52s Find: Descendants matching type StaticText
+    t =    55.53s Find: Elements matching predicate 'label CONTAINS[c] "Pull down when it"'
+    t =    55.53s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    55.88s Find: Descendants matching type StaticText
+    t =    55.89s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    56.74s Tap Target Application 'com.grahamdeno.shoebox'[0.50, 0.40]
+    t =    56.74s     Wait for com.grahamdeno.shoebox to idle
+    t =    56.80s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.04s     Check for interrupting elements affecting "Shoebox" Application
+    t =    57.18s     Synthesize event
+    t =    57.20s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.41s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.56s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    58.01s     Wait for com.grahamdeno.shoebox to idle
+    t =    58.84s Checking existence of `"Close" Button`
+    t =    59.07s Swipe left Target Application 'com.grahamdeno.shoebox'
+    t =    59.07s     Wait for com.grahamdeno.shoebox to idle
+    t =    59.08s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    59.21s     Check for interrupting elements affecting "Shoebox" Application
+    t =    59.41s     Synthesize event
+    t =    59.87s     Wait for com.grahamdeno.shoebox to idle
+    t =    60.49s Checking existence of `"today.delete" Button`
+    t =    60.77s Waiting 4.0s for "Done" Button to exist
+    t =    61.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    61.78s         Checking existence of `"Done" Button`
+    t =    61.99s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    62.21s Find: Descendants matching type Button
+    t =    62.22s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    62.48s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    62.71s Find: Descendants matching type Button
+    t =    62.72s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    62.73s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    63.01s Find: Descendants matching type Button
+    t =    63.02s Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    63.90s Find the "Done" Button
+    t =    64.15s Tap "Done" Button[0.50, 0.50]
+    t =    64.15s     Wait for com.grahamdeno.shoebox to idle
+    t =    64.17s     Find the "Done" Button
+    t =    64.38s         Collecting debug information to assist test failure triage
+    t =    64.39s             Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    64.66s         Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    64.91s         Find: Descendants matching type Button
+    t =    64.92s         Find: Elements matching predicate '"Done" IN identifiers'
+    t =    65.17s         Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    65.41s         Find: Descendants matching type Button
+    t =    65.42s         Find: Elements matching predicate '"Done" IN identifiers'
+    t =    65.43s         Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    65.65s         Find: Descendants matching type Button
+    t =    65.67s         Requesting snapshot of accessibility hierarchy for app with pid 11753
+    t =    66.54s         Requesting snapshot of accessibility hierarchy for app with pid 11753
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/Audit.swift:232: error: -[ShoeboxUITests.Journeys test01b_WelcomePost] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x600002130b40>.
+Sparse tree of matches:
+→Application, pid: 11753, label: 'Shoebox'
+  ↳Window (Main)
+    ↳Other
+      ↳Other
+        ↳Other
+          ↳Other
+            ↳Button, label: 'Done'
+            ↳Other
+              ↳Other
+                ↳Other
+                  ↳Other
+                    ↳Other
+                      ↳SegmentedControl
+                        ↳Button, label: 'Done'
+    t =    67.12s Tear Down
+Test Case '-[ShoeboxUITests.Journeys test01b_WelcomePost]' failed (69.223 seconds).
+Test Suite 'Journeys' failed at 2026-12-24 13:15:34.826.
+	 Executed 1 test, with 1 failure (0 unexpected) in 69.223 (69.265) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 13:15:34.828.
+	 Executed 1 test, with 1 failure (0 unexpected) in 69.223 (69.315) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 13:15:34.830.
+	 Executed 1 test, with 1 failure (0 unexpected) in 69.223 (69.331) seconds
+2026-12-24 13:17:47.335 xcodebuild[10485:284274] [MT] IDETestOperationsObserverDebug: 230.706 elapsed -- Testing started completed.
+2026-12-24 13:17:47.335 xcodebuild[10485:284274] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 13:17:47.335 xcodebuild[10485:284274] [MT] IDETestOperationsObserverDebug: 230.706 sec, +230.706 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_13-13-52-+0000.xcresult
+
+Failing tests:
+	Journeys.test01b_WelcomePost()
+
+** TEST EXECUTE FAILED **
+
+Testing started

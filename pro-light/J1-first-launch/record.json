@@ -1,0 +1,142 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "",
+      "element" : "",
+      "screen" : "welcome",
+      "summary" : "Error Domain=com.apple.xcode.xctest.accessibilityAudit Code=-56 \"Audit failed to complete in time\" UserInfo={NSLocalizedDescription=Audit failed to complete in time}",
+      "type" : "auditError"
+    }
+  ],
+  "config" : "pro-light",
+  "journey" : "J1-first-launch",
+  "seconds" : 119,
+  "steps" : [
+    {
+      "dt" : 39.619999999999997,
+      "file" : "01-welcome.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "welcome",
+      "note" : "",
+      "t" : 39.600000000000001
+    },
+    {
+      "buttons" : [
+        "Start"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "welcome",
+      "texts" : [
+        "1 of 2",
+        "Keep it. It comes back to you.",
+        "Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top.",
+        "An example post. Pumpkin soup recipe. Your note: Make it this weekend. Back Saturday: you said weekend.",
+        "Pumpkin soup recipe",
+        "YOUR NOTE",
+        "Make it this weekend",
+        "Back Saturday: you said weekend.",
+        "No account. Your posts stay on your phone."
+      ]
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x102641e00, {{24.0, 244.0}, {348.3, 81.3}}, label: 'Keep it. It comes back to you.'\nElement subtree:\n →StaticText, 0x102641e00, {{24.0, 244.0}, {348.3, 81.3}}, label: 'Keep it",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the first screen says what Shoebox does",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "first run never sells the newsletter",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "first run never offers an email address",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1025343a0, {{24.0, 740.0}, {354.0, 54.0}}, label: 'Start'\nElement subtree:\n →Button, 0x1025343a0, {{24.0, 740.0}, {354.0, 54.0}}, label: 'Start'\nPath to element:\n →Application, 0",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Start",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 31.949999999999999,
+      "file" : "02-save-from-anywhere.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "save-from-anywhere",
+      "note" : "",
+      "t" : 71.599999999999994
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x10264ec90, {{24.0, 212.7}, {322.7, 90.3}}, label: '1, Tap Share in Safari or any app, then Shoebox., Not in the row? Swipe to the end, tap More, add Shoebox.'\nElement subtree",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the second screen says how to save",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x10243de80, {{24.0, 704.0}, {354.0, 54.0}}, label: 'Keep something now'\nElement subtree:\n →Button, 0x10243de80, {{24.0, 704.0}, {354.0, 54.0}}, label: 'Keep something now'\nPath to",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the first save is one tap away",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x102680870, {{24.0, 770.0}, {354.0, 54.0}}, label: 'Go to Today'\nElement subtree:\n →Button, 0x102680870, {{24.0, 770.0}, {354.0, 54.0}}, label: 'Go to Today'\nPath to element:\n →Ap",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Go to Today",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 24.68,
+      "file" : "03-today-after-onboarding.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "today-after-onboarding",
+      "note" : "",
+      "t" : 96.200000000000003
+    },
+    {
+      "detail" : "Attributes: Button, 0x1021bcff0, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\nElement subtree:\n →Button, 0x1021bcff0, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\n    Image, ",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "Today shows + New",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1024546a0, {{0.0, 720.0}, {402.0, 120.0}}, identifier: 'today.box', label: '12 in your Shoebox'\nElement subtree:\n →Button, 0x1024546a0, {{0.0, 720.0}, {402.0, 120.0}}, identifier",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "Today shows the box",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "12 in your Shoebox",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "the box says what it holds",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

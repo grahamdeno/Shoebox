@@ -1,0 +1,168 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN6_WhyItComesBack"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 12:51:53.248869+0000 ShoeboxUITests-Runner[83511:216640] [Default] Running tests...
+2026-12-24 12:51:53.539659+0000 ShoeboxUITests-Runner[83511:216722] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 12:51:56.657.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 12:51:56.659.
+Test Suite 'ShowStoppers' started at 2026-12-24 12:51:56.662.
+Test Case '-[ShoeboxUITests.ShowStoppers testN6_WhyItComesBack]' started.
+    t =     0.01s Start Test at 2026-12-24 12:51:56.668
+    t =     0.04s Set Up
+    t =     0.17s Terminate com.grahamdeno.shoebox:0
+    t =     0.18s Open com.grahamdeno.shoebox
+    t =     0.18s     Launch com.grahamdeno.shoebox
+2026-12-24 12:51:57.065 xcodebuild[82946:215102] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 12:51:57.065 xcodebuild[82946:215102] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 12:51:56.930278+0000 ShoeboxUITests-Runner[83511:216721] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     8.09s         Setting up automation session
+    t =    13.67s         Wait for com.grahamdeno.shoebox to idle
+    t =    21.94s Waiting 4.0s for "Keep something new" Button to exist
+    t =    22.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep something new" Button`
+    t =    22.96s         Checking existence of `"Keep something new" Button`
+    t =    23.52s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =    24.11s Find: Descendants matching type Button
+    t =    24.11s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    24.24s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =    24.62s Find: Descendants matching type Button
+    t =    24.63s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    24.64s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =    25.06s Find: Descendants matching type Button
+    t =    25.08s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =    27.10s Find the "Keep something new" Button
+    t =    27.41s Tap "Keep something new" Button
+    t =    27.41s     Wait for com.grahamdeno.shoebox to idle
+    t =    27.42s     Find the "Keep something new" Button
+    t =    27.71s     Check for interrupting elements affecting "Keep something new" Button
+    t =    28.06s     Synthesize event
+    t =    28.41s     Wait for com.grahamdeno.shoebox to idle
+    t =    31.72s Checking existence of `"write.words" Any`
+    t =    38.58s Checking existence of `"write.words" Any`
+    t =    48.66s Tap "write.words" Any
+    t =    48.66s     Wait for com.grahamdeno.shoebox to idle
+    t =    50.07s     Find the "write.words" Any
+    t =    54.86s     Check for interrupting elements affecting "write.words" TextField
+    t =    56.80s     Synthesize event
+    t =    57.14s     Wait for com.grahamdeno.shoebox to idle
+    t =    58.02s Type 'Pumpkin soup recipe' into Target Application 'com.grahamdeno.shoebox'
+    t =    58.02s     Wait for com.grahamdeno.shoebox to idle
+    t =    59.14s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    60.07s     Check for interrupting elements affecting "Shoebox" Application
+    t =    60.79s     Synthesize event
+    t =    60.80s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    62.60s     Wait for com.grahamdeno.shoebox to idle
+    t =    64.06s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    65.91s Checking existence of `"write.why" Any`
+    t =    71.51s Checking existence of `"write.why" Any`
+    t =    77.87s Tap "write.why" Any
+    t =    77.87s     Wait for com.grahamdeno.shoebox to idle
+    t =    77.88s     Find the "write.why" Any
+    t =    86.52s     Check for interrupting elements affecting "write.why" TextField
+    t =    89.98s     Synthesize event
+    t =    90.18s         Scroll element to visible
+    t =    90.19s         Find the "write.why" TextField
+    t =   102.31s         Computed hit point {201, 394} after scrolling to visible
+    t =   102.67s     Wait for com.grahamdeno.shoebox to idle
+    t =   103.69s Type 'Make it this weeke...' into Target Application 'com.grahamdeno.shoebox'
+    t =   103.69s     Wait for com.grahamdeno.shoebox to idle
+    t =   104.89s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   106.33s     Check for interrupting elements affecting "Shoebox" Application
+    t =   107.76s     Synthesize event
+    t =   107.77s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   110.49s     Wait for com.grahamdeno.shoebox to idle
+    t =   114.05s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   115.85s Waiting 4.0s for "Keep" Button to exist
+    t =   116.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep" Button`
+    t =   116.89s         Checking existence of `"Keep" Button`
+    t =   119.06s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =   120.58s Find: Descendants matching type Button
+    t =   120.59s Find: Elements matching predicate '"Keep" IN identifiers'
+    t =   122.57s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =   124.34s Find: Descendants matching type Button
+    t =   124.35s Find: Elements matching predicate '"Keep" IN identifiers'
+    t =   124.38s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =   126.98s Find: Descendants matching type Button
+    t =   127.01s Requesting snapshot of accessibility hierarchy for app with pid 83642
+    t =   139.76s Find the "Keep" Button
+    t =   142.65s Tap "Keep" Button
+    t =   142.65s     Wait for com.grahamdeno.shoebox to idle
+    t =   142.66s     Find the "Keep" Button
+    t =   145.61s     Check for interrupting elements affecting "Keep" Button
+    t =   146.63s     Synthesize event
+    t =   147.42s     Wait for com.grahamdeno.shoebox to idle
+    t =   154.74s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   155.36s Terminate com.grahamdeno.shoebox:83642
+    t =   156.39s Open com.grahamdeno.shoebox
+    t =   156.39s     Launch com.grahamdeno.shoebox
+2026-12-24 12:54:33.093 xcodebuild[82946:215102] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 12:54:33.093 xcodebuild[82946:215102] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   160.65s         Setting up automation session
+    t =   164.54s         Wait for com.grahamdeno.shoebox to idle
+    t =   178.75s Find the Button (First Match)
+    t =   186.04s     Find the Button (First Match) (retry 1)
+    t =   190.68s     Find the Button (First Match) (retry 2)
+    t =   193.99s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =   193.99s     Wait for com.grahamdeno.shoebox to idle
+    t =   194.81s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   195.58s     Check for interrupting elements affecting "Shoebox" Application
+    t =   196.04s     Synthesize event
+    t =   196.52s     Wait for com.grahamdeno.shoebox to idle
+    t =   199.53s Find the Button (First Match)
+    t =   203.79s Find the Button (First Match)
+    t =   206.34s Find the Button (First Match)
+    t =   208.30s Waiting 4.0s for Button (First Match) to exist
+    t =   209.31s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   209.31s         Checking existence of `Button (First Match)`
+    t =   211.33s Requesting snapshot of accessibility hierarchy for app with pid 86560
+    t =   212.63s Requesting snapshot of accessibility hierarchy for app with pid 86560
+    t =   213.32s Requesting snapshot of accessibility hierarchy for app with pid 86560
+    t =   214.05s Find: Descendants matching type Button
+    t =   214.06s Find: Elements matching predicate 'label BEGINSWITH "How Shoebox works"'
+    t =   214.08s Requesting snapshot of accessibility hierarchy for app with pid 86560
+    t =   214.84s Find: Descendants matching type Button
+    t =   214.86s Requesting snapshot of accessibility hierarchy for app with pid 86560
+    t =   216.43s Find the "How Shoebox works" Button
+    t =   219.33s Tap "How Shoebox works" Button
+    t =   219.33s     Wait for com.grahamdeno.shoebox to idle
+    t =   219.39s     Find the "How Shoebox works" Button
+    t =   221.43s     Check for interrupting elements affecting "How Shoebox works" Button
+    t =   221.86s     Synthesize event
+    t =   222.20s     Wait for com.grahamdeno.shoebox to idle
+    t =   224.88s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   225.59s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =   225.59s     Wait for com.grahamdeno.shoebox to idle
+    t =   225.60s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   225.96s     Check for interrupting elements affecting "Shoebox" Application
+    t =   226.85s     Synthesize event
+    t =   227.30s     Wait for com.grahamdeno.shoebox to idle
+    t =   231.44s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =   231.44s     Wait for com.grahamdeno.shoebox to idle
+    t =   231.46s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   231.86s     Check for interrupting elements affecting "Shoebox" Application
+    t =   232.20s     Synthesize event
+    t =   232.65s     Wait for com.grahamdeno.shoebox to idle
+    t =   235.13s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN6_WhyItComesBack]' passed (237.121 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 12:55:53.789.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.121 (237.128) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 12:55:53.791.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.121 (237.132) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 12:55:53.791.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.121 (237.134) seconds
+2026-12-24 12:55:56.467 xcodebuild[82946:215102] [MT] IDETestOperationsObserverDebug: 250.363 elapsed -- Testing started completed.
+2026-12-24 12:55:56.467 xcodebuild[82946:215102] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 12:55:56.467 xcodebuild[82946:215102] [MT] IDETestOperationsObserverDebug: 250.363 sec, +250.363 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_12-51-45-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

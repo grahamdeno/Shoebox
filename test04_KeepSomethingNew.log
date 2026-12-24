@@ -1,0 +1,95 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/Journeys/test04_KeepSomethingNew"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 13:18:28.780969+0000 ShoeboxUITests-Runner[19239:306706] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 13:18:41.167.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 13:18:41.171.
+Test Suite 'Journeys' started at 2026-12-24 13:18:41.175.
+Test Case '-[ShoeboxUITests.Journeys test04_KeepSomethingNew]' started.
+    t =     0.01s Start Test at 2026-12-24 13:18:41.192
+    t =     0.24s Set Up
+    t =     0.36s Terminate com.grahamdeno.shoebox:0
+    t =     0.36s Open com.grahamdeno.shoebox
+    t =     0.37s     Launch com.grahamdeno.shoebox
+2026-12-24 13:18:42.083 xcodebuild[18205:304212] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:18:42.083 xcodebuild[18205:304212] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.90s         Setting up automation session
+    t =    25.65s         Wait for com.grahamdeno.shoebox to idle
+    t =    37.56s Waiting 1.2s for "today.comingUp.next" Button to exist
+    t =    38.57s     Checking `Expect predicate `existsNoRetry == 1` for object "today.comingUp.next" Button`
+    t =    38.57s         Checking existence of `"today.comingUp.next" Button`
+    t =    39.08s         Capturing element debug description
+    t =    39.08s     Checking existence of `"today.comingUp.next" Button`
+    t =    40.64s Tap "today.comingUp.next" Button
+    t =    40.64s     Wait for com.grahamdeno.shoebox to idle
+    t =    40.65s     Find the "today.comingUp.next" Button
+    t =    41.77s     Check for interrupting elements affecting "today.comingUp.next" Button
+    t =    42.49s     Synthesize event
+    t =    42.88s     Wait for com.grahamdeno.shoebox to idle
+    t =    44.20s Checking existence of `"today.box" Button`
+    t =    44.99s Find the "today.box" Button
+    t =    45.83s Find the "today.box" Button
+    t =    46.61s Waiting 4.0s for "Keep something new" Button to exist
+    t =    47.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep something new" Button`
+    t =    47.64s         Checking existence of `"Keep something new" Button`
+    t =    47.93s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =    48.47s Find: Descendants matching type Button
+    t =    48.48s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    48.96s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =    49.41s Find: Descendants matching type Button
+    t =    49.41s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    49.42s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =    50.00s Find: Descendants matching type Button
+    t =    50.02s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =    51.99s Find the "Keep something new" Button
+    t =    53.76s Tap "Keep something new" Button
+    t =    53.76s     Wait for com.grahamdeno.shoebox to idle
+    t =    53.79s     Find the "Keep something new" Button
+    t =    54.28s     Check for interrupting elements affecting "Keep something new" Button
+    t =    54.74s     Synthesize event
+    t =    55.23s     Wait for com.grahamdeno.shoebox to idle
+    t =    79.04s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    99.36s Find the "Keep" Button
+    t =   101.26s Checking existence of `"write.words" Any`
+    t =   105.89s Waiting 4.0s for "write.words" Any to exist
+    t =   106.95s     Checking `Expect predicate `existsNoRetry == 1` for object "write.words" Any`
+    t =   106.95s         Checking existence of `"write.words" Any`
+    t =   110.18s         Capturing element debug description
+    t =   110.18s     Checking existence of `"write.words" Any`
+    t =   120.19s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   126.79s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   130.98s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   133.84s Find: Descendants matching type Any
+    t =   133.86s Find: Elements matching predicate '"write.words" IN identifiers'
+    t =   133.92s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   136.88s Find: Descendants matching type Any
+    t =   136.95s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   166.91s Tap "write.words" TextField
+    t =   166.91s     Wait for com.grahamdeno.shoebox to idle
+    t =   166.92s     Find the "write.words" TextField
+    t =   175.13s     Check for interrupting elements affecting "write.words" TextField
+    t =   176.90s     Synthesize event
+    t =   177.29s     Wait for com.grahamdeno.shoebox to idle
+    t =   177.33s Type 'Call the dentist a...' into Target Application 'com.grahamdeno.shoebox'
+    t =   177.33s     Wait for com.grahamdeno.shoebox to idle
+    t =   179.26s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   181.43s     Check for interrupting elements affecting "Shoebox" Application
+    t =   183.54s     Synthesize event
+    t =   183.55s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   185.32s     Wait for com.grahamdeno.shoebox to idle
+    t =   186.88s Checking existence of `"write.why" Any`
+    t =   205.16s Waiting 4.0s for "write.why" Any to exist
+    t =   206.20s     Checking `Expect predicate `existsNoRetry == 1` for object "write.why" Any`
+    t =   206.21s         Checking existence of `"write.why" Any`
+    t =   209.44s         Capturing element debug description
+    t =   209.45s     Checking existence of `"write.why" Any`
+    t =   240.48s     Checking existence of `"write.why" Any` (retry 1)
+    t =   250.85s Requesting snapshot of accessibility hierarchy for app with pid 20197
+    t =   253.00s Requesting snapshot of accessibility hierarchy for app with pid 20197

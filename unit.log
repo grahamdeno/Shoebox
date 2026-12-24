@@ -1,0 +1,893 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project Shoebox.xcodeproj -scheme Shoebox -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (6 targets)
+    Target 'ShoeboxTests' in project 'Shoebox'
+        ➜ Explicit dependency on target 'Shoebox' in project 'Shoebox'
+    Target 'Shoebox' in project 'Shoebox'
+        ➜ Explicit dependency on target 'ShoeboxShare' in project 'Shoebox'
+        ➜ Explicit dependency on target 'ShoeboxWidget' in project 'Shoebox'
+        ➜ Explicit dependency on target 'ShoeboxCore' in project 'ShoeboxCore'
+    Target 'ShoeboxWidget' in project 'Shoebox' (no dependencies)
+    Target 'ShoeboxShare' in project 'Shoebox'
+        ➜ Explicit dependency on target 'ShoeboxCore' in project 'ShoeboxCore'
+    Target 'ShoeboxCore' in project 'ShoeboxCore'
+        ➜ Explicit dependency on target 'ShoeboxCore' in project 'ShoeboxCore'
+    Target 'ShoeboxCore' in project 'ShoeboxCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Shoebox/Shoebox/App/Shoebox/AppIcon.icon /Users/runner/work/Shoebox/Shoebox/App/Shoebox/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 9c1467183cd4afad782fe2e82bfca203
+Build description path: /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/XCBuildData/9c1467183cd4afad782fe2e82bfca203.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/Shoebox/Shoebox/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/Shoebox/Shoebox/Shoebox.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/Shoebox/Shoebox/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxShare.appex/Info.plist /Users/runner/work/Shoebox/Shoebox/Share/Info.plist (in target 'ShoeboxShare' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-infoPlistUtility /Users/runner/work/Shoebox/Shoebox/Share/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxShare.appex/Info.plist
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/empty-ShoeboxTests.plist (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/empty-ShoeboxTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyStaticMetadataFileList (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyMetadataFileList (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-project-headers.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-own-target-headers.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-generated-files.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-target-headers.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-non-framework-target-headers.hmap (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_const_extract_protocols.json (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftConstValuesFileList (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.LinkFileList (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-OutputFileMap.json (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    write-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-OutputFileMap.json
+
+ProcessInfoPlistFile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxWidget.appex/Info.plist /Users/runner/work/Shoebox/Shoebox/Widget/Info.plist (in target 'ShoeboxWidget' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-infoPlistUtility /Users/runner/work/Shoebox/Shoebox/Widget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxWidget.appex/Info.plist
+
+MkDir /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /bin/mkdir -p /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest
+
+MkDir /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /bin/mkdir -p /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxWidget.appex /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxWidget.appex (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxWidget.appex /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxShare.appex /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxShare.appex (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxShare.appex /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns
+
+SwiftDriver ShoeboxTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ShoeboxTests -Onone @/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Shoebox/Shoebox/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Shoebox/Shoebox/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-generated-files.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/Shoebox-8ab4de34742f0c8de503d9d05e424b54-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-project-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-Swift.h -working-directory /Users/runner/work/Shoebox/Shoebox -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Info.plist /Users/runner/work/Shoebox/Shoebox/App/Info.plist (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-infoPlistUtility /Users/runner/work/Shoebox/Shoebox/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/Shoebox.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxShare.appex -scanforprivacyfile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxWidget.appex -o /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Shoebox.debug.dylib --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/SystemExtensions --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/Shoebox.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxShare.appex (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxShare.appex -info-plist-path /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Info.plist
+
+ValidateEmbeddedBinary /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxWidget.appex (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxWidget.appex -info-plist-path /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Info.plist /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/empty-ShoeboxTests.plist (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-infoPlistUtility /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/empty-ShoeboxTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Info.plist
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ ShoeboxTests (in target 'ShoeboxTests' from project 'Shoebox')
+
+EmitSwiftModule normal x86_64 (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 Compiling\ RulesTests.swift,\ SealedMailTests.swift,\ StoreTests.swift,\ WidgetFeedTests.swift,\ WritingTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/RulesTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/SealedMailTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/StoreTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/WidgetFeedTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/WritingTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/RulesTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/SealedMailTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/StoreTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/WidgetFeedTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/WritingTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 Compiling\ AuditFindingsTests.swift,\ BackupsTests.swift,\ DateReaderTests.swift,\ DiagnosticsTests.swift,\ EmailPostTests.swift,\ FirstDayTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/AuditFindingsTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/BackupsTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/DateReaderTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/DiagnosticsTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/EmailPostTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/FirstDayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/AuditFindingsTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/BackupsTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/DateReaderTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/DiagnosticsTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/EmailPostTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/FirstDayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 Compiling\ PeopleTests.swift,\ PlusTests.swift,\ PrivacyManifestTests.swift,\ PutAwayLogTests.swift,\ RelayTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PeopleTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PlusTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PrivacyManifestTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PutAwayLogTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/RelayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PeopleTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PlusTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PrivacyManifestTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/PutAwayLogTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/RelayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 Compiling\ ImageDownsampleTests.swift,\ InboxAckTests.swift,\ LibraryTests.swift,\ MailPeopleTests.swift,\ MailboxKeysTests.swift,\ NotifierTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/ImageDownsampleTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/InboxAckTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/LibraryTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/MailPeopleTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/MailboxKeysTests.swift /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/NotifierTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/ImageDownsampleTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/InboxAckTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/LibraryTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/MailPeopleTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/MailboxKeysTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Shoebox/Shoebox/App/ShoeboxTests/NotifierTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for ShoeboxTests (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftDriver\ Compilation\ Requirements ShoeboxTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ShoeboxTests -Onone @/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Shoebox/Shoebox/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Shoebox/Shoebox/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-generated-files.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/Shoebox-8ab4de34742f0c8de503d9d05e424b54-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-project-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-Swift.h -working-directory /Users/runner/work/Shoebox/Shoebox -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling PeopleTests.swift, PlusTests.swift, PrivacyManifestTests.swift, PutAwayLogTests.swift, RelayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources/ShoeboxTests-Swift.h /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-Swift.h (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-Swift.h -o /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources/ShoeboxTests-Swift.h
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftdoc (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftdoc /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.abi.json (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.abi.json /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftsourceinfo (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftsourceinfo /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/ShoeboxTests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AuditFindingsTests.swift, BackupsTests.swift, DateReaderTests.swift, DiagnosticsTests.swift, EmailPostTests.swift, FirstDayTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling RulesTests.swift, SealedMailTests.swift, StoreTests.swift, WidgetFeedTests.swift, WritingTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ImageDownsampleTests.swift, InboxAckTests.swift, LibraryTests.swift, MailPeopleTests.swift, MailboxKeysTests.swift, NotifierTests.swift (in target 'ShoeboxTests' from project 'Shoebox')
+
+SwiftDriver\ Compilation ShoeboxTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ShoeboxTests -Onone @/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Shoebox/Shoebox/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Shoebox/Shoebox/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Shoebox/Shoebox/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-generated-files.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/Shoebox-8ab4de34742f0c8de503d9d05e424b54-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests-project-headers.hmap -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-Swift.h -working-directory /Users/runner/work/Shoebox/Shoebox -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/ShoeboxTests normal (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.LinkFileList -Xlinker -rpath -Xlinker /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Shoebox -Xlinker -object_path_lto -Xlinker /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.swiftmodule @/Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/Shoebox.debug.dylib -o /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/ShoeboxTests
+
+ExtractAppIntentsMetadata (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name ShoeboxTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.grahamdeno.shoebox.tests --output /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest --target-triple x86_64-apple-ios26.0-simulator --binary-file /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/ShoeboxTests --dependency-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests_dependency_info.dat --stringsdata-file /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftFileList --metadata-file-list /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/Objects-normal/x86_64/ShoeboxTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 12:34:48.085 appintentsmetadataprocessor[54368:141732] Starting appintentsmetadataprocessor export
+2026-12-24 12:34:48.139 appintentsmetadataprocessor[54368:141732] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/ShoeboxTests --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Frameworks --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/PlugIns --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/SystemExtensions --scan-folder /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Info.plist --temp-dir-path /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ssu --bundle-id com.grahamdeno.shoebox.tests --product-path /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest --extracted-metadata-path /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/Shoebox/Shoebox/build/Build/Intermediates.noindex/Shoebox.build/Debug-iphonesimulator/ShoeboxTests.build/ShoeboxTests.DependencyMetadataFileList --source-file /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest/Info.plist --archive-ssu-assets
+2026-12-24 12:34:48.257 appintentsnltrainingprocessor[54372:141743] Parsing options for appintentsnltrainingprocessor
+2026-12-24 12:34:48.259 appintentsnltrainingprocessor[54372:141743] Starting AppIntents SSU YAML Generation
+2026-12-24 12:34:48.259 appintentsnltrainingprocessor[54372:141743] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest
+
+Touch /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest (in target 'ShoeboxTests' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    /usr/bin/touch -c /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app/PlugIns/ShoeboxTests.xctest
+
+Validate /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app (in target 'Shoebox' from project 'Shoebox')
+    cd /Users/runner/work/Shoebox/Shoebox
+    builtin-validationUtility /Users/runner/work/Shoebox/Shoebox/build/Build/Products/Debug-iphonesimulator/Shoebox.app -shallow-bundle -infoplist-subpath Info.plist
+
+2026-12-24 12:36:10.539971+0000 Shoebox[55585:145035] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 12:36:15.312846+0000 Shoebox[55585:145035] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 12:36:15.314384+0000 Shoebox[55585:145035] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 12:36:15.326848+0000 Shoebox[55585:145035] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 12:36:15.327740+0000 Shoebox[55585:145035] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2026-12-24 12:36:15.948686+0000 Shoebox[55585:146941] [Default] Failed to fetch AppTransaction: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:15.973717+0000 Shoebox[55585:146941] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:15.974462+0000 Shoebox[55585:146942] [Default] Failed to fetch AppTransaction: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:15.974896+0000 Shoebox[55585:146942] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:16.997980+0000 Shoebox[55585:146935] [Default] AppTransaction throttled for error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:16.998393+0000 Shoebox[55585:146935] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:16.998926+0000 Shoebox[55585:146935] [Default] AppTransaction throttled for error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-24 12:36:16.999339+0000 Shoebox[55585:146935] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+Test Suite 'All tests' started at 2026-12-24 12:36:21.913.
+Test Suite 'ShoeboxTests.xctest' started at 2026-12-24 12:36:21.915.
+Test Suite 'AuditFindingsTests' started at 2026-12-24 12:36:21.917.
+Test Case '-[ShoeboxTests.AuditFindingsTests testDaysAwayCountsWholeDays]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testDaysAwayCountsWholeDays]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testEveryPostNotDoneSaysWhenItComesBackAndWhy]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testEveryPostNotDoneSaysWhenItComesBackAndWhy]' passed (0.044 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testPutTheRestOffAWeekKeepsTheLimitAndAnythingDatedSoon]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testPutTheRestOffAWeekKeepsTheLimitAndAnythingDatedSoon]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheCardSaysWhatHappened]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheCardSaysWhatHappened]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheCardShowsOnlyAfterThreeDaysAndOnlyWithNews]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheCardShowsOnlyAfterThreeDaysAndOnlyWithNews]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheDayLeadsWithItsWeekday]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheDayLeadsWithItsWeekday]' passed (0.020 seconds).
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheLineSaysWhenItComesBackTheWayTheRulesDo]' started.
+Test Case '-[ShoeboxTests.AuditFindingsTests testTheLineSaysWhenItComesBackTheWayTheRulesDo]' passed (0.008 seconds).
+Test Suite 'AuditFindingsTests' passed at 2026-12-24 12:36:22.057.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.099 (0.140) seconds
+Test Suite 'BackupsTests' started at 2026-12-24 12:36:22.058.
+Test Case '-[ShoeboxTests.BackupsTests testFindsBackupsICloudHasNotDownloaded]' started.
+Test Case '-[ShoeboxTests.BackupsTests testFindsBackupsICloudHasNotDownloaded]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.BackupsTests testFindsShoebox1BackupNames]' started.
+Test Case '-[ShoeboxTests.BackupsTests testFindsShoebox1BackupNames]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.BackupsTests testIgnoresOtherFiles]' started.
+Test Case '-[ShoeboxTests.BackupsTests testIgnoresOtherFiles]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.BackupsTests testReadsTheNewestBackupInAFolder]' started.
+Test Case '-[ShoeboxTests.BackupsTests testReadsTheNewestBackupInAFolder]' passed (0.656 seconds).
+Test Suite 'BackupsTests' passed at 2026-12-24 12:36:22.733.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.668 (0.675) seconds
+Test Suite 'DateReaderTests' started at 2026-12-24 12:36:22.734.
+Test Case '-[ShoeboxTests.DateReaderTests testADayJustPassedIsHistory]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testADayJustPassedIsHistory]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testADayWrittenBeforeTheMonth]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testADayWrittenBeforeTheMonth]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testANumberOverTwelveIsTheDayInEveryRegion]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testANumberOverTwelveIsTheDayInEveryRegion]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testANumericDateIsDayFirstWhereThatIsHowItIsWritten]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testANumericDateIsDayFirstWhereThatIsHowItIsWritten]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testApplySetsTheSaveFields]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testApplySetsTheSaveFields]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testBareSevenToElevenGivesNoTime]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testBareSevenToElevenGivesNoTime]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testBringBackClearsAPastDate]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testBringBackClearsAPastDate]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testDanceNamesItsDayAndStartTime]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testDanceNamesItsDayAndStartTime]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testDeadlineIsKeptAsAnotherDate]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testDeadlineIsKeptAsAnotherDate]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testFractionsAndRatingsAreNotDates]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testFractionsAndRatingsAreNotDates]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testFractionsAreStillNotDatesDayFirst]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testFractionsAreStillNotDatesDayFirst]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testLinkDigitsAreNotDates]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testLinkDigitsAreNotDates]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testLowercaseMayAfterANumberIsNotAMonth]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testLowercaseMayAfterANumberIsNotAMonth]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testNearestEventComesFirst]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testNearestEventComesFirst]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testNoDateNoReading]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testNoDateNoReading]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testNumericDate]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testNumericDate]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testOldSaveIsReadAsOfToday]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testOldSaveIsReadAsOfToday]' passed (0.023 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testOnlyADeadlineBecomesTheDate]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testOnlyADeadlineBecomesTheDate]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testPageBodyIsNotReadForLinks]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testPageBodyIsNotReadForLinks]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testPageTextOfVideosAndFilesIsNotRead]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testPageTextOfVideosAndFilesIsNotRead]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testPastEventsMoveToKeptNotDeleted]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testPastEventsMoveToKeptNotDeleted]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testRangeUsesTheEndsAmPmAndTakesTheStart]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testRangeUsesTheEndsAmPmAndTakesTheStart]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testRecentPastDateIsHistory]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testRecentPastDateIsHistory]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testTimeFromTheNextSentence]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testTimeFromTheNextSentence]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayOnThatWeekdayMeansToday]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayOnThatWeekdayMeansToday]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayPhrasesThatNameNoComingDay]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayPhrasesThatNameNoComingDay]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayWithinTwoWeeks]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testWeekdayWithinTwoWeeks]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testYearlessDateFarBackMeansNextYear]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testYearlessDateFarBackMeansNextYear]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.DateReaderTests testYourReasonIsReadForWrittenDatesOnly]' started.
+Test Case '-[ShoeboxTests.DateReaderTests testYourReasonIsReadForWrittenDatesOnly]' passed (0.004 seconds).
+Test Suite 'DateReaderTests' passed at 2026-12-24 12:36:24.006.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.138 (1.272) seconds
+Test Suite 'DiagnosticsTests' started at 2026-12-24 12:36:24.007.
+Test Case '-[ShoeboxTests.DiagnosticsTests testNamesSortByDate]' started.
+Test Case '-[ShoeboxTests.DiagnosticsTests testNamesSortByDate]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.DiagnosticsTests testOnlyTheNewestAreKept]' started.
+Test Case '-[ShoeboxTests.DiagnosticsTests testOnlyTheNewestAreKept]' passed (0.062 seconds).
+Test Suite 'DiagnosticsTests' passed at 2026-12-24 12:36:24.078.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.067 (0.071) seconds
+Test Suite 'EmailPostTests' started at 2026-12-24 12:36:24.079.
+Test Case '-[ShoeboxTests.EmailPostTests testAnEmailFooterDoesNotStopThePicture]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testAnEmailFooterDoesNotStopThePicture]' passed (0.010 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testATitleGivesItsOwnPlainWords]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testATitleGivesItsOwnPlainWords]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testATryWaitsADay]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testATryWaitsADay]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testNewsletterPicturesMustNameTheirSubject]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testNewsletterPicturesMustNameTheirSubject]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testPhotoWordsKeepTheListedWordsInsteadOfDroppingThePhrase]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testPhotoWordsKeepTheListedWordsInsteadOfDroppingThePhrase]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testPlainKeepsAShortGistNotTheEmail]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testPlainKeepsAShortGistNotTheEmail]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testPlainReadsQuotedRepliesAndCleansTheSubject]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testPlainReadsQuotedRepliesAndCleansTheSubject]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.EmailPostTests testPlainWithoutSubjectUsesFirstLine]' started.
+Test Case '-[ShoeboxTests.EmailPostTests testPlainWithoutSubjectUsesFirstLine]' passed (0.003 seconds).
+Test Suite 'EmailPostTests' passed at 2026-12-24 12:36:24.223.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.038 (0.144) seconds
+Test Suite 'FirstDayTests' started at 2026-12-24 12:36:24.224.
+Test Case '-[ShoeboxTests.FirstDayTests testAChosenDayStillWaits]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testAChosenDayStillWaits]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testADatedSaveIsOnTodayNowToo]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testADatedSaveIsOnTodayNowToo]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testANewSaveJoinsAfterTheDailyLimitIsReached]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testANewSaveJoinsAfterTheDailyLimitIsReached]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testANewSaveWithNoDateAndNoReasonIsOnTodayNow]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testANewSaveWithNoDateAndNoReasonIsOnTodayNow]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testAReasonThatNamesATimeWaitsAsTheReturnLineSaid]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testAReasonThatNamesATimeWaitsAsTheReturnLineSaid]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testTheBoxSaysWhatItHolds]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testTheBoxSaysWhatItHolds]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.FirstDayTests testTheReturnLineSaysOnTodayNowWhenNothingNamesATime]' started.
+Test Case '-[ShoeboxTests.FirstDayTests testTheReturnLineSaysOnTodayNowWhenNothingNamesATime]' passed (0.004 seconds).
+Test Suite 'FirstDayTests' passed at 2026-12-24 12:36:24.287.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.035 (0.063) seconds
+Test Suite 'ImageDownsampleTests' started at 2026-12-24 12:36:24.288.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testAFileIsShrunkToTheLongestSide]' started.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testAFileIsShrunkToTheLongestSide]' passed (1.194 seconds).
+Test Case '-[ShoeboxTests.ImageDownsampleTests testAPictureSmallerThanTheLimitIsNotEnlarged]' started.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testAPictureSmallerThanTheLimitIsNotEnlarged]' passed (0.034 seconds).
+Test Case '-[ShoeboxTests.ImageDownsampleTests testASidewaysStoredPortraitIsSizedAsShown]' started.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testASidewaysStoredPortraitIsSizedAsShown]' passed (1.337 seconds).
+Test Case '-[ShoeboxTests.ImageDownsampleTests testNotAPictureGivesNothing]' started.
+2026-12-24 12:36:26.888722+0000 Shoebox[55585:145035] [Shoebox] IIOImageSource:549: *** ERROR: can't open '/nonexistent/photo.jpg'  (fileExists == false)
+Test Case '-[ShoeboxTests.ImageDownsampleTests testNotAPictureGivesNothing]' passed (0.036 seconds).
+Test Case '-[ShoeboxTests.ImageDownsampleTests testTheWidthRuleIsKeptWhateverWayThePictureIsTurned]' started.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testTheWidthRuleIsKeptWhateverWayThePictureIsTurned]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.ImageDownsampleTests testThumbnailKeepsTheOldRules]' started.
+Test Case '-[ShoeboxTests.ImageDownsampleTests testThumbnailKeepsTheOldRules]' passed (1.561 seconds).
+Test Suite 'ImageDownsampleTests' passed at 2026-12-24 12:36:28.478.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 4.169 (4.190) seconds
+Test Suite 'InboxAckTests' started at 2026-12-24 12:36:28.479.
+Test Case '-[ShoeboxTests.InboxAckTests testAcknowledgesAfterTheSave]' started.
+Test Case '-[ShoeboxTests.InboxAckTests testAcknowledgesAfterTheSave]' passed (0.009 seconds).
+Test Case '-[ShoeboxTests.InboxAckTests testAFailedSaveAcknowledgesNothing]' started.
+Test Case '-[ShoeboxTests.InboxAckTests testAFailedSaveAcknowledgesNothing]' passed (0.032 seconds).
+Test Case '-[ShoeboxTests.InboxAckTests testNothingHandledMeansNothingToAcknowledge]' started.
+Test Case '-[ShoeboxTests.InboxAckTests testNothingHandledMeansNothingToAcknowledge]' passed (0.011 seconds).
+Test Suite 'InboxAckTests' passed at 2026-12-24 12:36:28.540.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.053 (0.062) seconds
+Test Suite 'InboxRepeatTests' started at 2026-12-24 12:36:28.542.
+Test Case '-[ShoeboxTests.InboxRepeatTests testLongAgoOrDeletedIsNotARepeat]' started.
+Test Case '-[ShoeboxTests.InboxRepeatTests testLongAgoOrDeletedIsNotARepeat]' passed (0.020 seconds).
+Test Case '-[ShoeboxTests.InboxRepeatTests testOnlyEmailPostsCount]' started.
+Test Case '-[ShoeboxTests.InboxRepeatTests testOnlyEmailPostsCount]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.InboxRepeatTests testSameTitleNewWordsIsNotARepeat]' started.
+Test Case '-[ShoeboxTests.InboxRepeatTests testSameTitleNewWordsIsNotARepeat]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.InboxRepeatTests testTheSameNoticeTwiceIsARepeat]' started.
+Test Case '-[ShoeboxTests.InboxRepeatTests testTheSameNoticeTwiceIsARepeat]' passed (0.003 seconds).
+Test Suite 'InboxRepeatTests' passed at 2026-12-24 12:36:28.634.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.029 (0.093) seconds
+Test Suite 'LaterPlannerTests' started at 2026-12-24 12:36:28.635.
+Test Case '-[ShoeboxTests.LaterPlannerTests testBeforeMondayMeansSundayEvening]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testBeforeMondayMeansSundayEvening]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testDatedSaveSuggestsNextReminder]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testDatedSaveSuggestsNextReminder]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testEveningStaysToday]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testEveningStaysToday]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testLabels]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testLabels]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testNamedWeekdayMeansThatMorning]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testNamedWeekdayMeansThatMorning]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testNewSaveWithoutAWhyComesBackTomorrowMorning]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testNewSaveWithoutAWhyComesBackTomorrowMorning]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testNoDateFallsBackToNextWeek]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testNoDateFallsBackToNextWeek]' passed (0.159 seconds).
+Test Case '-[ShoeboxTests.LaterPlannerTests testWeekendMeansSaturdayMorning]' started.
+Test Case '-[ShoeboxTests.LaterPlannerTests testWeekendMeansSaturdayMorning]' passed (0.004 seconds).
+Test Suite 'LaterPlannerTests' passed at 2026-12-24 12:36:29.082.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.190 (0.447) seconds
+Test Suite 'LibraryTests' started at 2026-12-24 12:36:29.083.
+Test Case '-[ShoeboxTests.LibraryTests testDeleteIsSoftAndUndoRestores]' started.
+Test Case '-[ShoeboxTests.LibraryTests testDeleteIsSoftAndUndoRestores]' passed (0.016 seconds).
+Test Case '-[ShoeboxTests.LibraryTests testLibraryHoldsEverythingNotPutAway]' started.
+Test Case '-[ShoeboxTests.LibraryTests testLibraryHoldsEverythingNotPutAway]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.LibraryTests testNextUsesYourWhyElseTomorrow]' started.
+Test Case '-[ShoeboxTests.LibraryTests testNextUsesYourWhyElseTomorrow]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.LibraryTests testPutAwayLeavesTheLibraryAndBringBackReturnsIt]' started.
+Test Case '-[ShoeboxTests.LibraryTests testPutAwayLeavesTheLibraryAndBringBackReturnsIt]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.LibraryTests testSeenTodayComesBackTomorrowMorning]' started.
+Test Case '-[ShoeboxTests.LibraryTests testSeenTodayComesBackTomorrowMorning]' passed (0.003 seconds).
+Test Suite 'LibraryTests' passed at 2026-12-24 12:36:29.134.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.044 (0.051) seconds
+Test Suite 'MailPeopleTests' started at 2026-12-24 12:36:29.324.
+Test Case '-[ShoeboxTests.MailPeopleTests testALineTheCardsCantTakeApartStaysWhole]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testALineTheCardsCantTakeApartStaysWhole]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testAOneLineAnswerBecomesOneCard]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testAOneLineAnswerBecomesOneCard]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testCardsWriteTheLineTheRulesRead]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testCardsWriteTheLineTheRulesRead]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testEachLineIsItsOwnCard]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testEachLineIsItsOwnCard]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testNothingYetGivesOneEmptyCard]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testNothingYetGivesOneEmptyCard]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testOpeningAndSavingChangesNothing]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testOpeningAndSavingChangesNothing]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailPeopleTests testOrdinals]' started.
+Test Case '-[ShoeboxTests.MailPeopleTests testOrdinals]' passed (0.003 seconds).
+Test Suite 'MailPeopleTests' passed at 2026-12-24 12:36:29.364.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.029 (0.040) seconds
+Test Suite 'MailboxKeysTests' started at 2026-12-24 12:36:29.366.
+Test Case '-[ShoeboxTests.MailboxKeysTests testA200ThatIsNotTheRelaysAnswerKeepsThePendingDelete]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testA200ThatIsNotTheRelaysAnswerKeepsThePendingDelete]' passed (0.120 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testA401AlsoEndsIt]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testA401AlsoEndsIt]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testA401ThatIsNotTheRelaysAnswerKeepsThePendingDelete]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testA401ThatIsNotTheRelaysAnswerKeepsThePendingDelete]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testA500KeepsItAnd200ClearsIt]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testA500KeepsItAnd200ClearsIt]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testABackupNeverContainsTheKey]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testABackupNeverContainsTheKey]' passed (0.055 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedReadNeverReplacesTheSealingKey]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedReadNeverReplacesTheSealingKey]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedReadNeverReplacesTheSecret]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedReadNeverReplacesTheSecret]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedWriteLeavesThePlainCopy]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAFailedWriteLeavesThePlainCopy]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAKeyAlreadyInTheKeychainWins]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAKeyAlreadyInTheKeychainWins]' passed (0.024 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAKeyThatArrivedInBetweenWins]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAKeyThatArrivedInBetweenWins]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAMissingKeyIsMadeOnce]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAMissingKeyIsMadeOnce]' passed (0.054 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testAReadBackThatDoesNotMatchLeavesThePlainCopy]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testAReadBackThatDoesNotMatchLeavesThePlainCopy]' passed (0.012 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testBeginDeleteChangesNothingIfThePendingCopyCannotBeStored]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testBeginDeleteChangesNothingIfThePendingCopyCannotBeStored]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testBeginDeleteMovesTheSecretAndRemovesTheKeys]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testBeginDeleteMovesTheSecretAndRemovesTheKeys]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testBoxIDMatchesTheRelaysDerivation]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testBoxIDMatchesTheRelaysDerivation]' passed (0.009 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testBytesThatAreNotAKeyAreNeverReplaced]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testBytesThatAreNotAKeyAreNeverReplaced]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testDeleteChangesNothingWhenTheKeychainCantBeRead]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testDeleteChangesNothingWhenTheKeychainCantBeRead]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testMigrationMovesTheKeyAndRemovesThePlainCopy]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testMigrationMovesTheKeyAndRemovesThePlainCopy]' passed (0.016 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testMigrationWaitsWhenTheKeychainCantBeRead]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testMigrationWaitsWhenTheKeychainCantBeRead]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testNothingPendingMeansNothingToDo]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testNothingPendingMeansNothingToDo]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testOfflineKeepsThePendingDelete]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testOfflineKeepsThePendingDelete]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreDoesNotBringBackAMailboxThatIsBeingDeleted]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreDoesNotBringBackAMailboxThatIsBeingDeleted]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreFillsAnEmptyKeychainOnly]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreFillsAnEmptyKeychainOnly]' passed (0.010 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreWaitsWhenTheKeychainCantBeRead]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testRestoreWaitsWhenTheKeychainCantBeRead]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testSealingStep]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testSealingStep]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheRelaysOwnKeyClearsTheClock]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheRelaysOwnKeyClearsTheClock]' passed (0.019 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheRequestCarriesThePendingSecret]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheRequestCarriesThePendingSecret]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheSecretIsMadeOnceAndKept]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testTheSecretIsMadeOnceAndKept]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.MailboxKeysTests testWaitingMakesNoKeyAndStartsTheClock]' started.
+Test Case '-[ShoeboxTests.MailboxKeysTests testWaitingMakesNoKeyAndStartsTheClock]' passed (0.013 seconds).
+Test Suite 'MailboxKeysTests' passed at 2026-12-24 12:36:30.751.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.431 (1.385) seconds
+Test Suite 'NotifierTests' started at 2026-12-24 12:36:30.752.
+Test Case '-[ShoeboxTests.NotifierTests testAPostAwayUntilTuesdayIsInTuesdaysNotification]' started.
+Test Case '-[ShoeboxTests.NotifierTests testAPostAwayUntilTuesdayIsInTuesdaysNotification]' passed (0.012 seconds).
+Test Case '-[ShoeboxTests.NotifierTests testNothingKeptMeansNoNotifications]' started.
+Test Case '-[ShoeboxTests.NotifierTests testNothingKeptMeansNoNotifications]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.NotifierTests testOnePostIsNamed]' started.
+Test Case '-[ShoeboxTests.NotifierTests testOnePostIsNamed]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.NotifierTests testSeveralNameTheFirstAndCountTheRest]' started.
+Test Case '-[ShoeboxTests.NotifierTests testSeveralNameTheFirstAndCountTheRest]' passed (0.009 seconds).
+Test Case '-[ShoeboxTests.NotifierTests testTheDailyLimitHoldsTheCount]' started.
+Test Case '-[ShoeboxTests.NotifierTests testTheDailyLimitHoldsTheCount]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.NotifierTests testTodaysTimeHasGoneSoItStartsTomorrow]' started.
+Test Case '-[ShoeboxTests.NotifierTests testTodaysTimeHasGoneSoItStartsTomorrow]' passed (0.006 seconds).
+Test Suite 'NotifierTests' passed at 2026-12-24 12:36:30.830.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.050 (0.078) seconds
+Test Suite 'PeopleTests' started at 2026-12-24 12:36:30.831.
+Test Case '-[ShoeboxTests.PeopleTests testA101LineBecomesACardWithSportsAndActivities]' started.
+Test Case '-[ShoeboxTests.PeopleTests testA101LineBecomesACardWithSportsAndActivities]' passed (0.024 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testALineTheCardsCantTakeApartKeepsItsWholeTextUnderWatchFor]' started.
+Test Case '-[ShoeboxTests.PeopleTests testALineTheCardsCantTakeApartKeepsItsWholeTextUnderWatchFor]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testANewsletterPostIsNamedFromTheCardAndItsLinkWaitsForATap]' started.
+Test Case '-[ShoeboxTests.PeopleTests testANewsletterPostIsNamedFromTheCardAndItsLinkWaitsForATap]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testCardNamesAndSchoolWordsAreKeptOutOfPictureSearches]' started.
+Test Case '-[ShoeboxTests.PeopleTests testCardNamesAndSchoolWordsAreKeptOutOfPictureSearches]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testCardsALaterBuildWroteAreNeverReplaced]' started.
+Test Case '-[ShoeboxTests.PeopleTests testCardsALaterBuildWroteAreNeverReplaced]' passed (0.024 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testDeleteEverythingRemovesTheCardsAndTheOldText]' started.
+Test Case '-[ShoeboxTests.PeopleTests testDeleteEverythingRemovesTheCardsAndTheOldText]' passed (0.027 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testEachLineIsACard]' started.
+Test Case '-[ShoeboxTests.PeopleTests testEachLineIsACard]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testLabelsFollowARenameAndADelete]' started.
+Test Case '-[ShoeboxTests.PeopleTests testLabelsFollowARenameAndADelete]' passed (0.117 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testNothingYetIsNoCardsWithWholeSchoolOn]' started.
+Test Case '-[ShoeboxTests.PeopleTests testNothingYetIsNoCardsWithWholeSchoolOn]' passed (0.014 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testSavingDropsEmptyCardsAndCleansNames]' started.
+Test Case '-[ShoeboxTests.PeopleTests testSavingDropsEmptyCardsAndCleansNames]' passed (0.015 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testTheAddressRequestHasOnlyItsThreeKeys]' started.
+Test Case '-[ShoeboxTests.PeopleTests testTheAddressRequestHasOnlyItsThreeKeys]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testTheFlagGuardsItNotEmptyCards]' started.
+Test Case '-[ShoeboxTests.PeopleTests testTheFlagGuardsItNotEmptyCards]' passed (0.027 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testTheMigrationRunsOnceAndTwiceGivesTheSameCards]' started.
+Test Case '-[ShoeboxTests.PeopleTests testTheMigrationRunsOnceAndTwiceGivesTheSameCards]' passed (0.030 seconds).
+Test Case '-[ShoeboxTests.PeopleTests testTheNameIsNeverInTheWidgetsDataOrANotification]' started.
+Test Case '-[ShoeboxTests.PeopleTests testTheNameIsNeverInTheWidgetsDataOrANotification]' passed (0.023 seconds).
+Test Suite 'PeopleTests' passed at 2026-12-24 12:36:32.007.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.329 (1.176) seconds
+Test Suite 'PlusTests' started at 2026-12-24 12:36:32.008.
+Test Case '-[ShoeboxTests.PlusTests testAccessGoesInItsOwnField]' started.
+Test Case '-[ShoeboxTests.PlusTests testAccessGoesInItsOwnField]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.PlusTests testAPaidAddressProblemSaysThePurchaseIsSafe]' started.
+Test Case '-[ShoeboxTests.PlusTests testAPaidAddressProblemSaysThePurchaseIsSafe]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.PlusTests testTheEmailRowAfterBuyingAndWithAnAddress]' started.
+Test Case '-[ShoeboxTests.PlusTests testTheEmailRowAfterBuyingAndWithAnAddress]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.PlusTests testTheEmailRowSaysPlusBeforeBuying]' started.
+Test Case '-[ShoeboxTests.PlusTests testTheEmailRowSaysPlusBeforeBuying]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.PlusTests testTheOfferSaysWhatPlusDoesAndThatItIsBoughtOnce]' started.
+Test Case '-[ShoeboxTests.PlusTests testTheOfferSaysWhatPlusDoesAndThatItIsBoughtOnce]' passed (0.003 seconds).
+Test Suite 'PlusTests' passed at 2026-12-24 12:36:32.158.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.018 (0.150) seconds
+Test Suite 'PrivacyManifestTests' started at 2026-12-24 12:36:32.159.
+Test Case '-[ShoeboxTests.PrivacyManifestTests testBothTargetsDeclareUserDefaults]' started.
+Test Case '-[ShoeboxTests.PrivacyManifestTests testBothTargetsDeclareUserDefaults]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheAppManifestMatchesWhatIsCollected]' started.
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheAppManifestMatchesWhatIsCollected]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheShareExtensionCollectsNothingItself]' started.
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheShareExtensionCollectsNothingItself]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheWidgetCollectsNothing]' started.
+Test Case '-[ShoeboxTests.PrivacyManifestTests testTheWidgetCollectsNothing]' passed (0.003 seconds).
+Test Suite 'PrivacyManifestTests' passed at 2026-12-24 12:36:32.183.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.018 (0.024) seconds
+Test Suite 'PutAwayLogTests' started at 2026-12-24 12:36:32.184.
+Test Case '-[ShoeboxTests.PutAwayLogTests testOldEntriesAreDroppedWhenOneIsWritten]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testOldEntriesAreDroppedWhenOneIsWritten]' passed (0.017 seconds).
+Test Case '-[ShoeboxTests.PutAwayLogTests testOnlyPostsStillPutAwayAndNotDeletedShow]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testOnlyPostsStillPutAwayAndNotDeletedShow]' passed (0.022 seconds).
+Test Case '-[ShoeboxTests.PutAwayLogTests testPastEventsKeptOnTheirOwnAreNotListed]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testPastEventsKeptOnTheirOwnAreNotListed]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.PutAwayLogTests testPuttingAwayRecordsTheTime]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testPuttingAwayRecordsTheTime]' passed (0.013 seconds).
+Test Case '-[ShoeboxTests.PutAwayLogTests testTodayAndTheTwoDaysBeforeCountNewestFirst]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testTodayAndTheTwoDaysBeforeCountNewestFirst]' passed (0.026 seconds).
+Test Case '-[ShoeboxTests.PutAwayLogTests testUndoPutsTheListBackAsItWas]' started.
+Test Case '-[ShoeboxTests.PutAwayLogTests testUndoPutsTheListBackAsItWas]' passed (0.025 seconds).
+Test Suite 'PutAwayLogTests' passed at 2026-12-24 12:36:32.524.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.111 (0.340) seconds
+Test Suite 'RelayTests' started at 2026-12-24 12:36:32.525.
+Test Case '-[ShoeboxTests.RelayTests testInboxRequestCarriesTheKeyAndOrigin]' started.
+Test Case '-[ShoeboxTests.RelayTests testInboxRequestCarriesTheKeyAndOrigin]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.RelayTests testPreviewRequestCarriesTheOriginHeader]' started.
+Test Case '-[ShoeboxTests.RelayTests testPreviewRequestCarriesTheOriginHeader]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.RelayTests testStoreOpensWithCloudKitOff]' started.
+Test Case '-[ShoeboxTests.RelayTests testStoreOpensWithCloudKitOff]' passed (0.015 seconds).
+Test Suite 'RelayTests' passed at 2026-12-24 12:36:32.554.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.023 (0.028) seconds
+Test Suite 'RulesTests' started at 2026-12-24 12:36:32.595.
+Test Case '-[ShoeboxTests.RulesTests testADatedPostInThePileComesOutBeforeItsDay]' started.
+Test Case '-[ShoeboxTests.RulesTests testADatedPostInThePileComesOutBeforeItsDay]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.RulesTests testAPostSentPastItsOwnDayComesBackOnIt]' started.
+Test Case '-[ShoeboxTests.RulesTests testAPostSentPastItsOwnDayComesBackOnIt]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.RulesTests testBringBackPutsItOnToday]' started.
+Test Case '-[ShoeboxTests.RulesTests testBringBackPutsItOnToday]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.RulesTests testBylineReadsLikeAPerson]' started.
+Test Case '-[ShoeboxTests.RulesTests testBylineReadsLikeAPerson]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.RulesTests testDatedSaveReturnsFiveDaysBeforeThenEveryDayThroughItsDay]' started.
+Test Case '-[ShoeboxTests.RulesTests testDatedSaveReturnsFiveDaysBeforeThenEveryDayThroughItsDay]' passed (0.025 seconds).
+Test Case '-[ShoeboxTests.RulesTests testDatedSaveSeenOnArrivalWaitsForFiveDaysBefore]' started.
+Test Case '-[ShoeboxTests.RulesTests testDatedSaveSeenOnArrivalWaitsForFiveDaysBefore]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.RulesTests testDoneLeavesToday]' started.
+Test Case '-[ShoeboxTests.RulesTests testDoneLeavesToday]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.RulesTests testLaterWaitsUntilDate]' started.
+Test Case '-[ShoeboxTests.RulesTests testLaterWaitsUntilDate]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.RulesTests testLetGoRemovesSoftly]' started.
+Test Case '-[ShoeboxTests.RulesTests testLetGoRemovesSoftly]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.RulesTests testNewSaveIsOnToday]' started.
+Test Case '-[ShoeboxTests.RulesTests testNewSaveIsOnToday]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.RulesTests testNoLimitShowsEverythingAndPicksUpNewSavesTheSameDay]' started.
+Test Case '-[ShoeboxTests.RulesTests testNoLimitShowsEverythingAndPicksUpNewSavesTheSameDay]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.RulesTests testPassBacksOffInsteadOfEveryDay]' started.
+Test Case '-[ShoeboxTests.RulesTests testPassBacksOffInsteadOfEveryDay]' passed (0.045 seconds).
+Test Case '-[ShoeboxTests.RulesTests testPassHidesUntilTomorrow]' started.
+Test Case '-[ShoeboxTests.RulesTests testPassHidesUntilTomorrow]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.RulesTests testPickCapsThePileButNotReturns]' started.
+Test Case '-[ShoeboxTests.RulesTests testPickCapsThePileButNotReturns]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.RulesTests testPickHoldsForTheDaySoTheCountOnlyGoesDown]' started.
+Test Case '-[ShoeboxTests.RulesTests testPickHoldsForTheDaySoTheCountOnlyGoesDown]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.RulesTests testQueueOrdersReturningFirstThenOldest]' started.
+Test Case '-[ShoeboxTests.RulesTests testQueueOrdersReturningFirstThenOldest]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.RulesTests testSomethingKeptLaterTheSameDayJoinsUnderALimit]' started.
+Test Case '-[ShoeboxTests.RulesTests testSomethingKeptLaterTheSameDayJoinsUnderALimit]' passed (0.042 seconds).
+Test Case '-[ShoeboxTests.RulesTests testSomethingKeptTodayJoinsEvenWhenTheLimitIsFull]' started.
+Test Case '-[ShoeboxTests.RulesTests testSomethingKeptTodayJoinsEvenWhenTheLimitIsFull]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.RulesTests testUndoRestoresEveryChange]' started.
+Test Case '-[ShoeboxTests.RulesTests testUndoRestoresEveryChange]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.RulesTests testUnseenPostsComeBeforeSkipped]' started.
+Test Case '-[ShoeboxTests.RulesTests testUnseenPostsComeBeforeSkipped]' passed (0.005 seconds).
+Test Suite 'RulesTests' passed at 2026-12-24 12:36:33.130.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.199 (0.535) seconds
+Test Suite 'SealedMailTests' started at 2026-12-24 12:36:33.410.
+Test Case '-[ShoeboxTests.SealedMailTests testAMailWithoutAKeyIsNotOpenedButAPlainOneIs]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testAMailWithoutAKeyIsNotOpenedButAPlainOneIs]' passed (0.022 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testAWrongAadDoesNotOpenTheRelaysRecord]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testAWrongAadDoesNotOpenTheRelaysRecord]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testOpenedReadsASealedMailAndAPlainOne]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testOpenedReadsASealedMailAndAPlainOne]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testOpenedRefusesAnotherKeyAnotherBoxAndAnUnknownVersion]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testOpenedRefusesAnotherKeyAnotherBoxAndAnUnknownVersion]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testOpensWhatTheRelaySealed]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testOpensWhatTheRelaySealed]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testRFC9180AppendixA1]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testRFC9180AppendixA1]' passed (0.012 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testRoundTripAndWrongAad]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testRoundTripAndWrongAad]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testUnopenedMailIsCountedForAWeek]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testUnopenedMailIsCountedForAWeek]' passed (0.016 seconds).
+Test Case '-[ShoeboxTests.SealedMailTests testUnopenedMailStaysTwoDays]' started.
+Test Case '-[ShoeboxTests.SealedMailTests testUnopenedMailStaysTwoDays]' passed (0.004 seconds).
+Test Suite 'SealedMailTests' passed at 2026-12-24 12:36:33.516.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.083 (0.106) seconds
+Test Suite 'StoreTests' started at 2026-12-24 12:36:33.517.
+Test Case '-[ShoeboxTests.StoreTests testAStoreMadeBeforeVersionsStillOpensWithItsPosts]' started.
+Test Case '-[ShoeboxTests.StoreTests testAStoreMadeBeforeVersionsStillOpensWithItsPosts]' passed (0.109 seconds).
+Test Case '-[ShoeboxTests.StoreTests testAStoreMadeBy101OpensWithEverythingAndEmptyNames]' started.
+Test Case '-[ShoeboxTests.StoreTests testAStoreMadeBy101OpensWithEverythingAndEmptyNames]' passed (3.269 seconds).
+Test Case '-[ShoeboxTests.StoreTests testAVersionedStoreReopensWithItsPosts]' started.
+Test Case '-[ShoeboxTests.StoreTests testAVersionedStoreReopensWithItsPosts]' passed (0.112 seconds).
+Test Case '-[ShoeboxTests.StoreTests testNothingIsRemovedWhenTheCopyCannotBeMade]' started.
+Test Case '-[ShoeboxTests.StoreTests testNothingIsRemovedWhenTheCopyCannotBeMade]' passed (0.017 seconds).
+Test Case '-[ShoeboxTests.StoreTests testSettingAsideCopiesBeforeItRemoves]' started.
+Test Case '-[ShoeboxTests.StoreTests testSettingAsideCopiesBeforeItRemoves]' passed (0.029 seconds).
+Test Case '-[ShoeboxTests.StoreTests testTheSchemaHasVersionOneFrozenAndVersionTwoLive]' started.
+Test Case '-[ShoeboxTests.StoreTests testTheSchemaHasVersionOneFrozenAndVersionTwoLive]' passed (0.004 seconds).
+Test Suite 'StoreTests' passed at 2026-12-24 12:36:37.273.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 3.539 (3.756) seconds
+Test Suite 'WidgetFeedTests' started at 2026-12-24 12:36:37.274.
+Test Case '-[ShoeboxTests.WidgetFeedTests testADatedPostCarriesItsDay]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testADatedPostCarriesItsDay]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testAPostAwayUntilWednesdayShowsOnWednesday]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testAPostAwayUntilWednesdayShowsOnWednesday]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testAPostSeenTodayIsLeftOut]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testAPostSeenTodayIsLeftOut]' passed (0.008 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testLinksReadBack]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testLinksReadBack]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testNothingKeptIsAClearDay]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testNothingKeptIsAClearDay]' passed (0.006 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testTheDailyLimitHoldsTheCount]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testTheDailyLimitHoldsTheCount]' passed (0.039 seconds).
+Test Case '-[ShoeboxTests.WidgetFeedTests testTodayMatchesTheDaysPick]' started.
+Test Case '-[ShoeboxTests.WidgetFeedTests testTodayMatchesTheDaysPick]' passed (0.012 seconds).
+Test Suite 'WidgetFeedTests' passed at 2026-12-24 12:36:37.398.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.084 (0.124) seconds
+Test Suite 'WritingTests' started at 2026-12-24 12:36:37.399.
+Test Case '-[ShoeboxTests.WritingTests testAChosenDayNeverPassesTheDayThePostIsAbout]' started.
+Test Case '-[ShoeboxTests.WritingTests testAChosenDayNeverPassesTheDayThePostIsAbout]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WritingTests testAChosenDayWaitsAndClearsAnEarlierEventDate]' started.
+Test Case '-[ShoeboxTests.WritingTests testAChosenDayWaitsAndClearsAnEarlierEventDate]' passed (0.004 seconds).
+Test Case '-[ShoeboxTests.WritingTests testADatedSaveSaysWhenItComesBack]' started.
+Test Case '-[ShoeboxTests.WritingTests testADatedSaveSaysWhenItComesBack]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WritingTests testANoteNeverSendsAPostPastItsOwnDay]' started.
+Test Case '-[ShoeboxTests.WritingTests testANoteNeverSendsAPostPastItsOwnDay]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WritingTests testAPhotoSuggestionDropsInstructionsAndEmptyClaims]' started.
+Test Case '-[ShoeboxTests.WritingTests testAPhotoSuggestionDropsInstructionsAndEmptyClaims]' passed (0.072 seconds).
+Test Case '-[ShoeboxTests.WritingTests testAReasonThatNamesATimeWins]' started.
+Test Case '-[ShoeboxTests.WritingTests testAReasonThatNamesATimeWins]' passed (0.007 seconds).
+Test Case '-[ShoeboxTests.WritingTests testAutomaticLeavesASaveAlone]' started.
+Test Case '-[ShoeboxTests.WritingTests testAutomaticLeavesASaveAlone]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WritingTests testAutomaticLetsTheWordsDecide]' started.
+Test Case '-[ShoeboxTests.WritingTests testAutomaticLetsTheWordsDecide]' passed (0.003 seconds).
+Test Case '-[ShoeboxTests.WritingTests testChoicesStartInTheMorning]' started.
+Test Case '-[ShoeboxTests.WritingTests testChoicesStartInTheMorning]' passed (0.005 seconds).
+Test Case '-[ShoeboxTests.WritingTests testNothingReadableMeansNoSuggestion]' started.
+Test Case '-[ShoeboxTests.WritingTests testNothingReadableMeansNoSuggestion]' passed (0.016 seconds).
+Test Case '-[ShoeboxTests.WritingTests testPhotoTextBecomesATitleAndDetails]' started.
+Test Case '-[ShoeboxTests.WritingTests testPhotoTextBecomesATitleAndDetails]' passed (0.006 seconds).
+Test Suite 'WritingTests' passed at 2026-12-24 12:36:37.561.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.133 (0.162) seconds
+Test Suite 'ShoeboxTests.xctest' passed at 2026-12-24 12:36:37.562.
+	 Executed 210 tests, with 0 failures (0 unexpected) in 10.576 (15.647) seconds
+Test Suite 'All tests' passed at 2026-12-24 12:36:37.566.
+	 Executed 210 tests, with 0 failures (0 unexpected) in 10.576 (15.653) seconds
+2026-12-24 12:36:38.624 xcodebuild[50003:131083] [MT] IDETestOperationsObserverDebug: 110.156 elapsed -- Testing started completed.
+2026-12-24 12:36:38.624 xcodebuild[50003:131083] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-24 12:36:38.624 xcodebuild[50003:131083] [MT] IDETestOperationsObserverDebug: 110.156 sec, +110.155 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-Shoebox-2026.12.24_12-32-29-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

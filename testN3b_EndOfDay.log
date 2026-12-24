@@ -1,0 +1,110 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN3b_EndOfDay"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 12:43:36.461682+0000 ShoeboxUITests-Runner[65765:172051] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 12:44:03.779.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 12:44:03.793.
+Test Suite 'ShowStoppers' started at 2026-12-24 12:44:03.796.
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' started.
+    t =     0.01s Start Test at 2026-12-24 12:44:03.805
+    t =     0.06s Set Up
+    t =     0.27s Terminate com.grahamdeno.shoebox:0
+    t =     0.28s Open com.grahamdeno.shoebox
+    t =     0.29s     Launch com.grahamdeno.shoebox
+2026-12-24 12:44:05.070 xcodebuild[64722:169233] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 12:44:05.071 xcodebuild[64722:169233] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.12s         Setting up automation session
+    t =    23.73s         Wait for com.grahamdeno.shoebox to idle
+    t =    43.75s Checking existence of `Button (First Match)`
+    t =    47.12s Tap Button (First Match)
+    t =    47.12s     Wait for com.grahamdeno.shoebox to idle
+    t =    47.15s     Find the Button (First Match)
+    t =    47.48s     Check for interrupting elements affecting "today.comingUp.next" Button
+    t =    48.56s     Synthesize event
+    t =    49.09s     Wait for com.grahamdeno.shoebox to idle
+    t =    53.79s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    55.32s Waiting 4.0s for Button (First Match) to exist
+    t =    56.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    56.36s         Checking existence of `Button (First Match)`
+    t =    56.43s Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =    57.66s Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =    58.00s Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =    58.43s Find: Descendants matching type Button
+    t =    58.44s Find: Elements matching predicate 'label BEGINSWITH "Go through your Shoebox"'
+    t =    58.45s Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =    58.90s Find: Descendants matching type Button
+    t =    58.92s Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =    60.36s Find the "Go through your Shoebox, ›" Button
+    t =    60.71s Tap "Go through your Shoebox, ›" Button
+    t =    60.71s     Wait for com.grahamdeno.shoebox to idle
+    t =    60.73s     Find the "Go through your Shoebox, ›" Button
+    t =    60.94s     Check for interrupting elements affecting "Go through your Shoebox, ›" Button
+    t =    62.01s     Synthesize event
+    t =    62.94s     Wait for com.grahamdeno.shoebox to idle
+    t =    66.24s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.17s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    67.18s     Wait for com.grahamdeno.shoebox to idle
+    t =    67.21s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.50s     Check for interrupting elements affecting "Shoebox" Application
+    t =    68.72s     Synthesize event
+    t =    68.87s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    69.57s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    70.40s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    71.30s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    71.50s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    72.32s     Wait for com.grahamdeno.shoebox to idle
+    t =    75.84s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    76.34s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    76.34s     Wait for com.grahamdeno.shoebox to idle
+    t =    76.36s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    76.73s     Check for interrupting elements affecting "Shoebox" Application
+    t =    76.97s     Synthesize event
+    t =    76.98s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    77.15s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    77.34s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    77.48s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    77.66s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    78.65s     Wait for com.grahamdeno.shoebox to idle
+    t =    82.88s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   113.91s     Find the Target Application 'com.grahamdeno.shoebox' (retry 1)
+    t =   144.94s     Find the Target Application 'com.grahamdeno.shoebox' (retry 2)
+    t =   174.96s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   174.96s     Wait for com.grahamdeno.shoebox to idle
+    t =   235.02s         App event loop idle notification not received, will attempt to continue.
+    t =   235.03s App animations complete notification not received, will attempt to continue.
+    t =   235.03s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   266.08s         Find the Target Application 'com.grahamdeno.shoebox' (retry 1)
+    t =   297.13s         Find the Target Application 'com.grahamdeno.shoebox' (retry 2)
+    t =   327.14s         Collecting debug information to assist test failure triage
+    t =   327.14s             Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =   327.42s         Requesting snapshot of accessibility hierarchy for app with pid 66926
+    t =   328.52s         Requesting snapshot of accessibility hierarchy for app with pid 66926
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/Audit.swift:197: error: -[ShoeboxUITests.ShowStoppers testN3b_EndOfDay] : Failed to get matching snapshot: Timed out while evaluating UI query.
+    t =   390.01s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' failed (390.561 seconds).
+Test Suite 'ShowStoppers' failed at 2026-12-24 12:50:34.364.
+	 Executed 1 test, with 1 failure (0 unexpected) in 390.561 (390.568) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 12:50:34.365.
+	 Executed 1 test, with 1 failure (0 unexpected) in 390.561 (390.572) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 12:50:34.366.
+	 Executed 1 test, with 1 failure (0 unexpected) in 390.561 (390.588) seconds
+2026-12-24 12:51:33.325 xcodebuild[64722:169233] [MT] IDETestOperationsObserverDebug: 501.327 elapsed -- Testing started completed.
+2026-12-24 12:51:33.325 xcodebuild[64722:169233] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 12:51:33.325 xcodebuild[64722:169233] [MT] IDETestOperationsObserverDebug: 501.327 sec, +501.327 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_12-43-07-+0000.xcresult
+
+Failing tests:
+	ShowStoppers.testN3b_EndOfDay()
+
+** TEST EXECUTE FAILED **
+
+Testing started

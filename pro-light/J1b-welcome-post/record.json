@@ -1,0 +1,89 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "",
+      "element" : "",
+      "screen" : "welcome-post",
+      "summary" : "Error Domain=com.apple.xcode.xctest.accessibilityAudit Code=-56 \"Audit failed to complete in time\" UserInfo={NSLocalizedDescription=Audit failed to complete in time}",
+      "type" : "auditError"
+    }
+  ],
+  "config" : "pro-light",
+  "journey" : "J1b-welcome-post",
+  "seconds" : 64,
+  "steps" : [
+    {
+      "dt" : 37.57,
+      "file" : "01-welcome-post.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "welcome-post",
+      "note" : "",
+      "t" : 37.600000000000001
+    },
+    {
+      "buttons" : [
+        "Keep something new",
+        "Settings",
+        "Later",
+        "Done",
+        "Today",
+        "Settings",
+        "Today",
+        "Later",
+        "Done",
+        "All saved",
+        "All",
+        "Close the Shoebox",
+        "Nothing in your Shoebox"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "welcome-post",
+      "texts" : [
+        "Flick up for later. Pull down when it's done., Or tap Later and Done below. This one is only for practice.",
+        "Flick up for later. Pull down when it's done.",
+        "Or tap Later and Done below. This one is only for practice.",
+        "Later",
+        "New",
+        "Later",
+        "Done",
+        "Shoebox",
+        "0 kept",
+        "Nothing here yet."
+      ]
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x110036500, {{0.0, 62.0}, {402.0, 778.0}}, identifier: 'today.welcome', label: 'Flick up for later. Pull down when it's done., Or tap Later and Done below. This one is only fo",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "an empty Today shows the welcome post",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "a tap on the welcome post does nothing",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "a swipe left on the welcome post shows no Delete",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x10e735080, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\nElement subtree:\n →Button, 0x10e735080, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\n    Image, 0x10e735400, {{262.3, ",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Done",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

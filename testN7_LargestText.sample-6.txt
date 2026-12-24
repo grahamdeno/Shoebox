@@ -1,0 +1,26 @@
+Analysis of sampling Shoebox (pid 4649) every 1 millisecond
+Process:         Shoebox [4649]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/4A22CF4C-5401-4325-983F-FF751479BD73/Shoebox.app/Shoebox
+Load Address:    0x103e50000
+Identifier:      Shoebox
+Version:         ???
+Code Type:       X86-64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [22676]
+Target Type:     live task
+
+Date/Time:       2026-12-24 13:06:56.606 +0000
+Launch Time:     2026-12-24 13:06:44.037 +0000
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+
+Binary images description not available
+

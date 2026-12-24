@@ -1,0 +1,81 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "",
+      "element" : "",
+      "screen" : "new-empty",
+      "summary" : "Error Domain=com.apple.xcode.xctest.accessibilityAudit Code=-56 \"Audit failed to complete in time\" UserInfo={NSLocalizedDescription=Audit failed to complete in time}",
+      "type" : "auditError"
+    }
+  ],
+  "config" : "pro-light",
+  "journey" : "J4-keep-new",
+  "seconds" : 167,
+  "steps" : [
+    {
+      "detail" : "Attributes: Button, 0x10592f200, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\nElement subtree:\n →Button, 0x10592f200, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\n    Image, ",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "can tap + New",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 60.170000000000002,
+      "file" : "01-new-empty.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "new-empty",
+      "note" : "",
+      "t" : 60.200000000000003
+    },
+    {
+      "buttons" : [
+        "Cancel",
+        "Keep",
+        "Tomorrow",
+        "This weekend",
+        "Next week",
+        "Pick a day",
+        "Everyone",
+        "Photo or file",
+        "Paste",
+        "shift",
+        "return",
+        "Emoji",
+        "Dictate",
+        "Dictate"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "new-empty",
+      "texts" : [
+        "New",
+        "WHEN",
+        "Pick a day",
+        "FOR",
+        "Optional",
+        "NOTE",
+        "Optional",
+        "Your note shows on the post. Name a day in it, like “weekend”, and that is when it comes back.",
+        "Photo or file"
+      ]
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "Keep waits until there is something to keep",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: TextField, 0x1059757b0, {{34.0, 166.0}, {334.0, 75.0}}, identifier: 'write.words', placeholderValue: 'Paste a link or write a note', value: Paste a link or wr..., Keyboard Focused\nElement ",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the words field is there and ready",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

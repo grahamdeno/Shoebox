@@ -1,0 +1,84 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN4_NextPost"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 12:57:29.381036+0000 ShoeboxUITests-Runner[90596:235080] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 12:57:33.191.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 12:57:33.193.
+Test Suite 'ShowStoppers' started at 2026-12-24 12:57:33.194.
+Test Case '-[ShoeboxUITests.ShowStoppers testN4_NextPost]' started.
+    t =     0.01s Start Test at 2026-12-24 12:57:33.202
+    t =     0.04s Set Up
+    t =     0.33s Terminate com.grahamdeno.shoebox:0
+    t =     0.33s Open com.grahamdeno.shoebox
+    t =     0.33s     Launch com.grahamdeno.shoebox
+2026-12-24 12:57:33.829 xcodebuild[89608:232545] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 12:57:33.829 xcodebuild[89608:232545] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.47s         Setting up automation session
+    t =    21.12s         Wait for com.grahamdeno.shoebox to idle
+    t =    36.78s Checking existence of `Button (First Match)`
+    t =    37.30s Tap Button (First Match)
+    t =    37.30s     Wait for com.grahamdeno.shoebox to idle
+    t =    37.32s     Find the Button (First Match)
+    t =    37.89s     Check for interrupting elements affecting "today.comingUp.next" Button
+    t =    38.43s     Synthesize event
+    t =    38.78s     Wait for com.grahamdeno.shoebox to idle
+    t =    42.38s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    42.38s     Wait for com.grahamdeno.shoebox to idle
+    t =    42.39s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    42.78s     Check for interrupting elements affecting "Shoebox" Application
+    t =    43.02s     Synthesize event
+    t =    43.02s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    43.23s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    43.43s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    43.65s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    43.92s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    44.71s     Wait for com.grahamdeno.shoebox to idle
+    t =    48.28s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.60] for 0.1 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.28] with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =    48.28s     Wait for com.grahamdeno.shoebox to idle
+    t =    48.36s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    48.59s     Check for interrupting elements affecting "Shoebox" Application
+    t =    48.78s     Synthesize event
+    t =    48.79s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    48.93s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    49.07s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    49.28s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    49.43s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    51.53s     Wait for com.grahamdeno.shoebox to idle
+    t =    54.31s Tap "today.later" Button
+    t =    54.31s     Wait for com.grahamdeno.shoebox to idle
+    t =    54.33s     Find the "today.later" Button
+    t =    54.71s     Check for interrupting elements affecting "today.later" Button
+    t =    54.91s     Synthesize event
+    t =    55.28s     Wait for com.grahamdeno.shoebox to idle
+    t =    57.78s Checking existence of `"today.counter" StaticText`
+    t =    88.82s Checking existence of `"today.counter" StaticText` (retry 1)
+    t =   119.86s Checking existence of `"today.counter" StaticText` (retry 2)
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/Audit.swift:240: error: -[ShoeboxUITests.ShowStoppers testN4_NextPost] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   150.03s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN4_NextPost]' failed (153.121 seconds).
+Test Suite 'ShowStoppers' failed at 2026-12-24 13:00:06.323.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.121 (153.129) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 13:00:06.324.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.121 (153.132) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 13:00:06.326.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.121 (153.135) seconds
+2026-12-24 13:03:32.476 xcodebuild[89608:232545] [MT] IDETestOperationsObserverDebug: 373.739 elapsed -- Testing started completed.
+2026-12-24 13:03:32.478 xcodebuild[89608:232545] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 13:03:32.478 xcodebuild[89608:232545] [MT] IDETestOperationsObserverDebug: 373.739 sec, +373.739 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_12-57-14-+0000.xcresult
+
+Failing tests:
+	ShowStoppers.testN4_NextPost()
+
+** TEST EXECUTE FAILED **
+
+Testing started
