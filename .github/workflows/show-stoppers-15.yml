@@ -1,0 +1,60 @@
+name: show-stoppers-15
+# The show stopper audit (Dec 23, 2026): a new person's first minutes in the simulator, with a screen recording.
+# Only this branch, and only when the commit message has [walk-15]. About 15 Mac minutes. Uploads and deploys nothing.
+on:
+  push:
+    branches: ["audit/show-stoppers-1.2"]
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    if: contains(github.event.head_commit.message, '[walk-15]')
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: all-15
+            tests: testN4_NextPost testN3_WholeShoebox testN2_SampleNewsletter testN5_LaterTheDayBefore testN3b_EndOfDay testN6_WhyItComesBack testN1_StartSavingLinks
+    env:
+      XCODE_APP: /Applications/Xcode_26.3.app
+      TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/audit-out
+      TEST_RUNNER_AUDIT_CONFIG: pro-light
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the pinned Xcode
+        run: Scripts/ci-select-xcode.sh
+      - name: Build
+        run: |
+          brew install xcodegen && xcodegen generate
+          SIM=$(Scripts/ci-pick-simulator-named.sh "iPhone 17 Pro")
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIM" || true
+          mkdir -p audit-out
+          xcodebuild build-for-testing -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; exit 1; }
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+      - name: Walk
+        run: |
+          for t in ${{ matrix.tests }}; do
+            # Each walk starts on a phone that has never had Shoebox.
+            xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
+            xcrun simctl io "$SIM" recordVideo --codec h264 --force "audit-out/$t.mp4" & REC=$!
+            xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination "id=$SIM" \
+              -derivedDataPath build -only-testing:"ShoeboxUITests/ShowStoppers/$t" > "audit-out/$t.log" 2>&1 || echo "::warning::$t reported a failure"
+            kill -INT $REC; wait $REC || true
+            tail -4 "audit-out/$t.log"
+          done
+          test -n "$(find audit-out -name record.json)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: show-stoppers-${{ matrix.group }}
+          path: audit-out
+          retention-days: 14
