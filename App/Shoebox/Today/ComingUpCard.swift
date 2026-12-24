@@ -95,10 +95,13 @@ struct ComingUpCard: View {
                     .allowsHitTesting(false)
             }
             Button(action: onNext) {
-                Text(remaining > 0 ? "Swipe up for \(remaining) more in Today" : "See Today")
-                    .typeRole(.meta)
-                    .foregroundStyle(Theme.quiet)
-                    .frame(maxWidth: .infinity, minHeight: Metrics.touchMin)
+                Text(remaining > 0 ? "See \(remaining) more in Today" : "See Today")
+                    .typeRole(.body, weight: .semibold)
+                    .foregroundStyle(Theme.lidInk)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .background(Theme.sunflower, in: Capsule())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("today.comingUp.next")
@@ -108,6 +111,7 @@ struct ComingUpCard: View {
         .padding(.bottom, insets.bottom + bottomRoom)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.ground)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("today.comingUp")
     }
 

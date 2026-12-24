@@ -1,3 +1,4 @@
+import ShoeboxCore
 import SwiftUI
 import UIKit
 
@@ -11,6 +12,10 @@ struct PostCard: View {
     /// Room left at the bottom for the box and the Later / Done buttons.
     var bottomRoom: CGFloat
     var stillWantThis = false
+    /// Going through the Shoebox: only looking, so the line leaves out what Later would do.
+    var looking = false
+    /// Not among the day's posts: the daily limit holds it until its turn.
+    var waitsItsTurn = false
 
     /// A saved photo, a link preview, or a stock picture when pictures are on.
     private var showsPhoto: Bool {
@@ -85,7 +90,7 @@ struct PostCard: View {
                     .foregroundStyle(quiet)
                     .lineLimit(4)
             }
-            if let back = save.returnsLine(now: now) {
+            if let back = save.returnsLine(now: now, offersLater: !looking, waitsItsTurn: waitsItsTurn) {
                 Label(back, systemImage: "bell")
                     .typeRole(.meta)
                     .foregroundStyle(quiet)
@@ -155,19 +160,28 @@ extension Save {
         return day + " · " + event.formatted(.dateTime.hour().minute())
     }
 
-    /// When a dated post shows: at most twice, a few days before and the day before.
-    func returnsLine(now: Date, calendar: Calendar = .current) -> String? {
-        guard let event = eventDate else { return nil }
-        if calendar.isDate(event, inSameDayAs: now) { return "Today." }
-        guard event > now else { return nil }
-        let reminders = SaveActions().reminders(for: event).filter { $0 > now }
-        if reminders.count >= 2 {
-            return "Back \(reminders[0].formatted(.dateTime.month(.abbreviated).day())), then \(reminders[1].formatted(.dateTime.month(.abbreviated).day()))."
+    /// When this post comes back and why, in one line, for every post not Done. `offersLater` adds where Later sends an
+    /// undated post; going through the Shoebox leaves it out, because looking changes nothing there.
+    func returnsLine(now: Date, calendar: Calendar = .current, skips: SkipLog = .shared, offersLater: Bool = true,
+                     waitsItsTurn: Bool = false) -> String? {
+        guard status != .kept, deletedAt == nil else { return nil }
+        let planner = LaterPlanner(calendar: calendar)
+        let due = status == .away ? returnDate : nil
+        // Its note named the day it was set aside for, on the day it was kept or last put off.
+        let because = due.flatMap { due in
+            [updatedAt, createdAt].lazy.compactMap { planner.match(words: self.note, now: $0) }
+                .first { calendar.isDate($0.date, inSameDayAs: due) }?.reason
         }
-        if let next = reminders.first {
-            return "Back \(next.formatted(.dateTime.month(.abbreviated).day()))."
+        let count = skips.count(id)
+        var facts = ReturnWords.Facts(event: eventDate, due: due, because: because, passed: count > 0)
+        if offersLater, eventDate == nil {
+            let said = planner.match(words: note, now: now)
+            facts.ifLater = said?.date ?? Resurface.returnDate(afterSkip: count + 1, now: now, calendar: calendar)
+            facts.ifLaterBecause = said?.reason
         }
-        return "On the day."
+        guard let line = ReturnWords(calendar: calendar).line(facts, now: now) else { return nil }
+        guard line.isEmpty else { return line }
+        return waitsItsTurn ? "On Today when its turn comes: the oldest come out first." : "On Today now."
     }
 
     /// Who this post is for, split into names. Empty when it is personal.

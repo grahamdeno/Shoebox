@@ -48,7 +48,9 @@ struct AddSheet: View {
                             .foregroundStyle(Theme.ink)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
-                            .background(Theme.lid.opacity(0.4), in: Capsule())
+                            .fixedSize(horizontal: false, vertical: true)
+                            .background(Theme.lid.opacity(0.4), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .accessibilityIdentifier("write.preview")
                         if let phrase = parsed?.phrase, !phrase.isEmpty {
                             Text("Found “\(phrase)” in what you typed")
                                 .typeRole(.meta)
@@ -82,7 +84,7 @@ struct AddSheet: View {
                         .padding(14)
                         .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .accessibilityIdentifier("write.why")
-                    Text("Your note shows on the card. It never changes the date.")
+                    Text("Your note shows on the post. Name a day in it, like “weekend”, and that is when it comes back.")
                         .typeRole(.meta)
                         .foregroundStyle(Theme.quiet)
 
@@ -136,27 +138,38 @@ struct AddSheet: View {
             SystemCamera { data in photoData = data }.ignoresSafeArea()
         }
         .sheet(isPresented: $showDay) {
-            ReturnSheet(choice: $choice, autoLine: preview ?? "We'll show it tomorrow")
+            ReturnSheet(choice: $choice, autoLine: preview ?? "Your words decide")
                 .presentationDetents([.height(420)])
         }
     }
 
+    /// The day the post itself is about, from its words, else a date written out in the note ("by Jan 5"). A weekday or
+    /// "weekend" in the note is only when it comes back: as an event it would move to Done on its own the day after.
     private var parsed: ParsedDate? {
-        let words = [text, why].joined(separator: " ")
-        return DateParse.read(words, now: Clock.now) ?? DateReader.read(words, created: Clock.now).map {
-            ParsedDate(date: $0.event, hasTime: $0.hasTime, phrase: "", label: DateParse.previewLabel($0.event, now: Clock.now))
-        }
+        wordsDate ?? DateReader.writtenDate(inNote: why, created: Clock.now).map { parsedDate($0.event, $0.hasTime) }
+    }
+
+    private var wordsDate: ParsedDate? {
+        DateParse.read(text, now: Clock.now)
+            ?? DateReader.read(text, created: Clock.now).map { parsedDate($0.event, $0.hasTime) }
+    }
+
+    private func parsedDate(_ day: Date, _ hasTime: Bool) -> ParsedDate {
+        ParsedDate(date: day, hasTime: hasTime, phrase: "", label: DateParse.previewLabel(day, now: Clock.now))
     }
 
     private var preview: String? {
-        if let start = choice.start(now: Clock.now) {
-            return "We'll show it \(DateParse.previewLabel(start, now: Clock.now))"
-        }
-        if let parsed { return DateParse.previewLine(parsed, now: Clock.now) }
-        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return DateParse.previewLine(DateParse.showDate(in: text, now: Clock.now), now: Clock.now)
-        }
-        return nil
+        let now = Clock.now
+        guard choice.start(now: now) != nil || canKeep else { return nil }
+        return ReturnLine.text(choice, event: parsed?.date, why: why, now: now)
+    }
+
+    /// The first chip under When: the day the note names, or the day the words are about, which it comes back before.
+    private var autoLabel: String? {
+        let now = Clock.now
+        if let said = LaterPlanner().match(words: why, now: now),
+           parsed.map({ Calendar.current.startOfDay(for: said.date) <= Calendar.current.startOfDay(for: $0.date) }) ?? true { return DateParse.previewLabel(said.date, now: now) }
+        return parsed.map { "Before \(DateParse.previewLabel($0.date, now: now))" }
     }
 
     private var whenChips: some View {
@@ -166,8 +179,8 @@ struct AddSheet: View {
             ("Next week", .nextWeek),
         ]
         return VStack(alignment: .leading, spacing: 8) {
-            if let parsed {
-                chip(DateParse.previewLabel(parsed.date, now: Clock.now), on: choice == .auto) { choice = .auto }
+            if let autoLabel {
+                chip(autoLabel, on: choice == .auto) { choice = .auto }
             }
             HStack {
                 ForEach(chips, id: \.0) { name, value in
@@ -247,9 +260,10 @@ struct AddSheet: View {
             for s in saves where s.kind == .note || s.kind == .quote { s.origin = "a note" }
         }
         if let parsed, choice == .auto {
-            for s in saves where s.eventDate == nil {
-                s.eventDate = parsed.date
-                s.eventHasTime = parsed.hasTime
+            // Several links share the words, so there the day only fills a gap.
+            let fromWords = saves.count == 1 && pickedFile == nil && wordsDate != nil
+            for s in saves {
+                Capture.place(s, about: parsed.date, hasTime: parsed.hasTime, fromWords: fromWords, note: note, now: now)
             }
         }
         choice.apply(to: saves, now: now)

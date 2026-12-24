@@ -27,8 +27,11 @@ struct PlusSheet: View {
                         Text("SET UP ONCE")
                             .typeRole(.caption, weight: .semibold)
                             .foregroundStyle(Theme.quiet)
-                        setupRow("Add Shoebox to Contacts", "So Mail fills in your address", "person.crop.circle.badge.plus") {
-                            shareContact()
+                        // Only once there is an address to put on the card.
+                        if let address = Prefs.inboxAddress {
+                            setupRow("Add Shoebox to Contacts", "So Mail fills in your address", "person.crop.circle.badge.plus") {
+                                shareContact(address)
+                            }
                         }
                         setupRow("Auto-forward from Gmail", "Step by step, about 2 minutes", "envelope") {
                             walkthrough = "gmail"
@@ -118,6 +121,18 @@ struct PlusSheet: View {
             VStack(alignment: .leading, spacing: 12) {
                 TextEditor(text: $paste)
                     .frame(minHeight: 200)
+                    .overlay(alignment: .topLeading) {
+                        if paste.isEmpty {
+                            Text("Paste the newsletter's words here. Each date becomes its own post.")
+                                .typeRole(.body)
+                                .foregroundStyle(Theme.quiet)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 8)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .accessibilityLabel("The newsletter's words")
                 Button("Make the posts") {
                     _ = SampleNewsletter.fromPaste(paste, into: context)
                     showPaste = false
@@ -128,6 +143,10 @@ struct PlusSheet: View {
             }
             .padding()
             .navigationTitle("Paste a newsletter")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showPaste = false } }
+            }
         }
     }
 
@@ -144,11 +163,14 @@ struct PlusSheet: View {
                 .padding()
             }
             .navigationTitle(kind == "gmail" ? "Gmail" : "iCloud")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { walkthrough = nil } }
+            }
         }
     }
 
-    private func shareContact() {
-        let address = Prefs.inboxAddress ?? "your Shoebox address"
+    private func shareContact(_ address: String) {
         let card = """
         BEGIN:VCARD
         VERSION:3.0

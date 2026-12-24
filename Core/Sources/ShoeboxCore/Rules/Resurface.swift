@@ -1,6 +1,7 @@
 import Foundation
 
-/// When a post comes back after Later. Undated posts back off; dated posts resurface at most twice.
+/// When a post comes back after Later. Undated posts back off; dated posts come back 5 days before and
+/// then every day through the day itself (SPEC 2.1 and 4, rule 5).
 public enum Resurface {
     /// Days until an undated post returns after the 1st, 2nd, 3rd and later skips.
     public static let skipDays = [1, 3, 7, 21]
@@ -28,21 +29,24 @@ public enum Resurface {
     }
 }
 
-/// Dated posts come back at most twice: a few days before, then the day before. Never every day.
+/// Dated posts come back 5 days before, then every morning through the event's own day. Later skips one day, never the event.
 public enum DatedReminders {
-    public static let offsets = [-5, -1]
+    /// How many days before the event it starts coming back.
+    public static let daysBefore = 5
 
-    /// The two reminder mornings for an event, at 8 AM.
+    /// The mornings an event comes back, at 8 AM: 5 days before through the day itself, earliest first.
     public static func reminders(for eventDate: Date, calendar: Calendar = .current) -> [Date] {
         let day = calendar.startOfDay(for: eventDate)
-        return offsets.compactMap { offset in
-            guard let d = calendar.date(byAdding: .day, value: offset, to: day) else { return nil }
+        return (0...daysBefore).reversed().compactMap { before in
+            guard let d = calendar.date(byAdding: .day, value: -before, to: day) else { return nil }
             return calendar.date(byAdding: .hour, value: 8, to: d)
         }
     }
 
-    /// The next reminder still ahead of `now`, or nil when both have passed.
+    /// Where Later sends a dated post: the next of its mornings on a later day than today, or nil on the event's own day
+    /// (there is no morning left; the post moves to Done once the day is over).
     public static func next(after now: Date, event: Date, calendar: Calendar = .current) -> Date? {
-        reminders(for: event, calendar: calendar).first { $0 > now }
+        guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) else { return nil }
+        return reminders(for: event, calendar: calendar).first { $0 >= tomorrow }
     }
 }

@@ -77,12 +77,41 @@ final class AuditFindingsTests: XCTestCase {
 
         let near = Save(title: "Picture day", createdAt: now)
         near.eventDate = days(2)
-        XCTAssertTrue(near.returnsLine(now: now)?.hasPrefix("Back ") == true)
+        XCTAssertEqual(near.returnsLine(now: now), "Here every day until it's Done: it's in 2 days.")
 
         let today = Save(title: "Field trip", createdAt: now)
         today.eventDate = cal.startOfDay(for: now)
-        XCTAssertEqual(today.returnsLine(now: now), "Today.")
+        XCTAssertEqual(today.returnsLine(now: now), "Here because it's today.")
+    }
 
-        XCTAssertNil(Save(title: "No date", createdAt: now).returnsLine(now: now))
+    // The audit's first show stopper: no post without a date said when it comes back, or why.
+    func testEveryPostNotDoneSaysWhenItComesBackAndWhy() {
+        SkipLog.shared.clear()
+        let plain = Save(title: "No date", createdAt: now)
+        XCTAssertEqual(plain.returnsLine(now: now), "Later brings it back tomorrow.")
+        XCTAssertEqual(plain.returnsLine(now: now, offersLater: false), "On Today now.")
+        XCTAssertEqual(plain.returnsLine(now: now, offersLater: false, waitsItsTurn: true),
+                       "On Today when its turn comes: the oldest come out first.")
+        SaveActions().pass(plain, now: now)
+        XCTAssertEqual(plain.returnsLine(now: now), "Back tomorrow, because you chose Later.")
+
+        let said = Save(title: "Soup", note: "Make it tomorrow", createdAt: now)
+        Capture.place(said, note: said.note, now: now)
+        XCTAssertEqual(said.returnsLine(now: now), "Back tomorrow: you said tomorrow.")
+
+        SaveActions().done(plain, now: now)
+        XCTAssertNil(plain.returnsLine(now: now))
+        SkipLog.shared.clear()
+    }
+
+    // Finding a photo's subject held every shared thread at once, and the rest of the app stopped (Dec 24, 2026).
+    func testStalledPhotoWorkNeverStopsTheRestOfTheApp() async {
+        let gate = DispatchSemaphore(value: 0)
+        let stalled = (0..<32).map { _ in Task.detached { await VisionQueue.run { gate.wait() } } }
+        let other = expectation(description: "other work still runs")
+        Task.detached { try? await Task.sleep(for: .milliseconds(100)); other.fulfill() }
+        await fulfillment(of: [other], timeout: 5)
+        for _ in stalled { gate.signal() }
+        for t in stalled { await t.value }
     }
 }

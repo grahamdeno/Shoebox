@@ -16,12 +16,15 @@ final class Journeys: XCTestCase {
         a.shot("welcome")
         a.accessibility("welcome")
         a.labels("welcome")
-        a.check("welcome offers a sample newsletter", a.app.buttons["Try a sample newsletter free"].exists, severity: 2)
+        a.expect("the first screen says what Shoebox does", a.text(containing: "It comes back to you"))
+        a.check("first run never sells the newsletter", !a.text(containing: "newsletter").exists, severity: 3)
         a.check("first run never offers an email address", !a.app.buttons["Get my address"].exists
                 && !a.text(containing: "Or forward email").exists, severity: 3)
-        a.tap("Start saving links", a.app.buttons["Start saving links"])
+        a.tap("Start", a.app.buttons["Start"])
         a.pause(0.8)
-        a.shot("walkthrough")
+        a.shot("save-from-anywhere")
+        a.expect("the second screen says how to save", a.text(containing: "Tap Share in Safari"))
+        a.expect("the first save is one tap away", a.app.buttons["Keep something now"])
         a.tap("Go to Today", a.app.buttons["Go to Today"])
         a.pause(1.5)
         a.shot("today-after-onboarding")
@@ -39,7 +42,7 @@ final class Journeys: XCTestCase {
         a.shot("welcome-post")
         a.accessibility("welcome-post")
         a.labels("welcome-post")
-        let post = a.text(containing: "Tap Done when you are finished")
+        let post = a.text(containing: "Pull down when it")
         a.expect("an empty Today shows the welcome post", post, severity: 3)
         a.tapPost()
         a.pause(0.8)
@@ -47,12 +50,12 @@ final class Journeys: XCTestCase {
         a.app.swipeLeft()
         a.pause(0.6)
         a.check("a swipe left on the welcome post shows no Delete", !a.app.buttons["today.delete"].exists, severity: 2)
-        a.tap("Done", a.app.buttons["Done"])
+        a.tap("Done", a.app.buttons["Done"].firstMatch)
         a.pause(1)
         a.shot("welcome-put-away")
         a.check("Done leaves with Undo", a.app.buttons["Undo"].waitForExistence(timeout: 2), severity: 3)
         a.pause(5.5)
-        a.check("after Undo times out it is gone", !a.text(containing: "Tap Done when you are finished").exists, severity: 3)
+        a.check("after Undo times out it is gone", !a.text(containing: "Pull down when it").exists, severity: 3)
         a.check("the end screen offers Settings", a.app.buttons["today.settings"].exists, severity: 2)
     }
 
@@ -93,7 +96,7 @@ final class Journeys: XCTestCase {
         a.shot("after-undo-next")
         a.check("Undo brings the post back", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
-        // Done marks it finished. Pull down no longer does.
+        // Done marks it finished, from the button or a pull down into the box.
         a.tap("Done", a.app.buttons["today.done"].exists ? a.app.buttons["today.done"] : a.app.buttons["Done"])
         a.pause(0.5)
         a.shot("after-done")
@@ -102,6 +105,15 @@ final class Journeys: XCTestCase {
                 detail: "\(boxBefore ?? -1) then \(a.boxCount ?? -1)")
         if undo.exists { undo.tap(); a.pause(0.8) }
         a.check("Undo brings it back after Done", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
+
+        a.pullDown()
+        a.pause(0.6)
+        a.shot("after-pull-down")
+        a.check("a pull down marks it Done and shows Undo", undo.waitForExistence(timeout: 2), severity: 3)
+        a.check("the counter moved on after a pull down", a.counter != before, severity: 3,
+                detail: "\(before ?? "-") then \(a.counter ?? "-")")
+        if undo.exists { undo.tap(); a.pause(0.8) }
+        a.check("Undo brings it back after a pull down", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
         // A short drag springs back and changes nothing.
         let p = a.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -208,7 +220,7 @@ final class Journeys: XCTestCase {
         a.pause(0.6)
         a.shot("new-filled", note: "the When preview should read the day from the words")
         a.labels("new-filled")
-        a.check("the When preview reads Friday", a.any(containing: "We'll show it").exists || a.any(containing: "Friday").exists, severity: 3)
+        a.check("the When preview says it comes back before Friday", a.any(containing: "you said before Friday").exists, severity: 3)
         a.tap("Photo or file", a.button(startingWith: "Photo"), severity: 2)
         a.pause(0.8)
         a.shot("photo-or-file-menu")
@@ -329,7 +341,14 @@ final class Journeys: XCTestCase {
             a.pause(1.2)
             a.shot("going-through")
             a.labels("going-through")
-            a.check("going through shows a post", a.app.buttons["Keep something new"].exists, severity: 3)
+            a.check("going through says where you are", a.counter?.hasPrefix("Shoebox, 1 of") == true, severity: 3, detail: a.counter ?? "-")
+            a.flickUp()
+            a.pause(1)
+            a.check("a flick up only looks: no Undo, the next post", a.counter?.hasPrefix("Shoebox, 2 of") == true
+                    && !a.app.buttons["Undo"].exists, severity: 3, detail: a.counter ?? "-")
+            a.tap("Back to Today", a.app.buttons["today.browse.end"])
+            a.pause(0.8)
+            a.check("Today ends going through", !a.app.buttons["today.browse.end"].exists, severity: 3)
         }
     }
 }

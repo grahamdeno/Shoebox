@@ -5,7 +5,8 @@ import UIKit
 struct Toast: Identifiable {
     let id = UUID()
     let text: String
-    let undo: () -> Void
+    /// Nil when there is nothing to undo.
+    let undo: (() -> Void)?
 }
 
 /// A post being read. Wraps the save so the full-screen cover has a stable identity: the same post opened twice
@@ -16,8 +17,10 @@ struct OpenedPost: Identifiable {
 }
 
 /// Today: one post at a time, full screen.
-/// Swipe up past 100 pt: Later. The post comes back on its skip backoff, or on a dated reminder.
-/// Later and Done are buttons above the lid. Pull down no longer marks Done.
+/// Swipe up past 100 pt: Later. The post comes back on its skip backoff, or on the next of its event's mornings.
+/// Going through the Shoebox is its own walk: there a swipe up only shows the next post.
+/// Pull down past 160 pt: Done. The lid tips open as you cross; let go and the post drops in. Later and Done are also
+/// buttons above the lid.
 /// Swipe left (clearly sideways): Delete shows beside it; a tap on Delete deletes, never the swipe alone.
 /// A quick tap opens it. Press and hold for Later, Done, Add to Calendar, Share and Delete.
 struct TodayView: View {
@@ -33,8 +36,10 @@ struct TodayView: View {
     @State private var showAdd = false
     @State private var opened: OpenedPost?
     @State private var toast: Toast?
-    /// "Go through your Shoebox": the posts brought out after the day's stack, and the ones already gone through.
+    /// "Go through your Shoebox": the posts still to look at, all of them in order, and the ones already looked at.
+    /// Its own walk, apart from the day's stack: a flick up only shows the next one and changes no dates.
     @State private var browseIds: [UUID] = []
+    @State private var browseAll: [UUID] = []
     @State private var browsedIds: Set<UUID> = []
 
     // The gesture
@@ -50,6 +55,8 @@ struct TodayView: View {
     @State private var backfilling = false
     /// The next post rises out of the lid after a flick up: 1 while it waits down at the lid, 0 once risen.
     @State private var rise: CGFloat = 0
+    /// After Done the next post fades in where it is, instead of rising.
+    @State private var risesFromLid = true
     /// Swipe left: the post slides aside and Delete shows beside it. 0 closed, -deleteWidth open.
     @State private var slide: CGFloat = 0
     @State private var slideStart: CGFloat = 0
@@ -63,7 +70,6 @@ struct TodayView: View {
     /// The opening Coming up card has been flicked past today.
     @State private var comingUpSeen = false
     @State private var askNotify = false
-    @State private var showPlus = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let rules = TodayRules()
@@ -82,16 +88,25 @@ struct TodayView: View {
 
     private var now: Date { Clock.now }
     private var queue: [Save] {
-        let today = rules.today(all, ids: pickIds, now: now)
-        guard !browseIds.isEmpty else { return today }
-        let byId = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let extra = browseIds.compactMap { byId[$0] }.filter { $0.deletedAt == nil && $0.status != .kept }
-        return today + extra
+        let walk = browseQueue
+        return walk.isEmpty ? rules.today(all, ids: pickIds, now: now) : walk
     }
-    /// Posts in the Shoebox that are not on Today now and not yet gone through: what "Go through your Shoebox" brings out.
+    /// What is left of "Go through your Shoebox". Empty when it is not running.
+    private var browseQueue: [Save] {
+        guard !browseIds.isEmpty else { return [] }
+        let byId = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        return browseIds.compactMap { byId[$0] }.filter { $0.deletedAt == nil && $0.status != .kept }
+    }
+    private var browsing: Bool { !browseQueue.isEmpty }
+    /// Which one is showing, counted from the first, so one marked Done elsewhere never moves the others.
+    private var browsePlace: Int { (browseQueue.first.flatMap { browseAll.firstIndex(of: $0.id) } ?? 0) + 1 }
+    /// At the day's end: posts not seen today and not yet gone through.
     private var browsable: [Save] {
-        let onToday = Set(rules.today(all, ids: pickIds, now: now).map(\.id))
-        return rules.library(all, now: now).filter { !onToday.contains($0.id) && !browsedIds.contains($0.id) }
+        rules.library(all, now: now).filter { s in
+            if browsedIds.contains(s.id) { return false }
+            guard let seen = s.seenOn else { return true }
+            return !Calendar.current.isDate(seen, inSameDayAs: now)
+        }
     }
     /// Everything in the Shoebox that is not put away.
     private var boxCount: Int { rules.library(all, now: now).count }
@@ -99,7 +114,8 @@ struct TodayView: View {
     /// Nothing ever kept: one welcome post teaches the moves by doing them once. Not a save.
     private var showWelcome: Bool { all.isEmpty && !welcomeSeen && browseIds.isEmpty }
     static let welcomeID = UUID(uuidString: "5E1C0DE0-0000-4000-8000-000000000001")!
-    private var moving: Bool { drag != 0 || fly != 0 }
+    /// Square at rest, rounding as it lifts and squaring again as it settles, so a corner never snaps.
+    private var corner: CGFloat { min(44, max(44 * rise, abs(drag + fly) * 1.5)) }
     /// Upcoming dated posts for the opening Coming up card.
     private var comingUpPosts: [Save] {
         let start = Calendar.current.startOfDay(for: now)
@@ -109,7 +125,7 @@ struct TodayView: View {
         }
     }
     private var showComingUp: Bool {
-        !comingUpSeen && !comingUpPosts.isEmpty && browseIds.isEmpty && away == nil && pull.progress < 0.98
+        !comingUpSeen && !comingUpPosts.isEmpty && !browsing && away == nil && pull.progress < 0.98
     }
 
     var body: some View {
@@ -127,30 +143,25 @@ struct TodayView: View {
                                  bottomRoom: Self.stripHeight + 4, remaining: queue.count,
                                  onOpen: { opened = OpenedPost(save: $0) },
                                  onCalendar: { CalendarAdd.present(for: $0) },
-                                 onNext: { comingUpSeen = true })
+                                 onNext: { withAnimation(.snappy) { comingUpSeen = true } })
                         .contentShape(Rectangle())
                         .offset(y: resisted(drag) + fly)
                         .gesture(comingUpGesture(height: height))
                     topBar(onPhoto: false)
                 } else if let current = queue.first {
-                    if moving, let next = queue.dropFirst().first {
-                        card(next, geo)
-                            .scaleEffect(0.94)
-                            .opacity(0.6)
-                            .accessibilityHidden(true)
-                    }
+                    // Nothing shows behind the post while it moves: the next one arrives once, when this one has gone.
                     card(current, geo)
                         // Touches only where the post is seen: its photo can reach past the edge it is clipped to.
                         .contentShape(Rectangle())
-                        .scaleEffect(cardScale * (reduceMotion ? 1 : 1 - 0.08 * rise), anchor: .bottom)
-                        .offset(x: slide, y: resisted(drag) + fly + (reduceMotion ? 0 : 180 * rise))
+                        .scaleEffect(cardScale * (rising ? 1 - 0.08 * rise : 1), anchor: .bottom)
+                        .offset(x: slide, y: resisted(drag) + fly + (rising ? 180 * rise : 0))
                         .opacity(flyOpacity * (1 - Double(rise)))
                         .id(current.id)
                         .gesture(cardGesture(current, height: height, width: geo.size.width))
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(.isButton)
                         .accessibilityHint("Opens this post")
-                        .accessibilityAction(named: "Later") { goNext(current, height: height) }
+                        .accessibilityAction(named: browsing ? "Next" : "Later") { goNext(current, height: height) }
                         .accessibilityAction(named: "Done") { goAway(current, height: height) }
                         .accessibilityAction(named: "Delete") { swipeDelete(current, width: geo.size.width) }
                         .onChange(of: current.id) { slide = 0; revealed = false }
@@ -168,17 +179,17 @@ struct TodayView: View {
                 } else if showWelcome {
                     welcomeCard(geo)
                         .contentShape(Rectangle())
-                        .scaleEffect(cardScale * (reduceMotion ? 1 : 1 - 0.08 * rise), anchor: .bottom)
-                        .offset(y: resisted(drag) + fly + (reduceMotion ? 0 : 180 * rise))
+                        .scaleEffect(cardScale * (rising ? 1 - 0.08 * rise : 1), anchor: .bottom)
+                        .offset(y: resisted(drag) + fly + (rising ? 180 * rise : 0))
                         .opacity(flyOpacity * (1 - Double(rise)))
                         .gesture(welcomeGesture(height: height))
                         .accessibilityElement(children: .combine)
-                        .accessibilityAction(named: "Next one") { welcomeMove(up: true, height: height) }
-                        .accessibilityAction(named: "Put away") { welcomeMove(up: false, height: height) }
+                        .accessibilityAction(named: "Later") { welcomeMove(up: true, height: height) }
+                        .accessibilityAction(named: "Done") { welcomeMove(up: false, height: height) }
                         .accessibilityIdentifier("today.welcome")
                         .accessibilityHidden(pull.progress >= 0.98)
                     hints
-                    topBar(onPhoto: false)
+                    topBar(onPhoto: true)
                         .accessibilityHidden(pull.progress >= 0.98)
                     welcomeActions(height: height)
                 } else {
@@ -230,6 +241,13 @@ struct TodayView: View {
         .onChange(of: all.count) { _, _ in refreshPick() }
         .onChange(of: Router.shared.pending) { _, link in follow(link) }
         .task { follow(Router.shared.pending) }
+        // Nothing shows behind a post, so the next one is made ready out of sight.
+        .task(id: queue.prefix(2).map { "\($0.id)-\($0.imageData?.count ?? 0)" }) {
+            for post in queue.prefix(2) {
+                guard !Task.isCancelled, let data = post.imageData else { continue }
+                await PhotoCache.warm(id: post.id, data: data)
+            }
+        }
         .fullScreenCover(item: $opened) { item in
             let save = item.save
             OpenedView(
@@ -252,7 +270,6 @@ struct TodayView: View {
                 askNotify = false
             }
         }
-        .sheet(isPresented: $showPlus) { PlusSheet() }
     }
 
     // MARK: The Shoebox sheet
@@ -275,8 +292,8 @@ struct TodayView: View {
                 VStack(spacing: 0) {
                     // Room for the open lid along the top edge. The whole top of the Shoebox pulls too.
                     Color.clear.frame(height: 12)
-                    BoxView(planner: planner, pull: pull, otherPostOpen: opened != nil, onClose: { closeBox() }, onBringBack: { bringBack($0) },
-                            onBrowse: { closeBox(); startBrowsing() }, onSettings: { showSettings = true },
+                    BoxView(planner: planner, pull: pull, otherPostOpen: opened != nil, onClose: { endBrowsing(); closeBox() }, onBringBack: { bringBack($0) },
+                            onBrowse: { startBrowsing(rules.library(all, now: now)); closeBox() }, onSettings: { showSettings = true },
                             onHandOff: { if toast == nil { show($0) } },
                             pullGesture: AnyGesture(headerDrag.map { _ in () }))
                 }
@@ -334,11 +351,15 @@ struct TodayView: View {
     /// A full-screen post. Square while it rests, rounded while it moves, like a card lifted off the stack.
     private func card(_ save: Save, _ geo: GeometryProxy) -> some View {
         PostCard(save: save, now: now, insets: geo.safeAreaInsets, bottomRoom: Self.stripHeight + 72,
-                 stillWantThis: save.eventDate == nil && SkipLog.shared.count(save.id) >= 3)
+                 stillWantThis: save.eventDate == nil && SkipLog.shared.count(save.id) >= 3,
+                 looking: browsing,
+                 waitsItsTurn: rules.isOnToday(save, now: now) && !pickIds.contains(save.id.uuidString))
             .ignoresSafeArea()
-            .clipShape(RoundedRectangle(cornerRadius: moving ? 44 : 0, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             .ignoresSafeArea()
     }
+
+    private var rising: Bool { risesFromLid && !reduceMotion }
 
     private var cardScale: CGFloat {
         let pull = drag > 0 ? 1 - min(0.06, drag / Self.downDistance * 0.06) : 1
@@ -348,20 +369,41 @@ struct TodayView: View {
     private func topBar(onPhoto: Bool) -> some View {
         VStack {
             HStack {
-                Button { showAdd = true } label: {
-                    Label("New", systemImage: "plus")
-                        .typeRole(.body, weight: .medium)
-                        .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
-                        .contentShape(Rectangle())
+                if browsing {
+                    // The way out of going through the Shoebox, where + New sits on Today.
+                    Button { withAnimation(.snappy) { endBrowsing() } } label: {
+                        Label("Today", systemImage: "chevron.left")
+                            .typeRole(.body, weight: .medium)
+                            .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Back to Today")
+                    .accessibilityIdentifier("today.browse.end")
+                } else {
+                    Button { showAdd = true } label: {
+                        Label("New", systemImage: "plus")
+                            .typeRole(.body, weight: .medium)
+                            .frame(minWidth: 88, minHeight: Metrics.touchMin, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Keep something new")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Keep something new")
                 Spacer()
-                if showComingUp {
+                if browsing {
+                    Text("Shoebox, \(browsePlace) of \(browseAll.count)")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .typeRole(.meta)
+                        .monospacedDigit()
+                        .opacity(0.92)
+                        .accessibilityIdentifier("today.counter")
+                } else if showComingUp {
                     Text("Today")
                         .typeRole(.meta)
                         .opacity(0.92)
-                } else if !queue.isEmpty && browseIds.isEmpty {
+                } else if !queue.isEmpty {
                     Text("\(max(1, pickIds.count - queue.count + 1)) of \(pickIds.count)")
                         .typeRole(.meta)
                         .monospacedDigit()
@@ -391,7 +433,7 @@ struct TodayView: View {
     private var hints: some View {
         let up = max(0, -drag) / Self.upDistance
         return VStack {
-            hint("Later", progress: up).padding(.top, 64)
+            hint(browsing ? "Next" : "Later", progress: up).padding(.top, 64)
             Spacer()
         }
         .allowsHitTesting(false)
@@ -432,7 +474,7 @@ struct TodayView: View {
             Spacer()
             HStack(spacing: 12) {
                 Button { goNext(save, height: height) } label: {
-                    Label("Later", systemImage: "clock")
+                    Label(browsing ? "Next" : "Later", systemImage: browsing ? "chevron.up" : "clock")
                         .typeRole(.body, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                         .lineLimit(1)
@@ -457,7 +499,7 @@ struct TodayView: View {
         }
         .highPriorityGesture(cardGesture(save, height: height, width: width, minimumDistance: 16))
         .contextMenu {
-            Button("Later") { goNext(save, height: height) }
+            Button(browsing ? "Next" : "Later") { goNext(save, height: height) }
             Button("Done") { goAway(save, height: height) }
             if save.eventDate != nil {
                 Button("Add to Calendar") { CalendarAdd.present(for: save) }
@@ -654,15 +696,9 @@ struct TodayView: View {
             Text(sub)
                 .scaledFont(size: 16)
                 .foregroundStyle(Theme.quiet)
-            if !anyKept {
-                Button("Try a sample newsletter free") { showPlus = true }
-                    .typeRole(.body, weight: .semibold)
-                    .foregroundStyle(Theme.accent)
-                    .padding(.top, 16)
-            }
             if !more.isEmpty {
                 VStack(spacing: 0) {
-                    row("Go through your Shoebox") { startBrowsing() }
+                    row("Go through your Shoebox") { startBrowsing(more) }
                 }
                 .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
                 .padding(.top, 28)
@@ -723,13 +759,14 @@ struct TodayView: View {
         UndoSpot(pull: pull, aboveNew: aboveNew,
                  endPadding: Self.stripHeight + 14 + Metrics.touchMin + 8,
                  postPadding: Self.stripHeight + 72) {
-            UndoPill(text: toast.text) {
-                toast.undo()
+            UndoPill(text: toast.text, action: toast.undo == nil ? nil : "Undo") {
+                toast.undo?()
                 withAnimation(.snappy) { self.toast = nil }
                 refreshPick()
             }
         }
-        .transition(.opacity.combined(with: .move(edge: aboveNew ? .bottom : .top)))
+        // Over a post it only fades: sliding in, it crossed the post's words.
+        .transition(aboveNew ? AnyTransition.opacity.combined(with: .move(edge: .bottom)) : AnyTransition.opacity)
     }
 
     // MARK: After time away (GD-15)
@@ -806,28 +843,29 @@ struct TodayView: View {
         let insets = geo.safeAreaInsets
         return ZStack(alignment: .bottom) {
             PostPhoto(id: Self.welcomeID, data: nil,
-                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 16 + 270)
+                      topClear: insets.top + 64, bottomClear: insets.bottom + Self.stripHeight + 72 + 16 + 220)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Tap Done when you are finished.")
+                Text("Flick up for later. Pull down when it's done.")
                     .typeRole(.display, weight: .bold)
                     .tracking(-0.6)
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Tap Later to see it again. Flick up still works.")
+                Text("Or tap Later and Done below. This one is only for practice.")
                     .typeRole(.body)
-                    .foregroundStyle(Theme.quiet)
+                    .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
             .glassEffect(.regular.tint(Theme.shade.opacity(PhotoGrade.none.glassTint)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .padding(.horizontal, 12)
-            .padding(.bottom, insets.bottom + Self.stripHeight + 16)
+            // Clear of Later and Done, like any post.
+            .padding(.bottom, insets.bottom + Self.stripHeight + 72 + 16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.ground)
         .ignoresSafeArea()
-        .clipShape(RoundedRectangle(cornerRadius: moving ? 44 : 0, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
         .ignoresSafeArea()
     }
 
@@ -920,7 +958,7 @@ struct TodayView: View {
                 // Open, up and down wait until it is closed again.
                 if slideStart < 0 { return }
                 drag = dy
-                let c = -dy >= Self.upDistance ? 1 : 0
+                let c = -dy >= Self.upDistance ? 1 : (dy >= Self.downDistance ? -1 : 0)
                 if c != crossed {
                     if c != 0 { UISelectionFeedbackGenerator().selectionChanged() }
                     crossed = c
@@ -954,10 +992,12 @@ struct TodayView: View {
                     return
                 }
                 // A short, fast flick counts: Next looks at where the throw would end, as the box pull does (GD-26).
-                // Put away still needs the full pull, because it ends the post's day.
+                // Done needs the full pull, because it ends the post's day: the lid tips open with a glow as you cross,
+                // and the post drops in when you let go.
                 if dy <= -Self.upDistance || (dy <= -Self.flickMin && v.predictedEndTranslation.height <= -Self.upDistance * 1.6) {
                     goNext(current, height: height)
                 }
+                else if dy >= Self.downDistance { goAway(current, height: height) }
                 else { withAnimation(.spring(response: 0.4, dampingFraction: 0.72)) { drag = 0 } }
             }
     }
@@ -1017,21 +1057,20 @@ struct TodayView: View {
             still.disablesAnimations = true
             withTransaction(still) {
                 drag = 0; fly = 0; flyScale = 1; flyOpacity = 1
-                // Up: the next post waits down at the lid, then rises out of it. Away: it comes in as before.
-                rise = up ? 1 : 0
+                // Up: the next post waits down at the lid, then rises out of it, once. Done: it fades in where it is.
+                rise = 1
+                risesFromLid = up
             }
             busy = false
-            if up {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
-                    withAnimation(reduceMotion ? .easeOut(duration: 0.25) : .spring(response: 0.42, dampingFraction: 0.82)) { rise = 0 }
-                }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+                withAnimation(rising ? .spring(response: 0.42, dampingFraction: 0.82) : .easeOut(duration: 0.25)) { rise = 0 }
             }
         }
     }
 
     private func goNext(_ save: Save, height: CGFloat) {
         rattleBox(strong: false)
-        flyOff(up: true, height: height) { notNow(save) }
+        flyOff(up: true, height: height) { if browsing { lookedAt(save) } else { notNow(save) } }
     }
 
     private func goAway(_ save: Save, height: CGFloat) {
@@ -1049,15 +1088,25 @@ struct TodayView: View {
 
     /// Makes the change, keeps it, and shows Undo for 5 seconds. The change returns the words for the message.
     private func perform(on save: Save, _ change: (Save) -> String) {
-        if let i = browseIds.firstIndex(of: save.id) {
-            browseIds.remove(at: i)
+        let place = browseIds.firstIndex(of: save.id)
+        if let place {
+            browseIds.remove(at: place)
             browsedIds.insert(save.id)
         }
         let snapshot = SaveSnapshot(save)
         let text = change(save)
         try? context.save()
         WidgetFeed.update(context)
-        show(Toast(text: text, undo: { snapshot.restore(save); try? context.save(); WidgetFeed.update(context) }))
+        show(Toast(text: text, undo: {
+            snapshot.restore(save)
+            try? context.save()
+            WidgetFeed.update(context)
+            // Still going through the Shoebox, or that was its last post: back where it was.
+            if let place, !browseAll.isEmpty, browsedIds.contains(save.id) {
+                browseIds.insert(save.id, at: min(place, browseIds.count))
+                browsedIds.remove(save.id)
+            }
+        }))
     }
 
     /// Shows Undo for 5 seconds.
@@ -1095,11 +1144,31 @@ struct TodayView: View {
         pickIds = ids
     }
 
-    /// Past the day's stack: everything else in the Shoebox comes out one at a time, with the same moves as Today.
-    /// What is due soonest comes first. Each is gone through once.
-    private func startBrowsing() {
-        browseIds = browsable.map(\.id)
+    /// Go through your Shoebox: these posts, one at a time, as a walk of its own. What is due soonest comes first.
+    private func startBrowsing(_ posts: [Save]) {
+        guard !posts.isEmpty else { return }
+        browseIds = posts.map(\.id)
+        browseAll = browseIds
+        away = nil
+        toast = nil
         UISelectionFeedbackGenerator().selectionChanged()
+    }
+
+    /// Looked at and passed by: on to the next one. The post itself does not change.
+    private func lookedAt(_ save: Save) {
+        browseIds.removeAll { $0 == save.id }
+        browsedIds.insert(save.id)
+        if browseQueue.isEmpty {
+            endBrowsing()
+            show(Toast(text: "That was the last one", undo: nil))
+        }
+    }
+
+    private func endBrowsing() {
+        browseIds = []
+        browseAll = []
+        slide = 0
+        revealed = false
     }
 
     // MARK: The day's pick
@@ -1108,7 +1177,8 @@ struct TodayView: View {
         if !all.isEmpty && !welcomeSeen { welcomeSeen = true; Prefs.welcomeSeen = true }
         backfillDates()
         let passed = rules.retirePast(all, now: now)
-        if passed > 0 { try? context.save() }
+        let mended = rules.mendMissedDays(all, now: now)
+        if passed + mended > 0 { try? context.save() }
         let ids = rules.pick(all, now: now, previousDay: Prefs.pickDay, previousIds: Prefs.pickIds, perDay: Prefs.perDay)
         Prefs.pickDay = rules.dayKey(now)
         Prefs.pickIds = ids
@@ -1116,6 +1186,8 @@ struct TodayView: View {
         // The first look at Today on a new day: after time away, say what happened, once.
         if Prefs.lastOpenDay != rules.dayKey(now) {
             comingUpSeen = false
+            endBrowsing()
+            browsedIds = []
             let cameBack = rules.today(all, ids: ids, now: now).filter { $0.status == .away }.count
             away = rules.awayReport(daysAway: rules.daysAway(since: Prefs.lastOpenDay, now: now), cameBack: cameBack, passed: passed)
             Prefs.lastOpenDay = rules.dayKey(now)
@@ -1132,6 +1204,7 @@ struct TodayView: View {
             opened = nil
             showAdd = false
             showSettings = false
+            endBrowsing()
             if pull.progress > 0.02 { closeBox() }
             refreshPick()
         case .new:

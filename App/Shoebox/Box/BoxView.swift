@@ -29,6 +29,13 @@ struct BoxView: View {
 
     private var live: [Save] { all.filter { $0.deletedAt == nil } }
 
+    /// The same count as the lid, and Done beside it, so the two always agree.
+    private var countLine: String {
+        let open = rules.library(live, now: now).count
+        let done = live.count - open
+        return done > 0 ? "\(open) kept, \(done) done" : "\(open) kept"
+    }
+
     private var people: [String] {
         var names: [String] = []
         var seen = Set<String>()
@@ -96,8 +103,12 @@ struct BoxView: View {
                     Text("Shoebox")
                         .typeRole(.display, weight: .semibold)
                         .foregroundStyle(Theme.ink)
+                        // One word: at the largest text sizes it shrinks rather than breaking.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .layoutPriority(1)
                     Spacer()
-                    Text("\(live.count) saved")
+                    Text(countLine)
                         .typeRole(.meta)
                         .foregroundStyle(Theme.quiet)
                 }
@@ -120,6 +131,32 @@ struct BoxView: View {
                 }
 
                 List {
+                    // First, not last: the one way to see the whole Shoebox a post at a time.
+                    if tab != .done, search.isEmpty, person == "All", !rules.library(live, now: now).isEmpty {
+                        Button(action: onBrowse) {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Go through your Shoebox")
+                                        .typeRole(.body, weight: .semibold)
+                                        .foregroundStyle(Theme.lidInk)
+                                    Text("One post at a time. Looking changes nothing.")
+                                        .typeRole(.meta)
+                                        .foregroundStyle(Theme.lidInk.opacity(0.8))
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(Theme.lidInk)
+                                    .accessibilityHidden(true)
+                            }
+                            .padding(14)
+                            .background(Theme.sunflower, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("box.goThrough")
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                    }
                     if shown.isEmpty {
                         Text(search.isEmpty ? "Nothing here yet." : "Nothing found.")
                             .foregroundStyle(Theme.quiet)
@@ -149,10 +186,6 @@ struct BoxView: View {
                             .background(Theme.ground)
                         }
                     }
-                    if tab != .done {
-                        Button("Go through your Shoebox", action: onBrowse)
-                            .foregroundStyle(Theme.ink)
-                    }
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
@@ -165,7 +198,7 @@ struct BoxView: View {
         .overlay(alignment: .bottomTrailing) {
             if let toast {
                 UndoPill(text: toast.text) {
-                    toast.undo()
+                    toast.undo?()
                     self.toast = nil
                 }
                 .padding(16)

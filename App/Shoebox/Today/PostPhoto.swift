@@ -76,6 +76,19 @@ struct PhotoGrade: Equatable {
     }
 }
 
+/// Vision's requests hold their thread until they finish. On Swift's own few shared threads, one per post going by, they
+/// could take every one of them, and then nothing else in the app that waits ever ran again (seen in the simulator, Dec
+/// 24, 2026). So they run on a queue of their own, one at a time. If Vision never answers, only a picture's framing waits.
+enum VisionQueue {
+    private static let queue = DispatchQueue(label: "shoebox.vision", qos: .utility)
+
+    static func run<T>(_ work: @escaping () -> T) async -> T {
+        await withCheckedContinuation { done in
+            queue.async { done.resume(returning: work()) }
+        }
+    }
+}
+
 /// Where the subject of a picture is: faces first, then whatever the eye goes to. Runs on the phone.
 enum FocusFinder {
     /// A point in the picture, 0 to 1 from the left and from the top.
@@ -125,7 +138,13 @@ enum PhotoCache {
     }
     private final class Point { let value: CGPoint; init(_ v: CGPoint) { value = v } }
 
-    private static let entries = NSCache<NSString, Entry>()
+    /// Decoded pictures are large: about ten stay, the rest are read again when they are needed.
+    private static let entries: NSCache<NSString, Entry> = {
+        let c = NSCache<NSString, Entry>()
+        c.totalCostLimit = 130_000_000
+        return c
+    }()
+    private static func cost(_ image: UIImage) -> Int { image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0 }
     private static let points = NSCache<NSString, Point>()
 
     private static func key(_ id: UUID, _ data: Data) -> NSString { "\(id.uuidString)-\(data.count)" as NSString }
@@ -135,7 +154,7 @@ enum PhotoCache {
         if let hit = entries.object(forKey: k) { return hit }
         guard let image = UIImage(data: data) else { return nil }
         let entry = Entry(image, PhotoGrade.make(from: image))
-        entries.setObject(entry, forKey: k)
+        entries.setObject(entry, forKey: k, cost: cost(image))
         return entry
     }
 
@@ -145,14 +164,37 @@ enum PhotoCache {
         return e.grade
     }
 
+    /// The next post's picture, decoded and framed before it is needed, so the post rises whole and stays still.
+    static func warm(id: UUID, data: Data) async {
+        if entries.object(forKey: key(id, data)) == nil {
+            await Task.detached(priority: .userInitiated) {
+                guard let image = UIImage(data: data) else { return }
+                let ready = image.preparingForDisplay() ?? image
+                entries.setObject(Entry(ready, PhotoGrade.make(from: ready)), forKey: key(id, data), cost: cost(ready))
+            }.value
+        }
+        _ = await focus(id: id, data: data)
+    }
+
+    /// The focus point, if it has been found already.
+    static func knownFocus(id: UUID, data: Data?) -> CGPoint? {
+        data.flatMap { points.object(forKey: key(id, $0))?.value }
+    }
+
     /// The focus point, found once off the main thread.
     static func focus(id: UUID, data: Data) async -> CGPoint? {
         let k = key(id, data)
         if let hit = points.object(forKey: k) { return hit.value }
-        guard let image = entry(id: id, data: data)?.image else { return nil }
-        let p = await Task.detached(priority: .utility) { FocusFinder.find(in: image) }.value
-        points.setObject(Point(p), forKey: k)
-        return p
+        guard let full = entry(id: id, data: data)?.image else { return nil }
+        // A small copy is enough to find the subject, and waiting work never holds the full picture.
+        let scale = min(1, 1024 / max(full.size.width, full.size.height, 1))
+        let image = await full.byPreparingThumbnail(ofSize: CGSize(width: full.size.width * scale, height: full.size.height * scale)) ?? full
+        return await VisionQueue.run {
+            if let hit = points.object(forKey: k) { return hit.value }
+            let p = FocusFinder.find(in: image)
+            points.setObject(Point(p), forKey: k)
+            return p
+        }
     }
 }
 
@@ -167,7 +209,9 @@ struct PostPhoto: View {
     var topClear: CGFloat = 110
     var bottomClear: CGFloat = 330
 
-    @State private var focus = CGPoint(x: 0.5, y: 0.42)
+    /// Set only when the focus point is found after the picture is already showing.
+    @State private var found: CGPoint?
+    private var focus: CGPoint { found ?? PhotoCache.knownFocus(id: id, data: data) ?? CGPoint(x: 0.5, y: 0.42) }
 
     var body: some View {
         let entry = data.flatMap { PhotoCache.entry(id: id, data: $0) }
@@ -202,8 +246,9 @@ struct PostPhoto: View {
                            startPoint: .top, endPoint: .bottom)
         }
         .task(id: "\(id.uuidString)-\(data?.count ?? 0)") {
-            guard let data, let p = await PhotoCache.focus(id: id, data: data) else { return }
-            withAnimation(.easeOut(duration: 0.35)) { focus = p }
+            found = PhotoCache.knownFocus(id: id, data: data)
+            guard found == nil, let data, let p = await PhotoCache.focus(id: id, data: data) else { return }
+            withAnimation(.easeOut(duration: 0.35)) { found = p }
         }
         .accessibilityHidden(true)
     }

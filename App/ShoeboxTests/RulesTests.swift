@@ -86,25 +86,34 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(rules.isOnToday(s, now: now))
     }
 
-    func testDatedSaveReturnsFiveDaysAndOneDayBefore() {
+    func testDatedSaveReturnsFiveDaysBeforeThenEveryDayThroughItsDay() {
         SkipLog.shared.clear()
         let event = date(2026, 11, 12)
-        XCTAssertEqual(actions.reminders(for: event), [
-            date(2026, 11, 7, 8), date(2026, 11, 11, 8),
-        ])
+        XCTAssertEqual(actions.reminders(for: event), (7...12).map { date(2026, 11, $0, 8) })
         let s = Save(title: "Picture day", status: .away, returnDate: date(2026, 11, 7, 8), eventDate: event)
         XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 6, 20)))
-        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 7, 9)))
-        actions.pass(s, now: date(2026, 11, 7, 9))
-        XCTAssertEqual(s.status, .away)
-        XCTAssertEqual(s.returnDate, date(2026, 11, 11, 8))
-        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 8, 7)))
-        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 11, 9)))
-        actions.pass(s, now: date(2026, 11, 11, 9))
-        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 12, 9)))
-        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 13, 9)))
+        // Later every day from 5 days before: back each next morning, the day itself included.
+        for day in 7...11 {
+            XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, day, 9)), "Nov \(day)")
+            XCTAssertEqual(actions.next(s, planner: LaterPlanner(calendar: cal), now: date(2026, 11, day, 9)), "Back tomorrow")
+            XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, day, 20)))
+        }
+        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 12, 9)))
+        XCTAssertEqual(actions.next(s, planner: LaterPlanner(calendar: cal), now: date(2026, 11, 12, 9)), "Moves to Done tomorrow")
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 12, 20)))
+        XCTAssertEqual(rules.mendMissedDays([s], now: date(2026, 11, 12, 20)), 0)
         XCTAssertEqual(rules.retirePast([s], now: date(2026, 11, 13, 9)), 1)
         XCTAssertEqual(s.status, .kept)
+    }
+
+    /// Later the day before, in a build that answered with the day after the event.
+    func testAPostSentPastItsOwnDayComesBackOnIt() {
+        let s = Save(title: "Picture day", status: .away, returnDate: date(2026, 11, 13, 8), eventDate: date(2026, 11, 12))
+        s.seenOn = date(2026, 11, 11, 9)
+        XCTAssertFalse(rules.isOnToday(s, now: date(2026, 11, 12, 9)))
+        XCTAssertEqual(rules.mendMissedDays([s], now: date(2026, 11, 12, 9)), 1)
+        XCTAssertTrue(rules.isOnToday(s, now: date(2026, 11, 12, 9)))
+        XCTAssertEqual(rules.mendMissedDays([s], now: date(2026, 11, 12, 9)), 0)
     }
 
     func testDatedSaveSeenOnArrivalWaitsForFiveDaysBefore() {

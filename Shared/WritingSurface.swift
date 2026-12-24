@@ -1,3 +1,4 @@
+import ShoeboxCore
 import SwiftUI
 import UIKit
 
@@ -222,6 +223,14 @@ enum ReturnChoice: Equatable {
         }
     }
 
+    /// The same, for a post that is about a day still to come: never past that day, so it can't be missed.
+    func start(now: Date, about event: Date?, calendar: Calendar = .current) -> Date? {
+        guard let start = start(now: now, calendar: calendar) else { return nil }
+        guard let event, calendar.startOfDay(for: event) >= calendar.startOfDay(for: now),
+              calendar.startOfDay(for: start) > calendar.startOfDay(for: event) else { return start }
+        return DatedReminders.reminders(for: event, calendar: calendar).last ?? start
+    }
+
     /// A start day you chose wins: the save waits in the Shoebox, out of Today, until that morning.
     func apply(to saves: [Save], now: Date, calendar: Calendar = .current) {
         guard let start = start(now: now, calendar: calendar), start > now else { return }
@@ -231,7 +240,7 @@ enum ReturnChoice: Equatable {
             s.seenOn = nil
             // A date read from the words that falls before the day you chose would retire the post
             // before it ever shows. The day you chose is the one that counts.
-            if let event = s.eventDate, event < start {
+            if let event = s.eventDate, calendar.startOfDay(for: event) < calendar.startOfDay(for: start) {
                 s.eventDate = nil
                 s.eventHasTime = false
                 s.otherDatesRaw = ""
@@ -240,17 +249,12 @@ enum ReturnChoice: Equatable {
     }
 }
 
-/// The line at the bottom right of the panel: when it comes back.
+/// When it comes back, on the writing screens and after Keep.
 enum ReturnLine {
+    /// Before Keep, in + New and the share sheet: where the post will go, and why (`ReturnWords`).
     static func text(_ choice: ReturnChoice, event: Date?, why: String, now: Date = Clock.now) -> String {
-        if let start = choice.start(now: now) { return back(start, now: now) }
-        let planner = LaterPlanner()
-        if let m = planner.match(words: why, now: now) { return back(m.date, now: now) }
-        if let event, let first = SaveActions().reminders(for: event).first(where: { $0 > now }) {
-            return back(first, now: now) + " · 5 days before"
-        }
-        // Nothing names a time: it is on Today the day it is kept (SPEC 3, rule 6; 1.0.1 item D).
-        return "On Today now"
+        let said = LaterPlanner().match(words: why, now: now)
+        return ReturnWords().fresh(chosen: choice.start(now: now), said: said?.date, because: said?.reason, event: event, now: now)
     }
 
     /// After Keep, for the share sheet's confirmation and Today's Undo: where the save actually went, from the save
