@@ -93,7 +93,7 @@ final class Journeys: XCTestCase {
         a.shot("after-undo-next")
         a.check("Undo brings the post back", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
-        // Done marks it finished. Pull down no longer does.
+        // Done marks it finished, from the button or a pull down into the box.
         a.tap("Done", a.app.buttons["today.done"].exists ? a.app.buttons["today.done"] : a.app.buttons["Done"])
         a.pause(0.5)
         a.shot("after-done")
@@ -102,6 +102,15 @@ final class Journeys: XCTestCase {
                 detail: "\(boxBefore ?? -1) then \(a.boxCount ?? -1)")
         if undo.exists { undo.tap(); a.pause(0.8) }
         a.check("Undo brings it back after Done", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
+
+        a.pullDown()
+        a.pause(0.6)
+        a.shot("after-pull-down")
+        a.check("a pull down marks it Done and shows Undo", undo.waitForExistence(timeout: 2), severity: 3)
+        a.check("the counter moved on after a pull down", a.counter != before, severity: 3,
+                detail: "\(before ?? "-") then \(a.counter ?? "-")")
+        if undo.exists { undo.tap(); a.pause(0.8) }
+        a.check("Undo brings it back after a pull down", a.counter == before, severity: 4, detail: "\(before ?? "-") then \(a.counter ?? "-")")
 
         // A short drag springs back and changes nothing.
         let p = a.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
