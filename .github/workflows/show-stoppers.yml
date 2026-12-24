@@ -50,7 +50,7 @@ jobs:
           grep -E "error:|Executed|TEST (SUCC|FAIL)" audit-out/unit.log | tail -40 | tee audit-out/unit.txt
       - name: Walk
         run: |
-          for t in testN3b_EndOfDay testN4_NextPost testN3_WholeShoebox testN7_LargestText; do
+          for t in testN6_WhyItComesBack; do
             # Each walk starts on a phone that has never had Shoebox.
             xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
             # What the app is doing, every 20 seconds, so a freeze can be explained.

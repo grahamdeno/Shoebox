@@ -92,6 +92,26 @@ final class WritingTests: XCTestCase {
         }
     }
 
+    /// Keep does what + New showed: the words' day counts before the post is placed, and beats the note's.
+    func testTheDayInTheWordsCountsBeforeThePostIsPlaced() throws {
+        let cal = Calendar.current
+        let tomorrow = cal.startOfDay(for: try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: now)))
+        let s = Save(title: "Call plumber tomorrow", note: "weekend", createdAt: now)
+        Capture.place(s, note: "weekend", now: now)
+        Capture.place(s, about: tomorrow, hasTime: false, fromWords: true, note: "weekend", now: now)
+        XCTAssertEqual(s.status, .today)
+        XCTAssertEqual(s.eventDate, tomorrow)
+
+        let note = "pay by November 20"
+        let both = Save(title: "Call plumber tomorrow", note: note, createdAt: now)
+        Capture.place(both, note: note, now: now)
+        let read = try XCTUnwrap(both.eventDate)
+        Capture.place(both, about: tomorrow, hasTime: false, fromWords: false, note: note, now: now)
+        XCTAssertEqual(both.eventDate, read)
+        Capture.place(both, about: tomorrow, hasTime: false, fromWords: true, note: note, now: now)
+        XCTAssertEqual(both.eventDate, tomorrow)
+    }
+
     func testChoosingTheEventsOwnDayKeepsItsDate() throws {
         let cal = Calendar.current
         let s = Save(title: "Dentist", createdAt: now)

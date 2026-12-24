@@ -70,6 +70,18 @@ enum Capture {
         s.returnDate = nil
     }
 
+    /// Keep with the day + New showed: the post is about that day, then it is placed. The day the post's own words name
+    /// (`fromWords`) replaces one read elsewhere, such as in the note; any other only fills a gap.
+    static func place(_ s: Save, about day: Date, hasTime: Bool, fromWords: Bool, note: String, now: Date) {
+        let sameDay = s.eventDate.map { Calendar.current.isDate($0, inSameDayAs: day) } ?? false
+        if s.eventDate == nil || (fromWords && (!sameDay || (hasTime && !s.eventHasTime))) {
+            s.eventDate = day
+            s.eventHasTime = hasTime
+            s.otherDates = s.otherDates.filter { !Calendar.current.isDate($0, inSameDayAs: day) }
+        }
+        place(s, note: note, now: now)
+    }
+
     private static func missesItsDay(_ s: Save, back: Date, now: Date) -> Bool {
         guard let event = s.eventDate else { return false }
         let day = Calendar.current.startOfDay(for: event)

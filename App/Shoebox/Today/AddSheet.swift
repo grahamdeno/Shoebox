@@ -146,11 +146,16 @@ struct AddSheet: View {
     /// The day the post itself is about, from its words, else a date written out in the note ("by Jan 5"). A weekday or
     /// "weekend" in the note is only when it comes back: as an event it would move to Done on its own the day after.
     private var parsed: ParsedDate? {
-        let now = Clock.now
-        if let p = DateParse.read(text, now: now) { return p }
-        let found = DateReader.read(text, created: now).map { ($0.event, $0.hasTime) }
-            ?? DateReader.writtenDate(inNote: why, created: now).map { ($0.event, $0.hasTime) }
-        return found.map { ParsedDate(date: $0.0, hasTime: $0.1, phrase: "", label: DateParse.previewLabel($0.0, now: now)) }
+        wordsDate ?? DateReader.writtenDate(inNote: why, created: Clock.now).map { parsedDate($0.event, $0.hasTime) }
+    }
+
+    private var wordsDate: ParsedDate? {
+        DateParse.read(text, now: Clock.now)
+            ?? DateReader.read(text, created: Clock.now).map { parsedDate($0.event, $0.hasTime) }
+    }
+
+    private func parsedDate(_ day: Date, _ hasTime: Bool) -> ParsedDate {
+        ParsedDate(date: day, hasTime: hasTime, phrase: "", label: DateParse.previewLabel(day, now: Clock.now))
     }
 
     private var preview: String? {
@@ -255,9 +260,10 @@ struct AddSheet: View {
             for s in saves where s.kind == .note || s.kind == .quote { s.origin = "a note" }
         }
         if let parsed, choice == .auto {
-            for s in saves where s.eventDate == nil {
-                s.eventDate = parsed.date
-                s.eventHasTime = parsed.hasTime
+            // Several links share the words, so there the day only fills a gap.
+            let fromWords = saves.count == 1 && pickedFile == nil && wordsDate != nil
+            for s in saves {
+                Capture.place(s, about: parsed.date, hasTime: parsed.hasTime, fromWords: fromWords, note: note, now: now)
             }
         }
         choice.apply(to: saves, now: now)
