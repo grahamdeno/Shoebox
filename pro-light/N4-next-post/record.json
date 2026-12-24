@@ -1,0 +1,45 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N4-next-post",
+  "seconds" : 90,
+  "steps" : [
+    {
+      "dt" : 74.799999999999997,
+      "file" : "01-before.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "before",
+      "note" : "",
+      "t" : 74.799999999999997
+    },
+    {
+      "dt" : 11.07,
+      "file" : "02-after.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "after",
+      "note" : "",
+      "t" : 85.900000000000006
+    },
+    {
+      "dt" : 3.5800000000000001,
+      "file" : "03-after-pull-down.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "after-pull-down",
+      "note" : "",
+      "t" : 89.400000000000006
+    },
+    {
+      "detail" : "4 of 10 then 4 of 10",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "pull down does something in this build",
+      "ok" : false,
+      "severity" : 3
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN2_SampleNewsletter"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-24 09:04:12.256712+0000 ShoeboxUITests-Runner[35305:97585] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 09:04:16.945.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 09:04:16.946.
+Test Suite 'ShowStoppers' started at 2026-12-24 09:04:16.946.
+Test Case '-[ShoeboxUITests.ShowStoppers testN2_SampleNewsletter]' started.
+    t =     0.00s Start Test at 2026-12-24 09:04:16.950
+    t =     0.12s Set Up
+    t =     0.16s Terminate com.grahamdeno.shoebox:0
+    t =     0.16s Open com.grahamdeno.shoebox
+    t =     0.16s     Launch com.grahamdeno.shoebox
+    t =     7.04s         Setting up automation session
+    t =     9.49s         Wait for com.grahamdeno.shoebox to idle
+    t =    13.94s Waiting 4.0s for "Try a sample newsletter free" Button to exist
+    t =    15.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Try a sample newsletter free" Button`
+    t =    15.02s         Checking existence of `"Try a sample newsletter free" Button`
+    t =    15.17s Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    15.22s Find: Descendants matching type Button
+    t =    15.22s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    15.30s Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    15.33s Find: Descendants matching type Button
+    t =    15.33s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    15.33s Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    15.37s Find: Descendants matching type Button
+    t =    15.37s Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    15.45s Find the "Try a sample newsletter free" Button
+    t =    15.53s Tap "Try a sample newsletter free" Button
+    t =    15.53s     Wait for com.grahamdeno.shoebox to idle
+    t =    15.53s     Find the "Try a sample newsletter free" Button
+    t =    15.57s     Check for interrupting elements affecting "Try a sample newsletter free" Button
+    t =    15.59s         Wait for com.apple.springboard to idle
+    t =    15.74s     Found 1 interrupting element:
+    t =    15.74s         Find the "Sign in to Apple Account" Alert
+    t =    15.81s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    15.81s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    15.81s         Find the "Sign in to Apple Account" Alert
+    t =    15.87s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    15.96s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    16.03s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    16.04s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    16.04s             Wait for com.apple.springboard to idle
+    t =    16.04s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    16.12s             Check for interrupting elements affecting "Cancel" Button
+    t =    16.19s             Synthesize event
+    t =    16.50s             Wait for com.apple.springboard to idle
+    t =    16.91s         Waiting 1.0s for Alert to not exist
+    t =    17.91s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    17.92s                 Checking existence of `Alert`
+    t =    17.99s             Checking existence of `Alert`
+    t =    18.06s         Verifying handling...
+    t =    18.06s             Wait for com.apple.springboard to idle
+    t =    18.15s Confirmed successful handling of interrupting element
+    t =    18.15s     Find the "Sign in to Apple Account" Alert
+    t =    18.24s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    18.24s         Find the "Sign in to Apple Account" Alert
+    t =    18.32s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    18.41s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    18.49s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    18.49s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    18.49s             Wait for com.apple.springboard to idle
+    t =    18.49s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    18.57s             Check for interrupting elements affecting "Cancel" Button
+    t =    18.66s             Synthesize event
+    t =    18.97s             Wait for com.apple.springboard to idle
+    t =    19.37s         Waiting 1.0s for Alert to not exist
+    t =    20.38s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    20.38s                 Checking existence of `Alert`
+    t =    20.46s             Checking existence of `Alert`
+    t =    20.53s         Verifying handling...
+    t =    20.53s             Wait for com.apple.springboard to idle
+    t =    20.64s Confirmed successful handling of interrupting element
+    t =    20.64s     Find the "Sign in to Apple Account" Alert
+    t =    20.73s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    20.73s         Find the "Sign in to Apple Account" Alert
+    t =    20.81s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    20.88s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    20.96s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    20.96s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    20.96s             Wait for com.apple.springboard to idle
+    t =    20.97s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    21.05s             Check for interrupting elements affecting "Cancel" Button
+    t =    21.16s             Synthesize event
+    t =    21.45s             Wait for com.apple.springboard to idle
+    t =    21.85s         Waiting 1.0s for Alert to not exist
+    t =    22.86s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    22.86s                 Checking existence of `Alert`
+    t =    22.94s             Checking existence of `Alert`
+    t =    23.00s         Verifying handling...
+    t =    23.01s             Wait for com.apple.springboard to idle
+    t =    23.09s Confirmed successful handling of interrupting element
+    t =    23.09s     Find the "Sign in to Apple Account" Alert
+    t =    23.17s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    23.17s         Find the "Sign in to Apple Account" Alert
+    t =    23.24s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    23.33s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    23.42s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    23.42s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    23.42s             Wait for com.apple.springboard to idle
+    t =    23.42s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    23.52s             Check for interrupting elements affecting "Cancel" Button
+    t =    23.60s             Synthesize event
+    t =    23.91s             Wait for com.apple.springboard to idle
+    t =    24.31s         Waiting 1.0s for Alert to not exist
+    t =    25.32s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    25.32s                 Checking existence of `Alert`
+    t =    25.40s             Checking existence of `Alert`
+    t =    25.48s         Verifying handling...
+    t =    25.49s             Wait for com.apple.springboard to idle
+    t =    25.57s Confirmed successful handling of interrupting element
+    t =    25.57s     Find the "Sign in to Apple Account" Alert
+    t =    25.65s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    25.65s         Find the "Sign in to Apple Account" Alert
+    t =    25.73s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    25.81s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    25.89s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    25.89s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    25.89s             Wait for com.apple.springboard to idle
+    t =    25.90s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    26.01s             Check for interrupting elements affecting "Cancel" Button
+    t =    26.12s             Synthesize event
+    t =    26.44s             Wait for com.apple.springboard to idle
+    t =    27.20s         Waiting 1.0s for Alert to not exist
+    t =    28.21s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    28.21s                 Checking existence of `Alert`
+    t =    28.31s             Checking existence of `Alert`
+    t =    28.38s         Verifying handling...
+    t =    28.39s             Wait for com.apple.springboard to idle
+    t =    28.49s Confirmed successful handling of interrupting element
+    t =    28.49s     Find the "Sign in to Apple Account" Alert
+    t =    28.57s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    28.57s         Find the "Sign in to Apple Account" Alert
+    t =    28.64s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    28.72s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    28.83s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    28.83s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    28.83s             Wait for com.apple.springboard to idle
+    t =    28.84s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    28.94s             Check for interrupting elements affecting "Cancel" Button
+    t =    29.05s             Synthesize event
+    t =    29.35s             Wait for com.apple.springboard to idle
+    t =    29.94s         Waiting 1.0s for Alert to not exist
+    t =    30.95s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    30.95s                 Checking existence of `Alert`
+    t =    31.05s             Checking existence of `Alert`
+    t =    31.13s         Verifying handling...
+    t =    31.15s             Wait for com.apple.springboard to idle
+    t =    31.25s Confirmed successful handling of interrupting element
+    t =    31.25s     Find the "Sign in to Apple Account" Alert
+    t =    31.34s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    31.35s         Find the "Sign in to Apple Account" Alert
+    t =    31.43s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    31.51s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    31.59s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    31.59s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    31.59s             Wait for com.apple.springboard to idle
+    t =    31.60s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    31.67s             Check for interrupting elements affecting "Cancel" Button
+    t =    31.76s             Synthesize event
+    t =    32.06s             Wait for com.apple.springboard to idle
+    t =    32.45s         Waiting 1.0s for Alert to not exist
+    t =    33.46s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    33.46s                 Checking existence of `Alert`
+    t =    33.54s             Checking existence of `Alert`
+    t =    33.61s         Verifying handling...
+    t =    33.61s             Wait for com.apple.springboard to idle
+    t =    33.69s Confirmed successful handling of interrupting element
+    t =    33.69s     Find the "Sign in to Apple Account" Alert
+    t =    33.75s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    33.75s         Find the "Sign in to Apple Account" Alert
+    t =    33.82s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    33.91s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    33.98s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    33.98s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    33.98s             Wait for com.apple.springboard to idle
+    t =    33.98s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    34.07s             Check for interrupting elements affecting "Cancel" Button
+    t =    34.15s             Synthesize event
+    t =    34.85s             Wait for com.apple.springboard to idle
+    t =    35.13s         Waiting 1.0s for Alert to not exist
+    t =    36.13s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    36.14s                 Checking existence of `Alert`
+    t =    36.21s             Checking existence of `Alert`
+    t =    36.29s         Verifying handling...
+    t =    36.29s             Wait for com.apple.springboard to idle
+    t =    36.41s Confirmed successful handling of interrupting element
+    t =    36.41s     Find the "Sign in to Apple Account" Alert
+    t =    36.48s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    36.48s         Find the "Sign in to Apple Account" Alert
+    t =    36.55s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    36.63s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    36.72s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    36.72s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    36.72s             Wait for com.apple.springboard to idle
+    t =    36.73s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    36.80s             Check for interrupting elements affecting "Cancel" Button
+    t =    36.91s             Synthesize event
+    t =    37.21s             Wait for com.apple.springboard to idle
+    t =    37.70s         Waiting 1.0s for Alert to not exist
+    t =    38.70s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    38.70s                 Checking existence of `Alert`
+    t =    38.81s             Checking existence of `Alert`
+    t =    38.90s         Verifying handling...
+    t =    38.90s             Wait for com.apple.springboard to idle
+    t =    39.00s Confirmed successful handling of interrupting element
+    t =    39.00s     Find the "Sign in to Apple Account" Alert
+    t =    39.11s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    39.11s         Find the "Sign in to Apple Account" Alert
+    t =    39.17s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    39.27s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    39.34s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    39.34s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    39.34s             Wait for com.apple.springboard to idle
+    t =    39.34s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    39.42s             Check for interrupting elements affecting "Cancel" Button
+    t =    39.51s             Synthesize event
+    t =    39.83s             Wait for com.apple.springboard to idle
+    t =    40.53s         Waiting 1.0s for Alert to not exist
+    t =    41.54s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    41.54s                 Checking existence of `Alert`
+    t =    41.60s             Checking existence of `Alert`
+    t =    41.68s         Verifying handling...
+    t =    41.68s             Wait for com.apple.springboard to idle
+    t =    41.76s Confirmed successful handling of interrupting element
+    t =    41.76s Did not handle the interruption, but will attempt to continue…
+    t =    41.77s     Synthesize event
+    t =    42.12s     Wait for com.grahamdeno.shoebox to idle
+    t =    43.13s Waiting 4.0s for "Go to Today" Button to exist
+    t =    44.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    44.14s         Checking existence of `"Go to Today" Button`
+    t =    44.23s         Capturing element debug description
+    t =    45.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    45.15s         Checking existence of `"Go to Today" Button`
+    t =    45.20s         Capturing element debug description
+    t =    46.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    46.20s         Checking existence of `"Go to Today" Button`
+    t =    46.24s         Capturing element debug description
+    t =    47.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    47.14s         Checking existence of `"Go to Today" Button`
+    t =    47.18s         Capturing element debug description
+    t =    47.18s     Checking existence of `"Go to Today" Button`
+    t =    47.22s Collecting debug information to assist test failure triage
+    t =    47.22s     Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    47.27s Requesting snapshot of accessibility hierarchy for app with pid 35518
+    t =    47.31s Find: Descendants matching type Button
+    t =    47.31s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    49.67s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    49.74s Press Target Application 'com.grahamdeno.shoebox'[0.40, 0.60] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.40, 0.25] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    49.74s     Wait for com.grahamdeno.shoebox to idle
+    t =    49.75s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    49.77s     Check for interrupting elements affecting "Shoebox" Application
+    t =    49.78s         Wait for com.apple.springboard to idle
+    t =    49.93s     Found 1 interrupting element:
+    t =    49.93s         Find the "Sign in to Apple Account" Alert
+    t =    50.00s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    50.00s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    50.00s         Find the "Sign in to Apple Account" Alert
+    t =    50.08s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    50.17s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    50.27s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    50.27s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    50.28s             Wait for com.apple.springboard to idle
+    t =    50.28s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    50.38s             Check for interrupting elements affecting "Cancel" Button
+    t =    50.49s             Synthesize event
+    t =    50.84s             Wait for com.apple.springboard to idle
+    t =    51.27s         Waiting 1.0s for Alert to not exist
+    t =    52.27s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    52.28s                 Checking existence of `Alert`
+    t =    52.37s             Checking existence of `Alert`
+    t =    52.43s         Verifying handling...
+    t =    52.44s             Wait for com.apple.springboard to idle
+    t =    52.53s Confirmed successful handling of interrupting element
+    t =    52.53s     Find the "Sign in to Apple Account" Alert
+    t =    52.62s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    52.62s         Find the "Sign in to Apple Account" Alert
+    t =    52.69s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    52.78s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    52.86s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    52.86s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    52.86s             Wait for com.apple.springboard to idle
+    t =    52.86s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    52.96s             Check for interrupting elements affecting "Cancel" Button
+    t =    53.08s             Synthesize event
+    t =    53.39s             Wait for com.apple.springboard to idle
+    t =    54.08s         Waiting 1.0s for Alert to not exist
+    t =    55.08s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    55.08s                 Checking existence of `Alert`
+    t =    55.15s             Checking existence of `Alert`
+    t =    55.22s         Verifying handling...
+    t =    55.22s             Wait for com.apple.springboard to idle
+    t =    55.31s Confirmed successful handling of interrupting element
+    t =    55.31s     Find the "Sign in to Apple Account" Alert
+    t =    55.38s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    55.38s         Find the "Sign in to Apple Account" Alert
+    t =    55.51s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    55.60s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    55.69s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    55.69s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    55.69s             Wait for com.apple.springboard to idle
+    t =    55.70s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    55.80s             Check for interrupting elements affecting "Cancel" Button
+    t =    55.88s             Synthesize event
+    t =    56.19s             Wait for com.apple.springboard to idle
+    t =    56.56s         Waiting 1.0s for Alert to not exist
+    t =    57.57s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    57.57s                 Checking existence of `Alert`
+    t =    57.64s             Checking existence of `Alert`
+    t =    57.73s         Verifying handling...
+    t =    57.74s             Wait for com.apple.springboard to idle
+    t =    57.87s Confirmed successful handling of interrupting element
+    t =    57.87s     Find the "Sign in to Apple Account" Alert
+    t =    57.93s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    57.93s         Find the "Sign in to Apple Account" Alert
+    t =    57.99s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    58.07s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    58.14s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    58.14s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    58.14s             Wait for com.apple.springboard to idle
+    t =    58.15s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    58.22s             Check for interrupting elements affecting "Cancel" Button
+    t =    58.30s             Synthesize event
+    t =    58.61s             Wait for com.apple.springboard to idle
+    t =    59.02s         Waiting 1.0s for Alert to not exist
+    t =    60.02s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    60.02s                 Checking existence of `Alert`
+    t =    60.12s             Checking existence of `Alert`
+    t =    60.18s         Verifying handling...
+    t =    60.19s             Wait for com.apple.springboard to idle
+    t =    60.27s Confirmed successful handling of interrupting element
+    t =    60.28s     Find the "Sign in to Apple Account" Alert
+    t =    60.37s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    60.37s         Find the "Sign in to Apple Account" Alert
+    t =    60.44s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    60.54s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    60.65s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    60.65s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    60.65s             Wait for com.apple.springboard to idle
+    t =    60.66s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    60.74s             Check for interrupting elements affecting "Cancel" Button
+    t =    60.82s             Synthesize event
+    t =    61.12s             Wait for com.apple.springboard to idle
+    t =    61.52s         Waiting 1.0s for Alert to not exist
+    t =    62.52s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    62.52s                 Checking existence of `Alert`
+    t =    62.59s             Checking existence of `Alert`
+    t =    62.65s         Verifying handling...
+    t =    62.65s             Wait for com.apple.springboard to idle
+    t =    62.75s Confirmed successful handling of interrupting element
+    t =    62.75s     Find the "Sign in to Apple Account" Alert
+    t =    62.81s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    62.81s         Find the "Sign in to Apple Account" Alert
+    t =    62.87s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    62.93s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    63.00s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    63.00s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    63.00s             Wait for com.apple.springboard to idle
+    t =    63.01s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    63.08s             Check for interrupting elements affecting "Cancel" Button
+    t =    63.16s             Synthesize event
+    t =    63.45s             Wait for com.apple.springboard to idle
+    t =    63.82s         Waiting 1.0s for Alert to not exist
+    t =    64.82s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    64.82s                 Checking existence of `Alert`
+    t =    64.89s             Checking existence of `Alert`
+    t =    64.94s         Verifying handling...
+    t =    64.95s             Wait for com.apple.springboard to idle
+    t =    65.04s Confirmed successful handling of interrupting element
+    t =    65.04s     Find the "Sign in to Apple Account" Alert
+    t =    65.11s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    65.11s         Find the "Sign in to Apple Account" Alert
+    t =    65.18s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    65.25s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    65.32s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    65.32s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    65.32s             Wait for com.apple.springboard to idle
+    t =    65.32s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    65.42s             Check for interrupting elements affecting "Cancel" Button
+    t =    65.52s             Synthesize event
+    t =    65.82s             Wait for com.apple.springboard to idle
+    t =    66.23s         Waiting 1.0s for Alert to not exist
+    t =    67.23s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    67.23s                 Checking existence of `Alert`
+    t =    67.30s             Checking existence of `Alert`
+    t =    67.37s         Verifying handling...
+    t =    67.38s             Wait for com.apple.springboard to idle
+    t =    67.46s Confirmed successful handling of interrupting element
+    t =    67.46s     Find the "Sign in to Apple Account" Alert
+    t =    67.52s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    67.53s         Find the "Sign in to Apple Account" Alert
+    t =    67.59s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    67.66s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    67.74s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    67.74s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    67.74s             Wait for com.apple.springboard to idle
+    t =    67.74s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    67.81s             Check for interrupting elements affecting "Cancel" Button
+    t =    67.89s             Synthesize event
+    t =    68.19s             Wait for com.apple.springboard to idle
+    t =    68.58s         Waiting 1.0s for Alert to not exist
+    t =    69.58s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    69.59s                 Checking existence of `Alert`
+    t =    69.66s             Checking existence of `Alert`
+    t =    69.72s         Verifying handling...
+    t =    69.73s             Wait for com.apple.springboard to idle
+    t =    69.80s Confirmed successful handling of interrupting element
+    t =    69.80s     Find the "Sign in to Apple Account" Alert
+    t =    69.86s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    69.86s         Find the "Sign in to Apple Account" Alert
+    t =    69.94s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    70.02s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    70.08s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    70.08s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    70.08s             Wait for com.apple.springboard to idle
+    t =    70.08s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    70.17s             Check for interrupting elements affecting "Cancel" Button
+    t =    70.24s             Synthesize event
+    t =    70.54s             Wait for com.apple.springboard to idle
+    t =    70.91s         Waiting 1.0s for Alert to not exist
+    t =    71.91s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    71.91s                 Checking existence of `Alert`
+    t =    71.98s             Checking existence of `Alert`
+    t =    72.05s         Verifying handling...
+    t =    72.05s             Wait for com.apple.springboard to idle
+    t =    72.14s Confirmed successful handling of interrupting element
+    t =    72.14s     Find the "Sign in to Apple Account" Alert
+    t =    72.20s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    72.20s         Find the "Sign in to Apple Account" Alert
+    t =    72.27s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    72.36s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    72.44s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    72.44s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    72.44s             Wait for com.apple.springboard to idle
+    t =    72.45s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    72.56s             Check for interrupting elements affecting "Cancel" Button
+    t =    72.66s             Synthesize event
+    t =    72.96s             Wait for com.apple.springboard to idle
+    t =    73.36s         Waiting 1.0s for Alert to not exist
+    t =    74.37s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    74.37s                 Checking existence of `Alert`
+    t =    74.44s             Checking existence of `Alert`
+    t =    74.51s         Verifying handling...
+    t =    74.51s             Wait for com.apple.springboard to idle
+    t =    74.61s Confirmed successful handling of interrupting element
+    t =    74.61s Did not handle the interruption, but will attempt to continue…
+    t =    74.61s     Synthesize event
+    t =    74.61s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    74.67s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    74.71s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    74.75s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    74.78s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    75.49s     Wait for com.grahamdeno.shoebox to idle
+    t =    76.96s Checking existence of `Button (First Match)`
+    t =    77.22s Checking existence of `Button (First Match)`
+    t =    77.66s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    77.71s Checking existence of `"today.later" Button`
+    t =    83.49s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    83.57s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN2_SampleNewsletter]' passed (84.049 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 09:05:40.998.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.049 (84.052) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 09:05:40.999.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.049 (84.053) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 09:05:40.999.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.049 (84.054) seconds
+2026-12-24 09:05:43.339 xcodebuild[33637:93582] [MT] IDETestOperationsObserverDebug: 99.783 elapsed -- Testing started completed.
+2026-12-24 09:05:43.340 xcodebuild[33637:93582] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 09:05:43.340 xcodebuild[33637:93582] [MT] IDETestOperationsObserverDebug: 99.783 sec, +99.783 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_09-03-52-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

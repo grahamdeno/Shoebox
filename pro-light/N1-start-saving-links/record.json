@@ -1,0 +1,245 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N1-start-saving-links",
+  "seconds" : 104,
+  "steps" : [
+    {
+      "dt" : 17.879999999999999,
+      "file" : "01-welcome.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "welcome",
+      "note" : "",
+      "t" : 17.899999999999999
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "welcome",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x105567020, {{24.0, 829.3}, {354.0, 54.0}}, label: 'Start saving links'\nElement subtree:\n →Button, 0x105567020, {{24.0, 829.3}, {354.0, 54.0}}, label: 'Start saving links'\nPath to",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Start saving links",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 33.969999999999999,
+      "file" : "02-you-are-in.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "you-are-in",
+      "note" : "",
+      "t" : 51.899999999999999
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "you-are-in",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.shoebox'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Go to Today\" IN identifiers'\nNo matches found for El",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Go to Today",
+      "ok" : false,
+      "severity" : 3
+    },
+    {
+      "dt" : 6.7000000000000002,
+      "file" : "03-first-today.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "first-today",
+      "note" : "",
+      "t" : 58.600000000000001
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 3,
+      "name" : "first-today",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.shoebox'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Done\" IN identifiers'\n      ↪︎Find: First Match\nNo ma",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Done on the welcome post",
+      "ok" : false,
+      "severity" : 3
+    },
+    {
+      "dt" : 11.19,
+      "file" : "04-nothing-kept.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "nothing-kept",
+      "note" : "",
+      "t" : 69.700000000000003
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 4,
+      "name" : "nothing-kept",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10556db50, {{24.0, 757.3}, {354.0, 54.0}}, label: 'Try a sample newsletter free'\nElement subtree:\n →Button, 0x10556db50, {{24.0, 757.3}, {354.0, 54.0}}, label: 'Try a sample news",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Try a sample newsletter free",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 30.120000000000001,
+      "file" : "05-sample-opens-plus.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "sample-opens-plus",
+      "note" : "",
+      "t" : 99.900000000000006
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 5,
+      "name" : "sample-opens-plus",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.shoebox'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate 'label BEGINSWITH \"Add Shoebox to Contacts\"'\n      ↪︎Fi",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Add Shoebox to Contacts, with no address",
+      "ok" : false,
+      "severity" : 3
+    }
+  ]
+}

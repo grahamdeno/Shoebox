@@ -1,0 +1,91 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN3b_EndOfDay"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-24 09:02:57.199243+0000 ShoeboxUITests-Runner[32539:90265] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 09:03:03.580.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 09:03:03.581.
+Test Suite 'ShowStoppers' started at 2026-12-24 09:03:03.582.
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' started.
+    t =     0.01s Start Test at 2026-12-24 09:03:03.597
+    t =     0.15s Set Up
+    t =     0.18s Terminate com.grahamdeno.shoebox:0
+    t =     0.18s Open com.grahamdeno.shoebox
+    t =     0.18s     Launch com.grahamdeno.shoebox
+    t =     8.83s         Setting up automation session
+    t =    12.51s         Wait for com.grahamdeno.shoebox to idle
+    t =    17.79s Checking existence of `Button (First Match)`
+    t =    18.21s Tap Button (First Match)
+    t =    18.21s     Wait for com.grahamdeno.shoebox to idle
+    t =    18.21s     Find the Button (First Match)
+    t =    18.25s     Check for interrupting elements affecting "today.comingUp" Button
+    t =    18.29s         Wait for com.apple.springboard to idle
+    t =    18.40s     Found 1 interrupting element:
+    t =    18.40s         Find the "Sign in to Apple Account" Alert
+    t =    18.45s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    18.45s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    18.46s         Find the "Sign in to Apple Account" Alert
+    t =    18.50s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    18.55s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    18.60s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    18.60s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    18.60s             Wait for com.apple.springboard to idle
+    t =    18.60s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    18.66s             Check for interrupting elements affecting "Cancel" Button
+    t =    18.73s             Synthesize event
+    t =    19.04s             Wait for com.apple.springboard to idle
+    t =    19.43s         Waiting 1.0s for Alert to not exist
+    t =    20.43s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    20.43s                 Checking existence of `Alert`
+    t =    20.47s             Checking existence of `Alert`
+    t =    20.51s         Verifying handling...
+    t =    20.74s Confirmed successful handling of interrupting element
+    t =    20.75s     Synthesize event
+    t =    21.07s     Wait for com.grahamdeno.shoebox to idle
+    t =    22.26s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    22.43s Waiting 4.0s for "Go through your Shoebox" Button to exist
+    t =    23.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    23.46s         Checking existence of `"Go through your Shoebox" Button`
+    t =    23.55s         Capturing element debug description
+    t =    24.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    24.50s         Checking existence of `"Go through your Shoebox" Button`
+    t =    24.57s         Capturing element debug description
+    t =    25.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    25.50s         Checking existence of `"Go through your Shoebox" Button`
+    t =    25.86s         Capturing element debug description
+    t =    26.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    26.44s         Checking existence of `"Go through your Shoebox" Button`
+    t =    26.51s         Capturing element debug description
+    t =    26.51s     Checking existence of `"Go through your Shoebox" Button`
+    t =    26.59s Collecting debug information to assist test failure triage
+    t =    26.60s     Requesting snapshot of accessibility hierarchy for app with pid 32693
+    t =    26.76s Requesting snapshot of accessibility hierarchy for app with pid 32693
+    t =    26.84s Find: Descendants matching type Button
+    t =    26.84s Find: Elements matching predicate '"Go through your Shoebox" IN identifiers'
+    t =    26.86s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' passed (27.186 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 09:03:30.783.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.186 (27.201) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 09:03:30.783.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.186 (27.202) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 09:03:30.784.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.186 (27.203) seconds
+2026-12-24 09:03:32.572 xcodebuild[30998:86592] [MT] IDETestOperationsObserverDebug: 46.741 elapsed -- Testing started completed.
+2026-12-24 09:03:32.572 xcodebuild[30998:86592] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 09:03:32.572 xcodebuild[30998:86592] [MT] IDETestOperationsObserverDebug: 46.741 sec, +46.741 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_09-02-35-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
