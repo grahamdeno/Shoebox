@@ -103,4 +103,15 @@ final class AuditFindingsTests: XCTestCase {
         XCTAssertNil(plain.returnsLine(now: now))
         SkipLog.shared.clear()
     }
+
+    // Finding a photo's subject held every shared thread at once, and the rest of the app stopped (Dec 24, 2026).
+    func testStalledPhotoWorkNeverStopsTheRestOfTheApp() async {
+        let gate = DispatchSemaphore(value: 0)
+        let stalled = (0..<32).map { _ in Task.detached { await VisionQueue.run { gate.wait() } } }
+        let other = expectation(description: "other work still runs")
+        Task.detached { try? await Task.sleep(for: .milliseconds(100)); other.fulfill() }
+        await fulfillment(of: [other], timeout: 5)
+        for _ in stalled { gate.signal() }
+        for t in stalled { await t.value }
+    }
 }

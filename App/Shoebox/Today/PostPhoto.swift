@@ -76,6 +76,19 @@ struct PhotoGrade: Equatable {
     }
 }
 
+/// Vision's requests hold their thread until they finish. On Swift's own few shared threads, one per post going by, they
+/// could take every one of them, and then nothing else in the app that waits ever ran again (seen in the simulator, Dec
+/// 24, 2026). So they run on a queue of their own, one at a time. If Vision never answers, only a picture's framing waits.
+enum VisionQueue {
+    private static let queue = DispatchQueue(label: "shoebox.vision", qos: .utility)
+
+    static func run<T>(_ work: @escaping () -> T) async -> T {
+        await withCheckedContinuation { done in
+            queue.async { done.resume(returning: work()) }
+        }
+    }
+}
+
 /// Where the subject of a picture is: faces first, then whatever the eye goes to. Runs on the phone.
 enum FocusFinder {
     /// A point in the picture, 0 to 1 from the left and from the top.
@@ -167,9 +180,12 @@ enum PhotoCache {
         let k = key(id, data)
         if let hit = points.object(forKey: k) { return hit.value }
         guard let image = entry(id: id, data: data)?.image else { return nil }
-        let p = await Task.detached(priority: .utility) { FocusFinder.find(in: image) }.value
-        points.setObject(Point(p), forKey: k)
-        return p
+        return await VisionQueue.run {
+            if let hit = points.object(forKey: k) { return hit.value }
+            let p = FocusFinder.find(in: image)
+            points.setObject(Point(p), forKey: k)
+            return p
+        }
     }
 }
 
