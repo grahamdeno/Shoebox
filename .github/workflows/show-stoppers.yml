@@ -11,8 +11,18 @@ permissions:
 jobs:
   walk:
     if: contains(github.event.head_commit.message, '[walk]')
-    runs-on: macos-26
-    timeout-minutes: 40
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: first-run
+            tests: testN1_StartSavingLinks testN2_SampleNewsletter testN6_WhyItComesBack
+          - group: shoebox
+            tests: testN3_WholeShoebox testN3b_EndOfDay
+          - group: moves
+            tests: testN4_NextPost testN5_LaterTheDayBefore
     env:
       XCODE_APP: /Applications/Xcode_26.6.app
       TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/audit-out
@@ -36,7 +46,7 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
       - name: Walk
         run: |
-          for t in testN1_StartSavingLinks testN2_SampleNewsletter testN3_WholeShoebox testN3b_EndOfDay testN4_NextPost testN5_LaterTheDayBefore testN6_WhyItComesBack; do
+          for t in ${{ matrix.tests }}; do
             # Each walk starts on a phone that has never had Shoebox.
             xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
             xcrun simctl io "$SIM" recordVideo --codec h264 --force "audit-out/$t.mp4" & REC=$!
@@ -49,6 +59,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: show-stoppers
+          name: show-stoppers-${{ matrix.group }}
           path: audit-out
           retention-days: 14
