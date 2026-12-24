@@ -1,0 +1,97 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN2_SampleNewsletter"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 06:13:14.653380+0000 ShoeboxUITests-Runner[53783:144736] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 06:13:24.706.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 06:13:24.717.
+Test Suite 'ShowStoppers' started at 2026-12-24 06:13:24.723.
+Test Case '-[ShoeboxUITests.ShowStoppers testN2_SampleNewsletter]' started.
+    t =     0.01s Start Test at 2026-12-24 06:13:24.732
+    t =     0.05s Set Up
+    t =     0.14s Terminate com.grahamdeno.shoebox:0
+    t =     0.17s Open com.grahamdeno.shoebox
+    t =     0.18s     Launch com.grahamdeno.shoebox
+2026-12-24 06:13:25.119 xcodebuild[52554:141633] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 06:13:25.120 xcodebuild[52554:141633] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.75s         Setting up automation session
+    t =    30.70s         Wait for com.grahamdeno.shoebox to idle
+    t =    41.77s Waiting 4.0s for "Try a sample newsletter free" Button to exist
+    t =    42.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Try a sample newsletter free" Button`
+    t =    42.79s         Checking existence of `"Try a sample newsletter free" Button`
+    t =    43.17s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    43.31s Find: Descendants matching type Button
+    t =    43.31s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    43.53s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    43.65s Find: Descendants matching type Button
+    t =    43.65s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    43.65s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    43.77s Find: Descendants matching type Button
+    t =    43.77s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    43.97s Find the "Try a sample newsletter free" Button
+    t =    44.22s Tap "Try a sample newsletter free" Button
+    t =    44.22s     Wait for com.grahamdeno.shoebox to idle
+    t =    44.24s     Find the "Try a sample newsletter free" Button
+    t =    44.34s     Check for interrupting elements affecting "Try a sample newsletter free" Button
+    t =    44.45s     Synthesize event
+    t =    44.81s     Wait for com.grahamdeno.shoebox to idle
+    t =    46.10s Waiting 4.0s for "Go to Today" Button to exist
+    t =    47.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    47.11s         Checking existence of `"Go to Today" Button`
+    t =    47.15s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    47.19s Find: Descendants matching type Button
+    t =    47.19s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    47.43s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    47.50s Find: Descendants matching type Button
+    t =    47.50s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    47.51s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    47.55s Find: Descendants matching type Button
+    t =    47.55s Requesting snapshot of accessibility hierarchy for app with pid 54391
+    t =    47.72s Find the "Go to Today" Button
+    t =    47.92s Tap "Go to Today" Button
+    t =    47.92s     Wait for com.grahamdeno.shoebox to idle
+    t =    47.93s     Find the "Go to Today" Button
+    t =    47.97s     Check for interrupting elements affecting "Go to Today" Button
+    t =    48.04s     Synthesize event
+    t =    48.40s     Wait for com.grahamdeno.shoebox to idle
+    t =    52.15s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    55.94s Press Target Application 'com.grahamdeno.shoebox'[0.40, 0.60] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.40, 0.25] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    55.94s     Wait for com.grahamdeno.shoebox to idle
+    t =    55.95s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    56.38s     Check for interrupting elements affecting "Shoebox" Application
+    t =    56.98s     Synthesize event
+    t =    56.99s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.29s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.65s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    58.03s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    58.37s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    59.42s     Wait for com.grahamdeno.shoebox to idle
+    t =    63.37s Checking existence of `"today.comingUp.next" Button`
+    t =    69.69s Checking existence of `"today.comingUp.next" Button`
+    t =    72.98s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    74.46s Checking existence of `"today.later" Button`
+    t =    81.55s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    82.20s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN2_SampleNewsletter]' passed (84.123 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 06:14:48.855.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.123 (84.132) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 06:14:48.857.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.123 (84.140) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 06:14:48.859.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.123 (84.153) seconds
+2026-12-24 06:14:51.429 xcodebuild[52554:141633] [MT] IDETestOperationsObserverDebug: 109.126 elapsed -- Testing started completed.
+2026-12-24 06:14:51.430 xcodebuild[52554:141633] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 06:14:51.430 xcodebuild[52554:141633] [MT] IDETestOperationsObserverDebug: 109.126 sec, +109.126 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_06-13-00-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

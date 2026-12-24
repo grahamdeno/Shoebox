@@ -1,0 +1,207 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN6_WhyItComesBack"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-24 07:07:29.720158+0000 ShoeboxUITests-Runner[39213:108515] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 07:07:33.035.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 07:07:33.035.
+Test Suite 'ShowStoppers' started at 2026-12-24 07:07:33.036.
+Test Case '-[ShoeboxUITests.ShowStoppers testN6_WhyItComesBack]' started.
+    t =     0.00s Start Test at 2026-12-24 07:07:33.037
+    t =     0.07s Set Up
+    t =     0.09s Terminate com.grahamdeno.shoebox:0
+    t =     0.09s Open com.grahamdeno.shoebox
+    t =     0.09s     Launch com.grahamdeno.shoebox
+    t =     3.89s         Setting up automation session
+    t =     6.04s         Wait for com.grahamdeno.shoebox to idle
+    t =    10.79s Waiting 4.0s for "Keep something new" Button to exist
+    t =    11.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep something new" Button`
+    t =    11.83s         Checking existence of `"Keep something new" Button`
+    t =    12.19s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    12.35s Find: Descendants matching type Button
+    t =    12.35s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    12.40s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    12.50s Find: Descendants matching type Button
+    t =    12.50s Find: Elements matching predicate '"Keep something new" IN identifiers'
+    t =    12.50s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    12.60s Find: Descendants matching type Button
+    t =    12.60s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    12.94s Find the "Keep something new" Button
+    t =    13.07s Tap "Keep something new" Button
+    t =    13.07s     Wait for com.grahamdeno.shoebox to idle
+    t =    13.07s     Find the "Keep something new" Button
+    t =    13.16s     Check for interrupting elements affecting "Keep something new" Button
+    t =    13.19s         Wait for com.apple.springboard to idle
+    t =    13.33s     Found 1 interrupting element:
+    t =    13.33s         Find the "Sign in to Apple Account" Alert
+    t =    13.39s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    13.39s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    13.39s         Find the "Sign in to Apple Account" Alert
+    t =    13.44s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    13.48s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    13.53s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    13.53s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    13.53s             Wait for com.apple.springboard to idle
+    t =    13.53s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    13.57s             Check for interrupting elements affecting "Cancel" Button
+    t =    13.62s             Synthesize event
+    t =    13.92s             Wait for com.apple.springboard to idle
+    t =    14.26s         Waiting 1.0s for Alert to not exist
+    t =    15.26s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    15.26s                 Checking existence of `Alert`
+    t =    15.29s             Checking existence of `Alert`
+    t =    15.32s         Verifying handling...
+    t =    15.39s Confirmed successful handling of interrupting element
+    t =    15.39s     Synthesize event
+    t =    15.70s     Wait for com.grahamdeno.shoebox to idle
+    t =    17.63s Checking existence of `"write.words" Any`
+    t =    19.66s Checking existence of `"write.words" Any`
+    t =    24.07s Tap "write.words" Any
+    t =    24.07s     Wait for com.grahamdeno.shoebox to idle
+    t =    24.07s     Find the "write.words" Any
+    t =    25.33s     Check for interrupting elements affecting "write.words" TextField
+    t =    25.58s     Synthesize event
+    t =    25.88s     Wait for com.grahamdeno.shoebox to idle
+    t =    25.88s Type 'Pumpkin soup recipe' into Target Application 'com.grahamdeno.shoebox'
+    t =    25.88s     Wait for com.grahamdeno.shoebox to idle
+    t =    25.89s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    26.09s     Check for interrupting elements affecting "Shoebox" Application
+    t =    26.36s     Synthesize event
+    t =    26.36s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    27.06s     Wait for com.grahamdeno.shoebox to idle
+    t =    28.16s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    28.35s Checking existence of `"write.why" Any`
+    t =    29.60s Checking existence of `"write.why" Any`
+    t =    30.79s Tap "write.why" Any
+    t =    30.79s     Wait for com.grahamdeno.shoebox to idle
+    t =    30.80s     Find the "write.why" Any
+    t =    32.09s     Check for interrupting elements affecting "write.why" TextField
+    t =    32.67s     Synthesize event
+    t =    32.70s         Scroll element to visible
+    t =    32.71s         Find the "write.why" TextField
+    t =    33.89s         Computed hit point {201, 394} after scrolling to visible
+    t =    34.20s     Wait for com.grahamdeno.shoebox to idle
+    t =    34.25s Type 'Make it this weeke...' into Target Application 'com.grahamdeno.shoebox'
+    t =    34.25s     Wait for com.grahamdeno.shoebox to idle
+    t =    34.26s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    34.42s     Check for interrupting elements affecting "Shoebox" Application
+    t =    34.54s     Synthesize event
+    t =    34.54s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    35.21s     Wait for com.grahamdeno.shoebox to idle
+    t =    36.18s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    36.37s Waiting 4.0s for "Keep" Button to exist
+    t =    37.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep" Button`
+    t =    37.44s         Checking existence of `"Keep" Button`
+    t =    37.57s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    37.78s Find: Descendants matching type Button
+    t =    37.79s Find: Elements matching predicate '"Keep" IN identifiers'
+    t =    37.85s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    38.04s Find: Descendants matching type Button
+    t =    38.04s Find: Elements matching predicate '"Keep" IN identifiers'
+    t =    38.05s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    38.25s Find: Descendants matching type Button
+    t =    38.26s Requesting snapshot of accessibility hierarchy for app with pid 39292
+    t =    38.76s Find the "Keep" Button
+    t =    38.91s Tap "Keep" Button
+    t =    38.91s     Wait for com.grahamdeno.shoebox to idle
+    t =    38.91s     Find the "Keep" Button
+    t =    39.05s     Check for interrupting elements affecting "Keep" Button
+    t =    39.16s     Synthesize event
+    t =    39.49s     Wait for com.grahamdeno.shoebox to idle
+    t =    41.93s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    42.07s Terminate com.grahamdeno.shoebox:39292
+    t =    43.15s Open com.grahamdeno.shoebox
+    t =    43.15s     Launch com.grahamdeno.shoebox
+    t =    44.67s         Setting up automation session
+    t =    47.33s         Wait for com.grahamdeno.shoebox to idle
+    t =    54.23s Find the Button (First Match)
+    t =    55.81s     Find the Button (First Match) (retry 1)
+    t =    57.19s     Find the Button (First Match) (retry 2)
+    t =    57.50s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =    57.50s     Wait for com.grahamdeno.shoebox to idle
+    t =    57.50s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    57.57s     Check for interrupting elements affecting "Shoebox" Application
+    t =    57.57s         Wait for com.apple.springboard to idle
+    t =    57.65s     Found 1 interrupting element:
+    t =    57.65s         Find the "Sign in to Apple Account" Alert
+    t =    57.69s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    57.69s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    57.69s         Find the "Sign in to Apple Account" Alert
+    t =    57.74s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    57.79s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    57.84s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    57.84s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    57.84s             Wait for com.apple.springboard to idle
+    t =    57.85s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    57.90s             Check for interrupting elements affecting "Cancel" Button
+    t =    57.96s             Synthesize event
+    t =    58.26s             Wait for com.apple.springboard to idle
+    t =    58.65s         Waiting 1.0s for Alert to not exist
+    t =    59.65s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    59.65s                 Checking existence of `Alert`
+    t =    59.68s             Checking existence of `Alert`
+    t =    59.72s         Verifying handling...
+    t =    59.80s Confirmed successful handling of interrupting element
+    t =    59.80s     Synthesize event
+    t =    60.24s     Wait for com.grahamdeno.shoebox to idle
+    t =    62.13s Find the Button (First Match)
+    t =    62.43s Find the Button (First Match)
+    t =    62.72s Find the Button (First Match)
+    t =    62.96s Waiting 4.0s for Button (First Match) to exist
+    t =    64.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    64.02s         Checking existence of `Button (First Match)`
+    t =    64.27s Requesting snapshot of accessibility hierarchy for app with pid 41451
+    t =    64.52s Requesting snapshot of accessibility hierarchy for app with pid 41451
+    t =    64.67s Requesting snapshot of accessibility hierarchy for app with pid 41451
+    t =    64.82s Find: Descendants matching type Button
+    t =    64.82s Find: Elements matching predicate 'label BEGINSWITH "How Shoebox works"'
+    t =    64.82s Requesting snapshot of accessibility hierarchy for app with pid 41451
+    t =    64.98s Find: Descendants matching type Button
+    t =    64.99s Requesting snapshot of accessibility hierarchy for app with pid 41451
+    t =    65.28s Find the "How Shoebox works" Button
+    t =    65.55s Tap "How Shoebox works" Button
+    t =    65.55s     Wait for com.grahamdeno.shoebox to idle
+    t =    65.55s     Find the "How Shoebox works" Button
+    t =    65.78s     Check for interrupting elements affecting "How Shoebox works" Button
+    t =    65.87s     Synthesize event
+    t =    66.17s     Wait for com.grahamdeno.shoebox to idle
+    t =    67.56s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.65s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =    67.65s     Wait for com.grahamdeno.shoebox to idle
+    t =    67.65s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.72s     Check for interrupting elements affecting "Shoebox" Application
+    t =    67.78s     Synthesize event
+    t =    68.20s     Wait for com.grahamdeno.shoebox to idle
+    t =    70.44s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =    70.44s     Wait for com.grahamdeno.shoebox to idle
+    t =    70.44s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    70.51s     Check for interrupting elements affecting "Shoebox" Application
+    t =    70.58s     Synthesize event
+    t =    71.00s     Wait for com.grahamdeno.shoebox to idle
+    t =    72.26s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN6_WhyItComesBack]' passed (72.606 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 07:08:45.643.
+	 Executed 1 test, with 0 failures (0 unexpected) in 72.606 (72.608) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 07:08:45.644.
+	 Executed 1 test, with 0 failures (0 unexpected) in 72.606 (72.608) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 07:08:45.644.
+	 Executed 1 test, with 0 failures (0 unexpected) in 72.606 (72.609) seconds
+2026-12-24 07:09:04.176 xcodebuild[38521:106768] [MT] IDETestOperationsObserverDebug: 98.462 elapsed -- Testing started completed.
+2026-12-24 07:09:04.176 xcodebuild[38521:106768] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 07:09:04.176 xcodebuild[38521:106768] [MT] IDETestOperationsObserverDebug: 98.462 sec, +98.462 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_07-07-22-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

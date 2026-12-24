@@ -1,0 +1,199 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N6-why-it-comes-back",
+  "seconds" : 72,
+  "steps" : [
+    {
+      "detail" : "Attributes: Button, 0x101961bd0, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\nElement subtree:\n →Button, 0x101961bd0, {{24.0, 66.0}, {88.0, 44.0}}, label: 'Keep something new'\n    Image, ",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "can tap + New",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 28.079999999999998,
+      "file" : "01-new-no-note.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "new-no-note",
+      "note" : "",
+      "t" : 28.100000000000001
+    },
+    {
+      "buttons" : [
+        "Cancel",
+        "Keep",
+        "Tomorrow",
+        "This weekend",
+        "Next week",
+        "Pick a day",
+        "Everyone",
+        "Photo or file",
+        "Paste",
+        "shift",
+        "return",
+        "Emoji",
+        "Dictate",
+        "Dictate"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "new-no-note",
+      "texts" : [
+        "New",
+        "We'll show it Sun, Nov 8",
+        "WHEN",
+        "Pick a day",
+        "FOR",
+        "Optional",
+        "NOTE",
+        "Optional",
+        "Your note shows on the card. It never changes the date.",
+        "Photo or file"
+      ]
+    },
+    {
+      "dt" : 8.0199999999999996,
+      "file" : "02-new-with-note.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "new-with-note",
+      "note" : "",
+      "t" : 36.100000000000001
+    },
+    {
+      "buttons" : [
+        "Cancel",
+        "Keep",
+        "Sat, Nov 14",
+        "Tomorrow",
+        "This weekend",
+        "Next week",
+        "Pick a day",
+        "Everyone",
+        "Photo or file",
+        "Paste",
+        "shift",
+        "return",
+        "Emoji",
+        "Dictate",
+        "Dictate"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "new-with-note",
+      "texts" : [
+        "New",
+        "We'll show it Sat, Nov 14",
+        "Found “this weekend” in what you typed",
+        "WHEN",
+        "Pick a day",
+        "FOR",
+        "Optional",
+        "NOTE",
+        "Optional",
+        "Your note shows on the card. It never changes the date.",
+        "Photo or file"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x1019c0a50, {{317.7, 82.0}, {64.3, 36.0}}, label: 'Keep'\nElement subtree:\n →Button, 0x1019c0a50, {{317.7, 82.0}, {64.3, 36.0}}, label: 'Keep'\nPath to element:\n →Application, 0x101",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Keep",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.75,
+      "file" : "03-kept.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "kept",
+      "note" : "",
+      "t" : 41.799999999999997
+    },
+    {
+      "buttons" : [
+        "Time Picker",
+        "Not now",
+        "Turn on"
+      ],
+      "kind" : "labels",
+      "n" : 3,
+      "name" : "kept",
+      "texts" : [
+        "Want a few each morning?",
+        "One quiet notification when your posts are ready. Nothing else.",
+        "Time"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x106c06a20, {{16.0, 510.7}, {370.0, 52.0}}, label: 'How Shoebox works'\nElement subtree:\n →Button, 0x106c06a20, {{16.0, 510.7}, {370.0, 52.0}}, label: 'How Shoebox works'\n    Image",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap How Shoebox works",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 25.629999999999999,
+      "file" : "04-how-it-works.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "how-it-works",
+      "note" : "",
+      "t" : 67.5
+    },
+    {
+      "buttons" : [
+        "‹ Settings"
+      ],
+      "kind" : "labels",
+      "n" : 4,
+      "name" : "how-it-works",
+      "texts" : [
+        "How Shoebox works",
+        "Flick up for the next one.",
+        "It comes back when your reason says, or tomorrow.",
+        "Pull down to put it away.",
+        "You're done with it. It's kept, and search finds it.",
+        "Tap to open it.",
+        "Edit is there too. Undo lasts five seconds after any move.",
+        "Keep something new: tap + New, or Share in any app, then Shoebox.",
+        "Not in the row? Swipe to the end, tap More, add Shoebox.",
+        "Tap the lid: everything you kept, and search.",
+        "The yellow lid at the bottom of Today.",
+        "Your reason decides when it comes back.",
+        "weekend: Saturday at 9 AM.",
+        "tonight or dinner: this evening at 6.",
+        "tomorrow or a day, like Monday: that morning at 8.",
+        "before Monday: the evening before, at 6.",
+        "Nothing about a time: on Today now; flick it up and it is back tomorrow.",
+        "A date in what you keep: back 5 days before, every day until you put it away."
+      ]
+    },
+    {
+      "dt" : 2.8799999999999999,
+      "file" : "05-how-it-works-2.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "how-it-works-2",
+      "note" : "",
+      "t" : 70.400000000000006
+    },
+    {
+      "dt" : 1.8100000000000001,
+      "file" : "06-how-it-works-3.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "how-it-works-3",
+      "note" : "",
+      "t" : 72.200000000000003
+    }
+  ]
+}

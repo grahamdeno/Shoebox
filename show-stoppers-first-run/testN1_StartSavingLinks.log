@@ -1,0 +1,132 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN1_StartSavingLinks"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 06:08:01.065263+0000 ShoeboxUITests-Runner[44094:118564] [Default] Running tests...
+2026-12-24 06:08:01.379752+0000 ShoeboxUITests-Runner[44094:120610] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 06:08:01.421889+0000 ShoeboxUITests-Runner[44094:120611] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 06:08:29.946.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 06:08:29.948.
+Test Suite 'ShowStoppers' started at 2026-12-24 06:08:29.949.
+Test Case '-[ShoeboxUITests.ShowStoppers testN1_StartSavingLinks]' started.
+    t =     0.01s Start Test at 2026-12-24 06:08:29.956
+    t =     0.10s Set Up
+    t =     0.29s Terminate com.grahamdeno.shoebox:0
+    t =     0.31s Open com.grahamdeno.shoebox
+    t =     0.38s     Launch com.grahamdeno.shoebox
+2026-12-24 06:08:42.378 xcodebuild[41968:113070] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 06:08:42.380 xcodebuild[41968:113070] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    38.81s         Setting up automation session
+    t =    48.64s         Wait for com.grahamdeno.shoebox to idle
+    t =    64.25s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    68.02s Waiting 4.0s for "Start saving links" Button to exist
+    t =    69.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Start saving links" Button`
+    t =    69.04s         Checking existence of `"Start saving links" Button`
+    t =    69.16s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    69.27s Find: Descendants matching type Button
+    t =    69.27s Find: Elements matching predicate '"Start saving links" IN identifiers'
+    t =    69.71s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    69.84s Find: Descendants matching type Button
+    t =    69.84s Find: Elements matching predicate '"Start saving links" IN identifiers'
+    t =    69.85s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    70.01s Find: Descendants matching type Button
+    t =    70.02s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    70.26s Find the "Start saving links" Button
+    t =    70.68s Tap "Start saving links" Button
+    t =    70.68s     Wait for com.grahamdeno.shoebox to idle
+    t =    70.69s     Find the "Start saving links" Button
+    t =    70.86s     Check for interrupting elements affecting "Start saving links" Button
+    t =    71.02s     Synthesize event
+    t =    71.65s     Wait for com.grahamdeno.shoebox to idle
+    t =    73.80s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    73.93s Waiting 4.0s for "Go to Today" Button to exist
+    t =    74.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    74.93s         Checking existence of `"Go to Today" Button`
+    t =    74.99s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    75.03s Find: Descendants matching type Button
+    t =    75.03s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    75.19s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    75.23s Find: Descendants matching type Button
+    t =    75.23s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    75.23s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    75.27s Find: Descendants matching type Button
+    t =    75.27s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    75.40s Find the "Go to Today" Button
+    t =    75.55s Tap "Go to Today" Button
+    t =    75.56s     Wait for com.grahamdeno.shoebox to idle
+    t =    75.57s     Find the "Go to Today" Button
+    t =    75.62s     Check for interrupting elements affecting "Go to Today" Button
+    t =    75.69s     Synthesize event
+    t =    76.06s     Wait for com.grahamdeno.shoebox to idle
+    t =    82.54s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    84.80s Waiting 4.0s for "Done" Button to exist
+    t =    85.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    85.84s         Checking existence of `"Done" Button`
+    t =    86.03s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    86.21s Find: Descendants matching type Button
+    t =    86.21s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    86.43s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    86.59s Find: Descendants matching type Button
+    t =    86.59s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    86.60s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    86.78s Find: Descendants matching type Button
+    t =    86.79s Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    87.50s Find the "Done" Button
+    t =    87.63s Tap "Done" Button[0.50, 0.50]
+    t =    87.63s     Wait for com.grahamdeno.shoebox to idle
+    t =    87.64s     Find the "Done" Button
+    t =    87.83s         Collecting debug information to assist test failure triage
+    t =    87.83s             Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    88.03s         Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    88.17s         Find: Descendants matching type Button
+    t =    88.18s         Find: Elements matching predicate '"Done" IN identifiers'
+    t =    88.31s         Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    88.44s         Find: Descendants matching type Button
+    t =    88.44s         Find: Elements matching predicate '"Done" IN identifiers'
+    t =    88.45s         Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    88.63s         Find: Descendants matching type Button
+    t =    88.63s         Requesting snapshot of accessibility hierarchy for app with pid 46111
+    t =    89.18s         Requesting snapshot of accessibility hierarchy for app with pid 46111
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/Audit.swift:232: error: -[ShoeboxUITests.ShowStoppers testN1_StartSavingLinks] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x600002127890>.
+Sparse tree of matches:
+→Application, pid: 46111, label: 'Shoebox'
+  ↳Window (Main)
+    ↳Other
+      ↳Other
+        ↳Other
+          ↳Other
+            ↳Button, label: 'Done'
+            ↳Other
+              ↳Other
+                ↳Other
+                  ↳Other
+                    ↳Other
+                      ↳SegmentedControl
+                        ↳Button, label: 'Done'
+    t =    90.29s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN1_StartSavingLinks]' failed (91.482 seconds).
+Test Suite 'ShowStoppers' failed at 2026-12-24 06:10:01.438.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.482 (91.489) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 06:10:01.439.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.482 (91.491) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 06:10:01.441.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.482 (91.494) seconds
+2026-12-24 06:12:14.893 xcodebuild[41968:113070] [MT] IDETestOperationsObserverDebug: 317.931 elapsed -- Testing started completed.
+2026-12-24 06:12:14.894 xcodebuild[41968:113070] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 06:12:14.894 xcodebuild[41968:113070] [MT] IDETestOperationsObserverDebug: 317.931 sec, +317.931 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_06-06-49-+0000.xcresult
+
+Failing tests:
+	ShowStoppers.testN1_StartSavingLinks()
+
+** TEST EXECUTE FAILED **
+
+Testing started

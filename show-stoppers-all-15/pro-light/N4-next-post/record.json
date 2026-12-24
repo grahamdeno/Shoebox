@@ -1,0 +1,19 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N4-next-post",
+  "seconds" : 27,
+  "steps" : [
+    {
+      "dt" : 26.920000000000002,
+      "file" : "01-before.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "before",
+      "note" : "",
+      "t" : 26.899999999999999
+    }
+  ]
+}

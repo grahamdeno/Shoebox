@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN4_NextPost"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 05:01:25.266467+0000 ShoeboxUITests-Runner[49318:128484] [Default] Running tests...
+2026-12-24 05:01:25.442573+0000 ShoeboxUITests-Runner[49318:129241] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 05:01:25.488625+0000 ShoeboxUITests-Runner[49318:129241] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 05:01:43.307.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 05:01:43.309.
+Test Suite 'ShowStoppers' started at 2026-12-24 05:01:43.309.
+Test Case '-[ShoeboxUITests.ShowStoppers testN4_NextPost]' started.
+    t =     0.00s Start Test at 2026-12-24 05:01:43.312
+    t =     0.06s Set Up
+    t =     0.10s Terminate com.grahamdeno.shoebox:0
+    t =     0.10s Open com.grahamdeno.shoebox
+    t =     0.11s     Launch com.grahamdeno.shoebox
+2026-12-24 05:01:54.676 xcodebuild[47252:123203] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 05:01:54.677 xcodebuild[47252:123203] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.99s         Setting up automation session
+    t =    48.30s         Wait for com.grahamdeno.shoebox to idle
+    t =    62.32s Checking existence of `"today.comingUp.next" Button`
+    t =    64.61s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    64.61s     Wait for com.grahamdeno.shoebox to idle
+    t =    64.62s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    64.84s     Check for interrupting elements affecting "Shoebox" Application
+    t =    65.16s     Synthesize event
+    t =    65.17s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    65.44s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    65.65s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    65.86s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    66.23s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.67s     Wait for com.grahamdeno.shoebox to idle
+    t =    71.57s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.60] for 0.1 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.28] with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =    71.57s     Wait for com.grahamdeno.shoebox to idle
+    t =    71.58s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    71.75s     Check for interrupting elements affecting "Shoebox" Application
+    t =    71.94s     Synthesize event
+    t =    71.94s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    72.13s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    72.32s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    72.61s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    72.95s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    75.21s     Wait for com.grahamdeno.shoebox to idle
+    t =    77.56s Tap "today.later" Button
+    t =    77.56s     Wait for com.grahamdeno.shoebox to idle
+    t =    77.57s     Find the "today.later" Button
+    t =    78.80s         Find the "today.later" Button (retry 1)
+    t =    80.18s         Find the "today.later" Button (retry 2)
+    t =    80.50s Requesting snapshot of accessibility hierarchy for app with pid 50558
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/ShowStoppers.swift:125: error: -[ShoeboxUITests.ShowStoppers testN4_NextPost] : Failed to tap "today.later" Button: No matches found for Elements matching predicate '"today.later" IN identifiers' from input {(
+    Button, identifier: 'today.comingUp', label: 'Swipe up for 10 more in Today',
+    Button, label: 'Keep something new',
+    Button, identifier: 'today.settings', label: 'Settings',
+    Button, label: 'Close the Shoebox',
+    Button, identifier: 'today.box', label: '12 in your Shoebox',
+    Button, label: 'All', Selected,
+    Button, label: 'You',
+    Button, label: 'Tue, Nov 10, Retro format for PI planning',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: '5:00 PM, Fall band concert, Bring the good camera',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Mon, Nov 16, Picture day',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Fri, Nov 20, Early release day',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Mon, Nov 23, Field trip forms due',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: '4:00 PM, Band fundraiser pickup',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Fri, Dec 4, No school: teacher workday',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: '6:30 PM, Winter band concert',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Today',
+    Button, label: 'Settings',
+    Button, label: 'Today',
+    Button, label: 'Later',
+    Button, label: 'Done',
+    Button, label: 'All saved', Selected,
+    Button, label: 'All',
+    Button, label: 'Gutter cleaning quotes, You, 2 weeks ago, via your Shoebox email',
+    Button, label: 'A trail worth the drive, You, 2 weeks ago, from Safari',
+    Button, label: 'Why small teams ship faster, You, last week, from Safari',
+    Button, label: 'Cast iron care, the short version, You, 5 days ago, from Safari',
+    Button, label: 'Cleats size check, You, last week, from a note'
+)}
+    t =    81.50s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN4_NextPost]' failed (84.033 seconds).
+Test Suite 'ShowStoppers' failed at 2026-12-24 05:03:07.345.
+	 Executed 1 test, with 1 failure (0 unexpected) in 84.033 (84.036) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 05:03:07.348.
+	 Executed 1 test, with 1 failure (0 unexpected) in 84.033 (84.040) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 05:03:07.350.
+	 Executed 1 test, with 1 failure (0 unexpected) in 84.033 (84.043) seconds
+2026-12-24 05:04:33.649 xcodebuild[47252:123203] [MT] IDETestOperationsObserverDebug: 215.310 elapsed -- Testing started completed.
+2026-12-24 05:04:33.650 xcodebuild[47252:123203] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-24 05:04:33.650 xcodebuild[47252:123203] [MT] IDETestOperationsObserverDebug: 215.310 sec, +215.309 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_05-00-55-+0000.xcresult
+
+Failing tests:
+	ShowStoppers.testN4_NextPost()
+
+** TEST EXECUTE FAILED **
+
+Testing started

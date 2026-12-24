@@ -1,0 +1,148 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN3_WholeShoebox"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 05:52:04.543860+0000 ShoeboxUITests-Runner[42843:116488] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 05:53:09.807.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 05:53:09.809.
+Test Suite 'ShowStoppers' started at 2026-12-24 05:53:09.810.
+Test Case '-[ShoeboxUITests.ShowStoppers testN3_WholeShoebox]' started.
+    t =     0.01s Start Test at 2026-12-24 05:53:09.816
+    t =     0.14s Set Up
+    t =     0.39s Terminate com.grahamdeno.shoebox:0
+    t =     0.40s Open com.grahamdeno.shoebox
+    t =     0.40s     Launch com.grahamdeno.shoebox
+2026-12-24 05:53:23.648 xcodebuild[40236:109988] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 05:53:23.650 xcodebuild[40236:109988] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    62.35s         Setting up automation session
+    t =    75.16s         Wait for com.grahamdeno.shoebox to idle
+    t =    97.29s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   100.93s Checking existence of `"today.comingUp.next" Button`
+    t =   104.90s Checking existence of `"today.comingUp.next" Button`
+    t =   105.52s Checking existence of `"today.comingUp.next" Button`
+    t =   106.33s Checking existence of `"today.comingUp.next" Button`
+    t =   107.41s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   108.49s Checking existence of `"Go through your Shoebox" Button`
+    t =   109.07s Waiting 4.0s for "today.box" Button to exist
+    t =   110.12s     Checking `Expect predicate `existsNoRetry == 1` for object "today.box" Button`
+    t =   110.12s         Checking existence of `"today.box" Button`
+    t =   111.66s Requesting snapshot of accessibility hierarchy for app with pid 45278
+    t =   112.18s Find: Descendants matching type Button
+    t =   112.18s Find: Elements matching predicate '"today.box" IN identifiers'
+    t =   112.34s Requesting snapshot of accessibility hierarchy for app with pid 45278
+    t =   113.01s Find: Descendants matching type Button
+    t =   113.02s Find: Elements matching predicate '"today.box" IN identifiers'
+    t =   113.03s Requesting snapshot of accessibility hierarchy for app with pid 45278
+    t =   114.05s Find: Descendants matching type Button
+    t =   114.11s Requesting snapshot of accessibility hierarchy for app with pid 45278
+    t =   116.32s Find the "today.box" Button
+    t =   116.91s Tap "today.box" Button
+    t =   116.92s     Wait for com.grahamdeno.shoebox to idle
+    t =   116.93s     Find the "today.box" Button
+    t =   117.37s     Check for interrupting elements affecting "today.box" Button
+    t =   118.06s     Synthesize event
+    t =   118.58s     Wait for com.grahamdeno.shoebox to idle
+    t =   128.89s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   129.38s Checking existence of `"Go through your Shoebox" Button`
+    t =   129.71s Checking existence of `"Go through your Shoebox" Button`
+    t =   130.03s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =   130.03s     Wait for com.grahamdeno.shoebox to idle
+    t =   130.04s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   130.31s     Check for interrupting elements affecting "Shoebox" Application
+    t =   130.65s     Synthesize event
+    t =   131.19s     Wait for com.grahamdeno.shoebox to idle
+    t =   134.22s Checking existence of `"Go through your Shoebox" Button`
+    t =   135.05s Swipe up Target Application 'com.grahamdeno.shoebox'
+    t =   135.05s     Wait for com.grahamdeno.shoebox to idle
+    t =   135.06s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   135.33s     Check for interrupting elements affecting "Shoebox" Application
+    t =   135.75s     Synthesize event
+    t =   136.25s     Wait for com.grahamdeno.shoebox to idle
+    t =   137.92s Checking existence of `"Go through your Shoebox" Button`
+    t =   138.20s Find the "Go through your Shoebox" Button
+    t =   139.51s Checking existence of `"Go through your Shoebox" Button`
+    t =   139.83s Checking existence of `"Go through your Shoebox" Button`
+    t =   140.16s Tap "Go through your Shoebox" Button
+    t =   140.16s     Wait for com.grahamdeno.shoebox to idle
+    t =   140.18s     Find the "Go through your Shoebox" Button
+    t =   140.59s     Check for interrupting elements affecting "Go through your Shoebox" Button
+    t =   140.82s     Synthesize event
+    t =   141.17s     Wait for com.grahamdeno.shoebox to idle
+    t =   143.67s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   144.44s Checking existence of `"today.counter" StaticText`
+    t =   145.03s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   145.04s     Wait for com.grahamdeno.shoebox to idle
+    t =   145.05s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   145.51s     Check for interrupting elements affecting "Shoebox" Application
+    t =   145.94s     Synthesize event
+    t =   145.97s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   146.42s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   146.82s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   147.23s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   147.54s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   148.57s     Wait for com.grahamdeno.shoebox to idle
+    t =   165.53s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   166.89s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   166.89s     Wait for com.grahamdeno.shoebox to idle
+    t =   166.90s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   167.19s     Check for interrupting elements affecting "Shoebox" Application
+    t =   167.58s     Synthesize event
+    t =   167.59s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   167.98s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   168.33s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   168.65s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   169.05s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   169.96s     Wait for com.grahamdeno.shoebox to idle
+    t =   178.71s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   180.38s Press Target Application 'com.grahamdeno.shoebox'[0.50, 0.62] for 0.0 seconds, then drag to Target Application 'com.grahamdeno.shoebox'[0.50, 0.30] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =   180.38s     Wait for com.grahamdeno.shoebox to idle
+    t =   180.39s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =   180.74s     Check for interrupting elements affecting "Shoebox" Application
+    t =   181.07s     Synthesize event
+    t =   181.08s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   181.49s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   182.03s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   182.96s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   183.35s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =   184.34s     Wait for com.grahamdeno.shoebox to idle
+    t =   186.81s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   187.93s Tap "today.box" Button
+    t =   187.93s     Wait for com.grahamdeno.shoebox to idle
+    t =   187.95s     Find the "today.box" Button
+    t =   188.35s     Check for interrupting elements affecting "today.box" Button
+    t =   188.72s     Synthesize event
+    t =   189.07s     Wait for com.grahamdeno.shoebox to idle
+    t =   190.28s Checking existence of `Button (First Match)`
+    t =   190.90s Tap Button (First Match)
+    t =   190.90s     Wait for com.grahamdeno.shoebox to idle
+    t =   190.91s     Find the Button (First Match)
+    t =   191.35s     Check for interrupting elements affecting "Today" Button
+    t =   191.64s     Synthesize event
+    t =   192.02s     Wait for com.grahamdeno.shoebox to idle
+    t =   193.58s Find the Target Application 'com.grahamdeno.shoebox'
+    t =   194.32s Checking existence of `"today.counter" StaticText`
+    t =   194.75s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN3_WholeShoebox]' passed (202.585 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 05:56:32.400.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.585 (202.591) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 05:56:32.403.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.585 (202.594) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 05:56:32.404.
+	 Executed 1 test, with 0 failures (0 unexpected) in 202.585 (202.597) seconds
+2026-12-24 05:56:45.954922+0000 ShoeboxUITests-Runner[42843:130306] [Default] Xcode took 13.50 seconds to acknowledge that testing finished.
+2026-12-24 05:58:46.231 xcodebuild[40236:109988] [MT] IDETestOperationsObserverDebug: 452.357 elapsed -- Testing started completed.
+2026-12-24 05:58:46.232 xcodebuild[40236:109988] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-24 05:58:46.232 xcodebuild[40236:109988] [MT] IDETestOperationsObserverDebug: 452.357 sec, +452.356 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_05-51-03-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,65 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN3b_EndOfDay"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 05:59:44.054112+0000 ShoeboxUITests-Runner[54445:148804] [Default] Running tests...
+2026-12-24 05:59:45.565456+0000 ShoeboxUITests-Runner[54445:148904] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 05:59:50.205.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 05:59:50.209.
+Test Suite 'ShowStoppers' started at 2026-12-24 05:59:50.213.
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' started.
+    t =     0.01s Start Test at 2026-12-24 05:59:50.225
+    t =     0.12s Set Up
+    t =     0.17s Terminate com.grahamdeno.shoebox:0
+    t =     0.17s Open com.grahamdeno.shoebox
+    t =     0.18s     Launch com.grahamdeno.shoebox
+2026-12-24 05:59:50.610 xcodebuild[54347:148123] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 05:59:50.611 xcodebuild[54347:148123] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 05:59:50.547202+0000 ShoeboxUITests-Runner[54445:148904] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =    17.16s         Setting up automation session
+    t =    28.39s         Wait for com.grahamdeno.shoebox to idle
+    t =    37.54s Checking existence of `"today.comingUp.next" Button`
+    t =    40.62s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    41.29s Waiting 4.0s for "Go through your Shoebox" Button to exist
+    t =    42.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    42.31s         Checking existence of `"Go through your Shoebox" Button`
+    t =    42.71s         Capturing element debug description
+    t =    43.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    43.33s         Checking existence of `"Go through your Shoebox" Button`
+    t =    43.61s         Capturing element debug description
+    t =    44.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    44.33s         Checking existence of `"Go through your Shoebox" Button`
+    t =    44.75s         Capturing element debug description
+    t =    45.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Go through your Shoebox" Button`
+    t =    45.29s         Checking existence of `"Go through your Shoebox" Button`
+    t =    45.60s         Capturing element debug description
+    t =    45.60s     Checking existence of `"Go through your Shoebox" Button`
+    t =    46.24s Collecting debug information to assist test failure triage
+    t =    46.24s     Requesting snapshot of accessibility hierarchy for app with pid 55027
+    t =    47.51s Requesting snapshot of accessibility hierarchy for app with pid 55027
+    t =    47.89s Find: Descendants matching type Button
+    t =    47.90s Find: Elements matching predicate '"Go through your Shoebox" IN identifiers'
+    t =    47.92s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN3b_EndOfDay]' passed (49.142 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 06:00:39.366.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.142 (49.153) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 06:00:39.367.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.142 (49.159) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 06:00:39.369.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.142 (49.163) seconds
+2026-12-24 06:00:41.080 xcodebuild[54347:148123] [MT] IDETestOperationsObserverDebug: 71.646 elapsed -- Testing started completed.
+2026-12-24 06:00:41.087 xcodebuild[54347:148123] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 06:00:41.087 xcodebuild[54347:148123] [MT] IDETestOperationsObserverDebug: 71.646 sec, +71.646 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_05-59-25-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

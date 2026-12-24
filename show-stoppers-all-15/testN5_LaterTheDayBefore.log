@@ -1,0 +1,104 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN5_LaterTheDayBefore"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-24 07:05:43.312297+0000 ShoeboxUITests-Runner[33515:93031] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 07:05:46.366.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 07:05:46.366.
+Test Suite 'ShowStoppers' started at 2026-12-24 07:05:46.366.
+Test Case '-[ShoeboxUITests.ShowStoppers testN5_LaterTheDayBefore]' started.
+    t =     0.00s Start Test at 2026-12-24 07:05:46.368
+    t =     0.11s Set Up
+    t =     0.12s Terminate com.grahamdeno.shoebox:0
+    t =     0.12s Open com.grahamdeno.shoebox
+    t =     0.12s     Launch com.grahamdeno.shoebox
+    t =     4.35s         Setting up automation session
+    t =     7.15s         Wait for com.grahamdeno.shoebox to idle
+    t =    11.69s Terminate com.grahamdeno.shoebox:34180
+    t =    12.73s Open com.grahamdeno.shoebox
+    t =    12.73s     Launch com.grahamdeno.shoebox
+    t =    13.24s         Setting up automation session
+    t =    15.02s         Wait for com.grahamdeno.shoebox to idle
+    t =    19.44s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    19.91s Checking existence of `"today.comingUp.next" Button`
+    t =    20.00s Checking existence of `StaticText (First Match)`
+    t =    20.10s Checking existence of `StaticText (First Match)`
+    t =    20.20s Checking existence of `StaticText (First Match)`
+    t =    20.27s Checking existence of `StaticText (First Match)`
+    t =    20.35s Checking existence of `StaticText (First Match)`
+    t =    20.42s Checking existence of `StaticText (First Match)`
+    t =    20.50s Checking existence of `StaticText (First Match)`
+    t =    20.58s Checking existence of `StaticText (First Match)`
+    t =    20.87s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    20.99s Tap "today.later" Button
+    t =    20.99s     Wait for com.grahamdeno.shoebox to idle
+    t =    20.99s     Find the "today.later" Button
+    t =    22.06s         Find the "today.later" Button (retry 1)
+    t =    23.13s         Find the "today.later" Button (retry 2)
+    t =    23.18s Requesting snapshot of accessibility hierarchy for app with pid 34550
+/Users/runner/work/Shoebox/Shoebox/App/ShoeboxUITests/ShowStoppers.swift:144: error: -[ShoeboxUITests.ShowStoppers testN5_LaterTheDayBefore] : Failed to tap "today.later" Button: No matches found for Elements matching predicate '"today.later" IN identifiers' from input {(
+    Button, identifier: 'today.comingUp', label: 'Swipe up for 10 more in Today',
+    Button, label: 'Keep something new',
+    Button, identifier: 'today.settings', label: 'Settings',
+    Button, label: 'Close the Shoebox',
+    Button, identifier: 'today.box', label: '10 in your Shoebox',
+    Button, label: 'All', Selected,
+    Button, label: 'You',
+    Button, label: 'Mon, Nov 16, Picture day',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Thu, Nov 19, Early release day',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Mon, Nov 23, Field trip forms due',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: '4:00 PM, Band fundraiser pickup',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Thu, Dec 3, No school: teacher workday',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: '6:30 PM, Winter band concert',
+    Button, identifier: 'calendar.badge.plus', label: 'Add to Calendar',
+    Button, identifier: 'square.and.arrow.up', label: 'Share',
+    Button, label: 'Today',
+    Button, label: 'Settings',
+    Button, label: 'Today',
+    Button, label: 'Later',
+    Button, label: 'Done',
+    Button, label: 'All saved', Selected,
+    Button, label: 'All',
+    Button, label: 'Gutter cleaning quotes, You, 4 weeks ago, via your Shoebox email',
+    Button, label: 'A trail worth the drive, You, 3 weeks ago, from Safari',
+    Button, label: 'Why small teams ship faster, You, 2 weeks ago, from Safari',
+    Button, label: 'Cast iron care, the short version, You, 2 weeks ago, from Safari',
+    Button, label: 'Cleats size check, You, 2 weeks ago, from a note'
+)}
+    t =    23.56s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN5_LaterTheDayBefore]' failed (23.843 seconds).
+Test Suite 'ShowStoppers' failed at 2026-12-24 07:06:10.210.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.843 (23.844) seconds
+Test Suite 'ShoeboxUITests.xctest' failed at 2026-12-24 07:06:10.211.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.843 (23.844) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 07:06:10.211.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.843 (23.845) seconds
+2026-12-24 07:06:32.903 xcodebuild[32771:91120] [MT] IDETestOperationsObserverDebug: 54.950 elapsed -- Testing started completed.
+2026-12-24 07:06:32.904 xcodebuild[32771:91120] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 07:06:32.904 xcodebuild[32771:91120] [MT] IDETestOperationsObserverDebug: 54.950 sec, +54.950 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_07-05-33-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
