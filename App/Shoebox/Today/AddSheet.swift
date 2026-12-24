@@ -48,7 +48,9 @@ struct AddSheet: View {
                             .foregroundStyle(Theme.ink)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
-                            .background(Theme.lid.opacity(0.4), in: Capsule())
+                            .fixedSize(horizontal: false, vertical: true)
+                            .background(Theme.lid.opacity(0.4), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .accessibilityIdentifier("write.preview")
                         if let phrase = parsed?.phrase, !phrase.isEmpty {
                             Text("Found “\(phrase)” in what you typed")
                                 .typeRole(.meta)
@@ -82,7 +84,7 @@ struct AddSheet: View {
                         .padding(14)
                         .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .accessibilityIdentifier("write.why")
-                    Text("Your note shows on the card. It never changes the date.")
+                    Text("Your note shows on the post. Name a day in it, like “weekend”, and that is when it comes back.")
                         .typeRole(.meta)
                         .foregroundStyle(Theme.quiet)
 
@@ -136,7 +138,7 @@ struct AddSheet: View {
             SystemCamera { data in photoData = data }.ignoresSafeArea()
         }
         .sheet(isPresented: $showDay) {
-            ReturnSheet(choice: $choice, autoLine: preview ?? "We'll show it tomorrow")
+            ReturnSheet(choice: $choice, autoLine: preview ?? "Your words decide")
                 .presentationDetents([.height(420)])
         }
     }
@@ -149,14 +151,17 @@ struct AddSheet: View {
     }
 
     private var preview: String? {
-        if let start = choice.start(now: Clock.now) {
-            return "We'll show it \(DateParse.previewLabel(start, now: Clock.now))"
-        }
-        if let parsed { return DateParse.previewLine(parsed, now: Clock.now) }
-        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return DateParse.previewLine(DateParse.showDate(in: text, now: Clock.now), now: Clock.now)
-        }
-        return nil
+        let now = Clock.now
+        let chosen = choice.start(now: now)
+        guard chosen != nil || parsed != nil || canKeep else { return nil }
+        let said = LaterPlanner().match(words: why, now: now)
+        return ReturnWords().fresh(chosen: chosen, said: said?.date, because: said?.reason, event: parsed?.date, now: now)
+    }
+
+    /// The first chip under When: the day the note names, or the day the words are about, which it comes back before.
+    private func autoLabel(_ parsed: ParsedDate) -> String {
+        let label = DateParse.previewLabel(parsed.date, now: Clock.now)
+        return LaterPlanner().match(words: why, now: Clock.now) == nil ? "Before \(label)" : label
     }
 
     private var whenChips: some View {
@@ -167,7 +172,7 @@ struct AddSheet: View {
         ]
         return VStack(alignment: .leading, spacing: 8) {
             if let parsed {
-                chip(DateParse.previewLabel(parsed.date, now: Clock.now), on: choice == .auto) { choice = .auto }
+                chip(autoLabel(parsed), on: choice == .auto) { choice = .auto }
             }
             HStack {
                 ForEach(chips, id: \.0) { name, value in

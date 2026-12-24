@@ -34,20 +34,65 @@ struct ResurfaceTests {
 
 struct DatedReminderTests {
     let cal = RulesTestClock.calendar
+    let event = RulesTestClock.nov(12, 17)
 
-    @Test func datedPostsResurfaceAtMostTwice() {
-        let event = RulesTestClock.nov(12, 17)
-        let days = DatedReminders.reminders(for: event, calendar: cal)
-        #expect(days.count == 2)
-        #expect(days[0] == RulesTestClock.nov(7, 8))
-        #expect(days[1] == RulesTestClock.nov(11, 8))
+    @Test func comesBackFiveDaysBeforeThenEveryDayThroughTheDay() {
+        #expect(DatedReminders.reminders(for: event, calendar: cal) == (7...12).map { RulesTestClock.nov($0, 8) })
     }
 
-    @Test func nextReminderSkipsPastSlots() {
-        let event = RulesTestClock.nov(12, 17)
+    @Test func laterInsideTheWindowIsTomorrow() {
         #expect(DatedReminders.next(after: RulesTestClock.nov(4, 9), event: event, calendar: cal) == RulesTestClock.nov(7, 8))
-        #expect(DatedReminders.next(after: RulesTestClock.nov(7, 9), event: event, calendar: cal) == RulesTestClock.nov(11, 8))
-        #expect(DatedReminders.next(after: RulesTestClock.nov(11, 9), event: event, calendar: cal) == nil)
+        #expect(DatedReminders.next(after: RulesTestClock.nov(7, 9), event: event, calendar: cal) == RulesTestClock.nov(8, 8))
+        // Before 8 AM too: never back later the same morning.
+        #expect(DatedReminders.next(after: RulesTestClock.nov(7, 6), event: event, calendar: cal) == RulesTestClock.nov(8, 8))
+    }
+
+    /// The show stopper: Later the day before used to answer with the day after.
+    @Test func laterTheDayBeforeReturnsOnTheDay() {
+        #expect(DatedReminders.next(after: RulesTestClock.nov(11, 9), event: event, calendar: cal) == RulesTestClock.nov(12, 8))
+        #expect(DatedReminders.next(after: RulesTestClock.nov(12, 9), event: event, calendar: cal) == nil)
+    }
+}
+
+/// Wednesday, November 4, 2026.
+struct ReturnWordsTests {
+    let words = ReturnWords(calendar: RulesTestClock.calendar)
+    let now = RulesTestClock.nov(4, 9)
+    private func at(_ day: Int, _ hour: Int = 8) -> Date { RulesTestClock.nov(day, hour) }
+
+    @Test func waitingPostsSayWhenAndWhy() {
+        #expect(words.line(.init(due: at(7, 9), because: "you said weekend"), now: now) == "Back Saturday: you said weekend.")
+        #expect(words.line(.init(due: at(5), passed: true), now: now) == "Back tomorrow, because you chose Later.")
+        #expect(words.line(.init(due: at(20)), now: now) == "Back Nov 20, as you asked.")
+        #expect(words.line(.init(event: at(17), due: at(12)), now: now) == "Back Nov 12, 5 days before.")
+        #expect(words.line(.init(event: at(6), due: at(5), passed: true), now: now) == "Back tomorrow, and every day until its day.")
+        #expect(words.line(.init(event: at(5), due: at(5), passed: true), now: now) == "Back tomorrow, on the day.")
+    }
+
+    @Test func postsOnTodaySayWhyTheyAreHere() {
+        #expect(words.line(.init(event: at(4, 17)), now: now) == "Here because it's today.")
+        #expect(words.line(.init(event: at(5)), now: now) == "Here every day until it's Done: it's tomorrow.")
+        #expect(words.line(.init(event: at(7)), now: now) == "Here every day until it's Done: it's in 3 days.")
+        #expect(words.line(.init(event: at(20)), now: now) == "Back Nov 15, 5 days before, then every day.")
+        #expect(words.line(.init(ifLater: at(5)), now: now) == "Later brings it back tomorrow.")
+        #expect(words.line(.init(ifLater: at(7), ifLaterBecause: "you said weekend"), now: now)
+                == "Later brings it back Saturday: you said weekend.")
+        #expect(words.line(.init(due: at(4), because: "you said Wednesday", ifLater: at(5)), now: now)
+                == "Back today: you said Wednesday. Later brings it back tomorrow.")
+        #expect(words.line(.init(due: at(4), passed: true, ifLater: at(7)), now: now)
+                == "Back today, because you chose Later. Later brings it back Saturday.")
+    }
+
+    @Test func aPostWhoseDayHasGoneSaysNothing() {
+        #expect(words.line(.init(event: at(3)), now: now) == nil)
+    }
+
+    @Test func plusNewSaysWhereItGoes() {
+        #expect(words.fresh(chosen: at(20), said: at(7), because: "you said weekend", event: nil, now: now) == "Back Nov 20, as you asked.")
+        #expect(words.fresh(chosen: nil, said: at(7, 9), because: "you said weekend", event: at(7), now: now) == "Back Saturday: you said weekend.")
+        #expect(words.fresh(chosen: nil, said: nil, because: nil, event: at(20), now: now) == "On Today now, then back Nov 15, 5 days before.")
+        #expect(words.fresh(chosen: nil, said: nil, because: nil, event: at(7), now: now) == "On Today now, and every day until Saturday.")
+        #expect(words.fresh(chosen: nil, said: nil, because: nil, event: nil, now: now) == "On Today now. Later brings it back tomorrow.")
     }
 }
 

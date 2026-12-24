@@ -1,25 +1,22 @@
 import SwiftData
 import SwiftUI
 
-/// First run, two screens. Screen 1 is the value and a sample. Screen 2 is the first save or the sample walkthrough.
-/// The notification ask waits until after the first item is saved.
+/// First run, two screens. Screen 1 is what Shoebox does. Screen 2 is how to save, with the first save one tap away.
+/// Email is never offered here (SPEC 6); it is in Settings, with Shoebox Plus. The notification ask waits until after the first item is saved.
 struct Onboarding: View {
     @Environment(\.modelContext) private var context
     var onFinish: () -> Void
 
     @State private var step = 0
     @State private var report = Prefs.importReport
-    @State private var paste = ""
-    @State private var showPaste = false
 
     var body: some View {
         ZStack {
             Theme.ground.ignoresSafeArea()
-            if step == 0 { welcome } else { walkthrough }
+            if step == 0 { welcome } else { saveFromAnywhere }
         }
         .animation(.snappy, value: step)
         .task { if report == nil { report = await Backups.autoImport(context) } }
-        .sheet(isPresented: $showPaste) { pasteSheet }
     }
 
     private func finish() {
@@ -28,115 +25,132 @@ struct Onboarding: View {
     }
 
     private var welcome: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                progress(1)
-                AppLogo(size: 56)
-                Text("Forward the school newsletter. Every date comes back before the day.")
-                    .typeRole(.display, weight: .bold)
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.")
+        page(1) {
+            AppLogo(size: 72)
+            Text("Keep it. It comes back to you.")
+                .typeRole(.display, weight: .bold)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Keep what you mean to come back to. Each morning a few come out of the box, with your reason on top.")
+                .typeRole(.body)
+                .foregroundStyle(Theme.quiet)
+                .fixedSize(horizontal: false, vertical: true)
+            examplePost
+            if let report {
+                Text(report)
                     .typeRole(.body)
-                    .foregroundStyle(Theme.quiet)
-                previewCard
-                if let report {
-                    Text(report)
-                        .typeRole(.body)
-                        .foregroundStyle(Theme.noteInk)
-                        .padding(8)
-                        .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 8))
-                }
-                Button {
-                    SampleNewsletter.install(into: context)
-                    withAnimation(.snappy) { step = 1 }
-                } label: {
-                    Text("Try a sample newsletter free")
-                        .typeRole(.lead, weight: .semibold)
-                        .foregroundStyle(Theme.lidInk)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Theme.sunflower, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                Button {
-                    withAnimation(.snappy) { step = 1 }
-                } label: {
-                    Text("Start saving links")
-                        .typeRole(.lead, weight: .semibold)
-                        .foregroundStyle(Theme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Theme.card, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                Text("No account. Nothing leaves your phone.")
-                    .typeRole(.meta)
-                    .foregroundStyle(Theme.quiet)
-                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(Theme.noteInk)
+                    .padding(8)
+                    .background(Theme.noteFill, in: RoundedRectangle(cornerRadius: 8))
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 56)
-            .padding(.bottom, 32)
+        } actions: {
+            main("Start") { withAnimation(.snappy) { step = 1 } }
+            Text("No account. Your posts stay on your phone.")
+                .typeRole(.meta)
+                .foregroundStyle(Theme.quiet)
+                .frame(maxWidth: .infinity)
         }
     }
 
-    private var walkthrough: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            progress(2)
-            Text("You're in.")
+    private var saveFromAnywhere: some View {
+        page(2) {
+            Text("Save from anywhere.")
                 .typeRole(.display, weight: .bold)
                 .foregroundStyle(Theme.ink)
-            Text("Today shows what is coming up. Later puts a post off. Done means you are finished. Tap a post to open it, add it to Calendar, or send it to a partner.")
-                .typeRole(.body)
-                .foregroundStyle(Theme.quiet)
-            Spacer()
-            Button("Paste a newsletter") { showPaste = true }
-                .typeRole(.lead, weight: .semibold)
-                .foregroundStyle(Theme.ink)
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Theme.card, in: Capsule())
-            Button("Go to Today") { finish() }
+                .fixedSize(horizontal: false, vertical: true)
+            numbered(1, "Tap Share in Safari or any app, then Shoebox.", "Not in the row? Swipe to the end, tap More, add Shoebox.")
+            numbered(2, "Say why you kept it.", "Name a day, like \u{201C}weekend\u{201D}, and that is when it comes back.")
+            numbered(3, "It comes back on Today.", "Each post says when it comes back, and why.")
+        } actions: {
+            main("Keep something now") {
+                finish()
+                Router.shared.pending = .new
+            }
+            Button { finish() } label: {
+                Text("Go to Today")
+                    .typeRole(.lead, weight: .semibold)
+                    .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .background(Theme.card, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    /// The words scroll at large text sizes; the buttons stay in view.
+    private func page<Words: View, Actions: View>(_ n: Int, @ViewBuilder words: () -> Words,
+                                                  @ViewBuilder actions: () -> Actions) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                progress(n)
+                words()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 24)
+            .padding(.top, 56)
+            .padding(.bottom, 24)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 12) { actions() }
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
+                .background(Theme.ground)
+        }
+    }
+
+    private func main(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
                 .typeRole(.lead, weight: .semibold)
                 .foregroundStyle(Theme.lidInk)
                 .frame(maxWidth: .infinity, minHeight: 54)
                 .background(Theme.sunflower, in: Capsule())
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 56)
-        .padding(.bottom, 32)
+        .buttonStyle(.plain)
     }
 
-    private var previewCard: some View {
+    /// One post as Today shows it: what was kept, your reason, and when it comes back.
+    private var examplePost: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Image(systemName: "envelope")
-                VStack(alignment: .leading) {
-                    Text("Maple Grove Elementary").typeRole(.body, weight: .semibold)
-                    Text("This week at Maple Grove · Nov 19").typeRole(.meta).foregroundStyle(Theme.quiet)
-                }
+            Text("Pumpkin soup recipe")
+                .typeRole(.title, weight: .semibold)
+                .foregroundStyle(Theme.ink)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("YOUR NOTE")
+                    .typeRole(.caption, weight: .semibold)
+                    .foregroundStyle(Theme.quiet)
+                Text("Make it this weekend")
+                    .typeRole(.lead, weight: .semibold)
+                    .foregroundStyle(Theme.ink)
             }
-            Text("BECOMES 3 DATED POSTS")
-                .typeRole(.caption, weight: .semibold)
+            .padding(.leading, 12)
+            .overlay(alignment: .leading) { Rectangle().fill(Theme.lid).frame(width: 3) }
+            Label("Back Saturday: you said weekend.", systemImage: "bell")
+                .typeRole(.meta)
                 .foregroundStyle(Theme.quiet)
-                .frame(maxWidth: .infinity)
-            previewRow("MON", "30", "Picture day", "Sam")
-            previewRow("THU", "3", "Early release", "Sam")
-            previewRow("MON", "7", "Field trip form due", "Ava")
         }
-        .padding(16)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
         .background(Theme.sheet, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("An example post. Pumpkin soup recipe. Your note: Make it this weekend. Back Saturday: you said weekend.")
     }
 
-    private func previewRow(_ dow: String, _ day: String, _ title: String, _ who: String) -> some View {
-        HStack {
-            VStack {
-                Text(dow).typeRole(.caption, weight: .semibold).foregroundStyle(Theme.quiet)
-                Text(day).typeRole(.title, weight: .semibold).foregroundStyle(Theme.ink)
+    private func numbered(_ n: Int, _ head: String, _ more: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Text("\(n)")
+                .typeRole(.title, weight: .semibold)
+                .foregroundStyle(Theme.ink)
+                .frame(minWidth: 24, alignment: .leading)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(head).typeRole(.lead, weight: .semibold).foregroundStyle(Theme.ink)
+                Text(more).typeRole(.body).foregroundStyle(Theme.quiet)
             }
-            .frame(width: 44)
-            Text(title).typeRole(.body, weight: .semibold).foregroundStyle(Theme.ink)
-            Spacer()
-            PersonTag(name: who)
+            .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .combine)
     }
 
     private func progress(_ n: Int) -> some View {
@@ -145,28 +159,6 @@ struct Onboarding: View {
             Capsule().fill(n == 2 ? Theme.plum : Theme.line).frame(width: n == 2 ? 28 : 10, height: 6)
             Spacer()
             Text("\(n) of 2").typeRole(.meta).foregroundStyle(Theme.quiet)
-        }
-    }
-
-    private var pasteSheet: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Paste a newsletter to see it work")
-                    .typeRole(.title, weight: .semibold)
-                TextEditor(text: $paste)
-                    .frame(minHeight: 180)
-                    .padding(8)
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
-                Button("Make the posts") {
-                    _ = SampleNewsletter.fromPaste(paste, into: context)
-                    showPaste = false
-                    finish()
-                }
-                .disabled(paste.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                Spacer()
-            }
-            .padding(20)
-            .background(Theme.ground)
         }
     }
 }

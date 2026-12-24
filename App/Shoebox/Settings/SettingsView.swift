@@ -558,9 +558,9 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 0) {
             title("How Shoebox works")
             MoveDemo(move: .up).padding(.top, 22)
-            howLine("**Flick up** for the next one.", "It comes back when your reason says, or tomorrow.")
+            howLine("**Flick up** for the next one.", "That is Later. It comes back on the day your note names, or tomorrow.")
             MoveDemo(move: .down).padding(.top, 26)
-            howLine("**Pull down** to put it away.", "You're done with it. It's kept, and search finds it.")
+            howLine("**Pull down** to mark it Done.", "It stays in your Shoebox under Done, and search finds it.")
             MoveDemo(move: .tap).padding(.top, 26)
             howLine("**Tap** to open it.", "Edit is there too. Undo lasts five seconds after any move.")
             howLine("**Keep something new:** tap + New, or Share in any app, then Shoebox.",
@@ -569,7 +569,7 @@ struct SettingsView: View {
             howLine("**Tap the lid:** everything you kept, and search.", "The yellow lid at the bottom of Today.")
                 .padding(.top, 14)
 
-            Text("Your reason decides when it comes back.")
+            Text("Your note decides when it comes back.")
                 .scaledFont(size: 22, weight: .semibold)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -579,8 +579,8 @@ struct SettingsView: View {
                 rule("**tonight** or **dinner:** this evening at 6.")
                 rule("**tomorrow** or a day, like **Monday:** that morning at 8.")
                 rule("**before Monday:** the evening before, at 6.")
-                rule("**Nothing about a time:** on Today now; flick it up and it is back tomorrow.")
-                rule("**A date in what you keep:** back 5 days before, every day until you put it away.")
+                rule("**Nothing about a time:** on Today now. Later brings it back tomorrow, then after 3 days, a week and 3 weeks.")
+                rule("**A date in what you keep:** back 5 days before, then every day until it's Done or the day is over.")
             }
             .padding(.top, 14).padding(.horizontal, 6)
         }

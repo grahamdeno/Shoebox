@@ -38,6 +38,26 @@ struct TodayRules {
         return n
     }
 
+    /// Builds before this one could send a dated save past its own day (Later the day before answered with the day after).
+    /// Any still waiting that way come back on the next of their mornings. Returns how many moved.
+    @discardableResult
+    func mendMissedDays(_ all: [Save], now: Date) -> Int {
+        var n = 0
+        for s in all where s.deletedAt == nil && s.status == .away {
+            guard let event = s.eventDate, let due = s.returnDate,
+                  calendar.startOfDay(for: event) >= calendar.startOfDay(for: now),
+                  calendar.startOfDay(for: due) > calendar.startOfDay(for: event) else { continue }
+            // Put off today, on the day itself: that was meant.
+            if let seen = s.seenOn, calendar.isDate(seen, inSameDayAs: event) { continue }
+            let mornings = DatedReminders.reminders(for: event, calendar: calendar)
+            guard let back = mornings.last(where: { $0 <= now }) ?? mornings.first else { continue }
+            s.returnDate = back
+            s.updatedAt = now
+            n += 1
+        }
+        return n
+    }
+
     /// Dated saves first, the nearest event soonest, then the rest coming back, then the rest, oldest first.
     func queue(_ all: [Save], now: Date) -> [Save] {
         let due = all.filter { isOnToday($0, now: now) }
@@ -204,12 +224,12 @@ struct AwayReport: Equatable {
 struct SaveActions {
     var calendar: Calendar = .current
 
-    /// Reminder days for a dated save: 5 days before and 1 day before, at 8 AM. At most twice.
+    /// The mornings a dated save comes back: 5 days before through the day itself, at 8 AM.
     func reminders(for eventDate: Date) -> [Date] {
         DatedReminders.reminders(for: eventDate, calendar: calendar)
     }
 
-    /// Later. Seen once. A dated save waits for the next of its two reminders, never every day.
+    /// Later. Seen once. A dated save waits for the next of its mornings: 5 days before, then every day through its day.
     /// An undated save backs off 1, 3, 7, then 21 days.
     func pass(_ s: Save, now: Date, log: SkipLog = .shared) {
         s.seenOn = now
@@ -219,7 +239,7 @@ struct SaveActions {
                 s.status = .away
                 s.returnDate = next
             } else {
-                // Both reminders have passed: wait until the day after, then it moves to Done.
+                // It is the day itself: nothing left to come back for. It moves to Done once the day is over.
                 let day = calendar.startOfDay(for: event)
                 let after = calendar.date(byAdding: .day, value: 1, to: day) ?? day
                 s.status = .away
@@ -271,7 +291,7 @@ struct SaveActions {
 
 extension SaveActions {
     /// Later (flick up or the Later button): back when your why says, else the skip backoff.
-    /// Dated posts keep their two reminders. After 3 skips, ask if it is still wanted.
+    /// Dated posts keep their own mornings. After 3 skips, ask if an undated one is still wanted.
     func next(_ s: Save, planner: LaterPlanner, now: Date) -> String {
         if s.eventDate == nil, let when = planner.match(words: s.note, now: now) {
             later(s, until: when.date, now: now)
@@ -279,6 +299,7 @@ extension SaveActions {
             return "Back " + (when.label == "Tomorrow" ? "tomorrow" : when.label)
         }
         pass(s, now: now)
+        if let event = s.eventDate, calendar.isDate(event, inSameDayAs: now) { return "Moves to Done tomorrow" }
         if Resurface.stillWantThis(skipCount: SkipLog.shared.count(s.id)), s.eventDate == nil {
             return "Still want this?"
         }

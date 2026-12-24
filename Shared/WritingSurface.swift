@@ -1,3 +1,4 @@
+import ShoeboxCore
 import SwiftUI
 import UIKit
 
@@ -247,7 +248,9 @@ enum ReturnLine {
         let planner = LaterPlanner()
         if let m = planner.match(words: why, now: now) { return back(m.date, now: now) }
         if let event, let first = SaveActions().reminders(for: event).first(where: { $0 > now }) {
-            return back(first, now: now) + " · 5 days before"
+            let five = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: first),
+                                                       to: Calendar.current.startOfDay(for: event)).day == DatedReminders.daysBefore
+            return back(first, now: now) + (five ? " · 5 days before" : "")
         }
         // Nothing names a time: it is on Today the day it is kept (SPEC 3, rule 6; 1.0.1 item D).
         return "On Today now"
