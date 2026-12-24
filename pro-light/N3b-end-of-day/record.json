@@ -1,0 +1,87 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N3b-end-of-day",
+  "seconds" : 49,
+  "steps" : [
+    {
+      "dt" : 37.590000000000003,
+      "file" : "01-coming-up-again.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "coming-up-again",
+      "note" : "",
+      "t" : 37.600000000000001
+    },
+    {
+      "dt" : 5.0300000000000002,
+      "file" : "02-end-of-day.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "end-of-day",
+      "note" : "",
+      "t" : 42.600000000000001
+    },
+    {
+      "buttons" : [
+        "Settings",
+        "Go through your Shoebox, ›",
+        "Keep something new",
+        "Today",
+        "Settings",
+        "Today",
+        "Later",
+        "Done",
+        "All saved",
+        "All",
+        "Gutter cleaning quotes, You, 2 weeks ago, via your Shoebox email",
+        "A trail worth the drive, You, 2 weeks ago, from Safari",
+        "Why small teams ship faster, You, last week, from Safari",
+        "Cast iron care, the short version, You, 5 days ago, from Safari",
+        "Cleats size check, You, last week, from a note",
+        "Close the Shoebox",
+        "12 in your Shoebox"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "end-of-day",
+      "texts" : [
+        "Shoebox. Keep it. It comes back to you.",
+        "Shoebox",
+        "Keep it. It comes back to you.",
+        "That's all for today.",
+        "Got time? Go through your Shoebox and act on what you like.",
+        "Go through your Shoebox",
+        "›",
+        "Shoebox",
+        "13 saved",
+        "YOUR SHOEBOX EMAIL",
+        "1 item",
+        "Gutter cleaning quotes",
+        "You, 2 weeks ago, via your Shoebox email",
+        "SAFARI",
+        "3 items",
+        "A trail worth the drive",
+        "You, 2 weeks ago, from Safari",
+        "Why small teams ship faster",
+        "You, last week, from Safari",
+        "Cast iron care, the short version",
+        "You, 5 days ago, from Safari",
+        "A NOTE",
+        "2 items",
+        "Cleats size check",
+        "You, last week, from a note"
+      ]
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.shoebox'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Go through your Shoebox\" IN identifiers'\nNo matches ",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Go through your Shoebox",
+      "ok" : false,
+      "severity" : 3
+    }
+  ]
+}

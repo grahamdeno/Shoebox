@@ -1,0 +1,267 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "pro-light",
+  "journey" : "N1-start-saving-links",
+  "seconds" : 81,
+  "steps" : [
+    {
+      "dt" : 29.870000000000001,
+      "file" : "01-welcome.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "welcome",
+      "note" : "",
+      "t" : 29.899999999999999
+    },
+    {
+      "buttons" : [
+        "Try a sample newsletter free",
+        "Start saving links"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "welcome",
+      "texts" : [
+        "1 of 2",
+        "Forward the school newsletter. Every date comes back before the day.",
+        "One email in. Each date becomes its own reminder, for the right kid. Links, notes and things to come back to live here too.",
+        "Maple Grove Elementary",
+        "This week at Maple Grove · Nov 19",
+        "BECOMES 3 DATED POSTS",
+        "MON",
+        "30",
+        "Picture day",
+        "For Sam",
+        "THU",
+        "3",
+        "Early release",
+        "For Sam",
+        "MON",
+        "7",
+        "Field trip form due",
+        "For Ava",
+        "No account. Nothing leaves your phone."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x102830ea0, {{24.0, 829.3}, {354.0, 54.0}}, label: 'Start saving links'\nElement subtree:\n →Button, 0x102830ea0, {{24.0, 829.3}, {354.0, 54.0}}, label: 'Start saving links'\nPath to",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Start saving links",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.79,
+      "file" : "02-you-are-in.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "you-are-in",
+      "note" : "",
+      "t" : 35.700000000000003
+    },
+    {
+      "buttons" : [
+        "Paste a newsletter",
+        "Go to Today"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "you-are-in",
+      "texts" : [
+        "2 of 2",
+        "You're in.",
+        "Today shows what is coming up. Later puts a post off. Done means you are finished. Tap a post to open it, add it to Calendar, or send it to a partner."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x1028444a0, {{148.7, 769.7}, {105.0, 23.0}}, label: 'Go to Today'\nElement subtree:\n →Button, 0x1028444a0, {{148.7, 769.7}, {105.0, 23.0}}, label: 'Go to Today'\nPath to element:\n →",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Go to Today",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.7300000000000004,
+      "file" : "03-first-today.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "first-today",
+      "note" : "",
+      "t" : 42.399999999999999
+    },
+    {
+      "buttons" : [
+        "Keep something new",
+        "Settings",
+        "Later",
+        "Done",
+        "Today",
+        "Settings",
+        "Today",
+        "Later",
+        "Done",
+        "All saved",
+        "All",
+        "Go through your Shoebox",
+        "Close the Shoebox",
+        "Nothing in your Shoebox"
+      ],
+      "kind" : "labels",
+      "n" : 3,
+      "name" : "first-today",
+      "texts" : [
+        "Tap Done when you are finished., Tap Later to see it again. Flick up still works.",
+        "Tap Done when you are finished.",
+        "Tap Later to see it again. Flick up still works.",
+        "Later",
+        "New",
+        "Later",
+        "Done",
+        "Shoebox",
+        "0 saved",
+        "Nothing here yet."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x101d50450, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\nElement subtree:\n →Button, 0x101d50450, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\n    Image, 0x101d500d0, {{262.3, ",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Done on the welcome post",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 12.07,
+      "file" : "04-nothing-kept.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "nothing-kept",
+      "note" : "",
+      "t" : 54.5
+    },
+    {
+      "buttons" : [
+        "Settings",
+        "Try a sample newsletter free",
+        "Keep something new",
+        "Today",
+        "Settings",
+        "Today",
+        "Later",
+        "Done",
+        "All saved",
+        "All",
+        "Go through your Shoebox",
+        "Close the Shoebox",
+        "Nothing in your Shoebox",
+        "Undo"
+      ],
+      "kind" : "labels",
+      "n" : 4,
+      "name" : "nothing-kept",
+      "texts" : [
+        "Shoebox. Keep it. It comes back to you.",
+        "Shoebox",
+        "Keep it. It comes back to you.",
+        "Nothing kept yet.",
+        "Share a page to Shoebox from Safari or any app, or tap + New below.",
+        "Shoebox",
+        "0 saved",
+        "Nothing here yet.",
+        "Done"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x1029750c0, {{32.0, 343.3}, {225.3, 20.3}}, label: 'Try a sample newsletter free'\nElement subtree:\n →Button, 0x1029750c0, {{32.0, 343.3}, {225.3, 20.3}}, label: 'Try a sample news",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Try a sample newsletter free",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 12.31,
+      "file" : "05-sample-opens-plus.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "sample-opens-plus",
+      "note" : "",
+      "t" : 66.799999999999997
+    },
+    {
+      "buttons" : [
+        "Close",
+        "Add Shoebox to Contacts, So Mail fills in your address",
+        "Auto-forward from Gmail, Step by step, about 2 minutes",
+        "Mail rule for iCloud, Only the school's email moves",
+        "Try one newsletter free",
+        "Paste a newsletter to see it work",
+        "Buy Shoebox Plus"
+      ],
+      "kind" : "labels",
+      "n" : 5,
+      "name" : "sample-opens-plus",
+      "texts" : [
+        "One newsletter in.\nEvery date out.",
+        "Forward school email to your own Shoebox address. Your first newsletter is free.",
+        "SET UP ONCE",
+        "Add Shoebox to Contacts",
+        "So Mail fills in your address",
+        "Auto-forward from Gmail",
+        "Step by step, about 2 minutes",
+        "Mail rule for iCloud",
+        "Only the school's email moves",
+        "Then $9.99 once · Family Sharing · No subscription",
+        "Email posts read best with Apple Intelligence on this iPhone. Everything still works without it."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x101d74700, {{24.0, 333.7}, {354.0, 62.3}}, label: 'Add Shoebox to Contacts, So Mail fills in your address'\nElement subtree:\n →Button, 0x101d74700, {{24.0, 333.7}, {354.0, 62.3}},",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Add Shoebox to Contacts, with no address",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 13.869999999999999,
+      "file" : "06-contact-without-address.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "contact-without-address",
+      "note" : "",
+      "t" : 80.599999999999994
+    },
+    {
+      "buttons" : [
+        "Close",
+        "Add Shoebox to Contacts, So Mail fills in your address",
+        "Auto-forward from Gmail, Step by step, about 2 minutes",
+        "Mail rule for iCloud, Only the school's email moves",
+        "Try one newsletter free",
+        "Paste a newsletter to see it work",
+        "Buy Shoebox Plus"
+      ],
+      "kind" : "labels",
+      "n" : 6,
+      "name" : "contact-without-address",
+      "texts" : [
+        "One newsletter in.\nEvery date out.",
+        "Forward school email to your own Shoebox address. Your first newsletter is free.",
+        "SET UP ONCE",
+        "Add Shoebox to Contacts",
+        "So Mail fills in your address",
+        "Auto-forward from Gmail",
+        "Step by step, about 2 minutes",
+        "Mail rule for iCloud",
+        "Only the school's email moves",
+        "Then $9.99 once · Family Sharing · No subscription",
+        "Email posts read best with Apple Intelligence on this iPhone. Everything still works without it."
+      ]
+    }
+  ]
+}

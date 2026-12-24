@@ -1,0 +1,141 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2 -derivedDataPath build "-only-testing:ShoeboxUITests/ShowStoppers/testN1_StartSavingLinks"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+2026-12-24 09:15:49.096268+0000 ShoeboxUITests-Runner[53847:143748] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 09:15:54.553.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 09:15:54.592.
+Test Suite 'ShowStoppers' started at 2026-12-24 09:15:54.593.
+Test Case '-[ShoeboxUITests.ShowStoppers testN1_StartSavingLinks]' started.
+    t =     0.01s Start Test at 2026-12-24 09:15:54.608
+    t =     0.11s Set Up
+    t =     0.20s Terminate com.grahamdeno.shoebox:0
+    t =     0.21s Open com.grahamdeno.shoebox
+    t =     0.21s     Launch com.grahamdeno.shoebox
+2026-12-24 09:15:55.259 xcodebuild[53475:142484] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 09:15:55.259 xcodebuild[53475:142484] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    10.77s         Setting up automation session
+    t =    22.43s         Wait for com.grahamdeno.shoebox to idle
+    t =    30.06s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    30.38s Waiting 4.0s for "Start saving links" Button to exist
+    t =    31.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Start saving links" Button`
+    t =    31.41s         Checking existence of `"Start saving links" Button`
+    t =    31.50s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    31.59s Find: Descendants matching type Button
+    t =    31.59s Find: Elements matching predicate '"Start saving links" IN identifiers'
+    t =    31.88s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    31.97s Find: Descendants matching type Button
+    t =    31.97s Find: Elements matching predicate '"Start saving links" IN identifiers'
+    t =    31.98s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    32.07s Find: Descendants matching type Button
+    t =    32.08s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    32.29s Find the "Start saving links" Button
+    t =    32.63s Tap "Start saving links" Button
+    t =    32.63s     Wait for com.grahamdeno.shoebox to idle
+    t =    32.66s     Find the "Start saving links" Button
+    t =    32.84s     Check for interrupting elements affecting "Start saving links" Button
+    t =    33.21s     Synthesize event
+    t =    33.69s     Wait for com.grahamdeno.shoebox to idle
+    t =    35.85s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    35.96s Waiting 4.0s for "Go to Today" Button to exist
+    t =    36.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to Today" Button`
+    t =    36.99s         Checking existence of `"Go to Today" Button`
+    t =    37.04s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    37.07s Find: Descendants matching type Button
+    t =    37.08s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    37.29s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    37.33s Find: Descendants matching type Button
+    t =    37.33s Find: Elements matching predicate '"Go to Today" IN identifiers'
+    t =    37.33s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    37.37s Find: Descendants matching type Button
+    t =    37.37s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    37.47s Find the "Go to Today" Button
+    t =    37.58s Tap "Go to Today" Button
+    t =    37.58s     Wait for com.grahamdeno.shoebox to idle
+    t =    37.60s     Find the "Go to Today" Button
+    t =    37.68s     Check for interrupting elements affecting "Go to Today" Button
+    t =    37.76s     Synthesize event
+    t =    38.15s     Wait for com.grahamdeno.shoebox to idle
+    t =    42.58s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    43.36s Waiting 4.0s for "Done" Button to exist
+    t =    44.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    44.39s         Checking existence of `"Done" Button`
+    t =    44.47s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    44.95s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    45.19s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    45.39s Find: Descendants matching type Button
+    t =    45.39s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    45.41s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    45.63s Find: Descendants matching type Button
+    t =    45.64s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    46.33s Find the "Done" Button
+    t =    46.51s Tap "Done" Button
+    t =    46.51s     Wait for com.grahamdeno.shoebox to idle
+    t =    46.54s     Find the "Done" Button
+    t =    46.63s     Check for interrupting elements affecting "Done" Button
+    t =    46.87s     Synthesize event
+    t =    47.24s     Wait for com.grahamdeno.shoebox to idle
+    t =    54.65s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    54.90s Waiting 4.0s for "Try a sample newsletter free" Button to exist
+    t =    55.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Try a sample newsletter free" Button`
+    t =    55.92s         Checking existence of `"Try a sample newsletter free" Button`
+    t =    56.22s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    56.39s Find: Descendants matching type Button
+    t =    56.39s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    56.87s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    57.32s Find: Descendants matching type Button
+    t =    57.32s Find: Elements matching predicate '"Try a sample newsletter free" IN identifiers'
+    t =    57.39s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    57.62s Find: Descendants matching type Button
+    t =    57.63s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    58.07s Find the "Try a sample newsletter free" Button
+    t =    58.31s Tap "Try a sample newsletter free" Button
+    t =    58.31s     Wait for com.grahamdeno.shoebox to idle
+    t =    58.37s     Find the "Try a sample newsletter free" Button
+    t =    58.52s     Check for interrupting elements affecting "Try a sample newsletter free" Button
+    t =    58.74s     Synthesize event
+    t =    59.10s     Wait for com.grahamdeno.shoebox to idle
+    t =    66.96s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    67.49s Waiting 4.0s for Button (First Match) to exist
+    t =    68.51s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    68.51s         Checking existence of `Button (First Match)`
+    t =    69.29s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    70.01s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    70.34s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    70.72s Find: Descendants matching type Button
+    t =    70.73s Find: Elements matching predicate 'label BEGINSWITH "Add Shoebox to Contacts"'
+    t =    70.74s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    71.12s Find: Descendants matching type Button
+    t =    71.13s Requesting snapshot of accessibility hierarchy for app with pid 54475
+    t =    72.36s Find the "Add Shoebox to Contacts, So Mail fills in your address" Button
+    t =    73.01s Tap "Add Shoebox to Contacts, So Mail fills in your address" Button
+    t =    73.01s     Wait for com.grahamdeno.shoebox to idle
+    t =    73.02s     Find the "Add Shoebox to Contacts, So Mail fills in your address" Button
+    t =    74.01s     Check for interrupting elements affecting "Add Shoebox to Contacts, So Mail fills in your address" Button
+    t =    74.31s     Synthesize event
+    t =    74.67s     Wait for com.grahamdeno.shoebox to idle
+    t =    80.84s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    81.54s Tear Down
+Test Case '-[ShoeboxUITests.ShowStoppers testN1_StartSavingLinks]' passed (83.616 seconds).
+Test Suite 'ShowStoppers' passed at 2026-12-24 09:17:18.223.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.616 (83.629) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 09:17:18.225.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.616 (83.632) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 09:17:18.226.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.616 (83.674) seconds
+2026-12-24 09:17:20.413 xcodebuild[53475:142484] [MT] IDETestOperationsObserverDebug: 101.801 elapsed -- Testing started completed.
+2026-12-24 09:17:20.413 xcodebuild[53475:142484] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 09:17:20.413 xcodebuild[53475:142484] [MT] IDETestOperationsObserverDebug: 101.801 sec, +101.800 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_09-15-36-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
