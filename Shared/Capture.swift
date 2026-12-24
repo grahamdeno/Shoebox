@@ -54,19 +54,26 @@ enum Capture {
     }
 
     /// Where a new save goes (SPEC 3, rules 1 and 6; 1.0.1 item D, November 19).
-    /// - A reason that names a time ("weekend", "Monday"): it waits until then, as the return line said.
+    /// - A reason that names a time ("weekend", "Monday"): it waits until then, as the return line said. Never past the
+    ///   day the post itself is about: then its own mornings hold.
     /// - Otherwise it is on Today now, the day it is kept. A dated one is then back 5 days before and every day until
     ///   put away; an undated one is back tomorrow once flicked up.
     static func place(_ s: Save, note: String, now: Date) {
         let planner = LaterPlanner()
         DateReader.apply(to: s)
-        if let when = planner.match(words: note, now: now) {
+        if let when = planner.match(words: note, now: now), !missesItsDay(s, back: when.date, now: now) {
             s.status = .away
             s.returnDate = when.date
             return
         }
         s.status = .today
         s.returnDate = nil
+    }
+
+    private static func missesItsDay(_ s: Save, back: Date, now: Date) -> Bool {
+        guard let event = s.eventDate else { return false }
+        let day = Calendar.current.startOfDay(for: event)
+        return day >= Calendar.current.startOfDay(for: now) && Calendar.current.startOfDay(for: back) > day
     }
 
     /// A page's own text arrived after the save was made: read its dates now. A save that is waiting

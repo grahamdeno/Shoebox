@@ -38,7 +38,8 @@ public struct ReturnWords: Sendable {
     /// What + New says before Keep: where the post goes, by the same rules.
     public func fresh(chosen: Date?, said: Date?, because: String?, event: Date?, now: Date) -> String {
         if let chosen { return "Back \(day(chosen, now: now)), as you asked." }
-        if let said { return "Back \(day(said, now: now))\(reason(because))." }
+        // A post is never sent past the day it is about.
+        if let said, event.map({ days(now, $0) < 0 || days(said, $0) >= 0 }) ?? true { return "Back \(day(said, now: now))\(reason(because))." }
         guard let event, let first = DatedReminders.next(after: now, event: event, calendar: calendar) else {
             return event == nil ? "On Today now. Later brings it back tomorrow." : "On Today now."
         }
@@ -62,10 +63,10 @@ public struct ReturnWords: Sendable {
         let back = "Back \(day(due, now: now))"
         if let because = f.because { return back + reason(because) + "." }
         if let event = f.event {
-            if days(event, due) > 0 { return "Its day is today. It moves to Done tomorrow." }
+            if days(now, event) == 0 { return "Its day is today. It moves to Done tomorrow." }
             if isFirst(due, of: event) { return back + ", 5 days before." }
             if days(due, event) == 0 { return back + ", on the day." }
-            if days(due, event) < DatedReminders.daysBefore { return back + ", and every day until its day." }
+            if (1..<DatedReminders.daysBefore).contains(days(due, event)) { return back + ", and every day until its day." }
         }
         return back + (f.passed ? ", because you chose Later." : ", as you asked.")
     }

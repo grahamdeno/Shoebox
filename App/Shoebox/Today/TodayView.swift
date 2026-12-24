@@ -36,10 +36,10 @@ struct TodayView: View {
     @State private var showAdd = false
     @State private var opened: OpenedPost?
     @State private var toast: Toast?
-    /// "Go through your Shoebox": the posts still to look at, how many there were, and the ones already looked at.
+    /// "Go through your Shoebox": the posts still to look at, all of them in order, and the ones already looked at.
     /// Its own walk, apart from the day's stack: a flick up only shows the next one and changes no dates.
     @State private var browseIds: [UUID] = []
-    @State private var browseTotal = 0
+    @State private var browseAll: [UUID] = []
     @State private var browsedIds: Set<UUID> = []
 
     // The gesture
@@ -98,6 +98,8 @@ struct TodayView: View {
         return browseIds.compactMap { byId[$0] }.filter { $0.deletedAt == nil && $0.status != .kept }
     }
     private var browsing: Bool { !browseQueue.isEmpty }
+    /// Which one is showing, counted from the first, so one marked Done elsewhere never moves the others.
+    private var browsePlace: Int { (browseQueue.first.flatMap { browseAll.firstIndex(of: $0.id) } ?? 0) + 1 }
     /// At the day's end: posts not seen today and not yet gone through.
     private var browsable: [Save] {
         rules.library(all, now: now).filter { s in
@@ -182,8 +184,8 @@ struct TodayView: View {
                         .opacity(flyOpacity * (1 - Double(rise)))
                         .gesture(welcomeGesture(height: height))
                         .accessibilityElement(children: .combine)
-                        .accessibilityAction(named: "Next one") { welcomeMove(up: true, height: height) }
-                        .accessibilityAction(named: "Put away") { welcomeMove(up: false, height: height) }
+                        .accessibilityAction(named: "Later") { welcomeMove(up: true, height: height) }
+                        .accessibilityAction(named: "Done") { welcomeMove(up: false, height: height) }
                         .accessibilityIdentifier("today.welcome")
                         .accessibilityHidden(pull.progress >= 0.98)
                     hints
@@ -343,7 +345,8 @@ struct TodayView: View {
     private func card(_ save: Save, _ geo: GeometryProxy) -> some View {
         PostCard(save: save, now: now, insets: geo.safeAreaInsets, bottomRoom: Self.stripHeight + 72,
                  stillWantThis: save.eventDate == nil && SkipLog.shared.count(save.id) >= 3,
-                 looking: browsing)
+                 looking: browsing,
+                 waitsItsTurn: rules.isOnToday(save, now: now) && !pickIds.contains(save.id.uuidString))
             .ignoresSafeArea()
             .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             .ignoresSafeArea()
@@ -382,7 +385,9 @@ struct TodayView: View {
                 }
                 Spacer()
                 if browsing {
-                    Text("Shoebox, \(max(1, browseTotal - browseQueue.count + 1)) of \(browseTotal)")
+                    Text("Shoebox, \(browsePlace) of \(browseAll.count)")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .typeRole(.meta)
                         .monospacedDigit()
                         .opacity(0.92)
@@ -1090,7 +1095,7 @@ struct TodayView: View {
             try? context.save()
             WidgetFeed.update(context)
             // Still going through the Shoebox, or that was its last post: back where it was.
-            if let place, browseTotal > 0, browsedIds.contains(save.id) {
+            if let place, !browseAll.isEmpty, browsedIds.contains(save.id) {
                 browseIds.insert(save.id, at: min(place, browseIds.count))
                 browsedIds.remove(save.id)
             }
@@ -1136,7 +1141,7 @@ struct TodayView: View {
     private func startBrowsing(_ posts: [Save]) {
         guard !posts.isEmpty else { return }
         browseIds = posts.map(\.id)
-        browseTotal = posts.count
+        browseAll = browseIds
         away = nil
         toast = nil
         UISelectionFeedbackGenerator().selectionChanged()
@@ -1154,7 +1159,7 @@ struct TodayView: View {
 
     private func endBrowsing() {
         browseIds = []
-        browseTotal = 0
+        browseAll = []
         slide = 0
         revealed = false
     }

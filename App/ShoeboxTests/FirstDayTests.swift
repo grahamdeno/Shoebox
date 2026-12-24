@@ -58,7 +58,7 @@ final class FirstDayTests: XCTestCase {
     }
 
     func testTheReturnLineSaysOnTodayNowWhenNothingNamesATime() {
-        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "On Today now")
+        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "On Today now. Later brings it back tomorrow.")
         let s = Save(title: "A note", createdAt: now)
         Capture.place(s, note: "", now: now)
         XCTAssertEqual(ReturnLine.kept(s, now: now), "On Today now")

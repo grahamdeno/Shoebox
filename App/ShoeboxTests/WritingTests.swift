@@ -6,7 +6,7 @@ final class WritingTests: XCTestCase {
 
     func testAutomaticLetsTheWordsDecide() {
         XCTAssertNil(ReturnChoice.auto.start(now: now))
-        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "On Today now")
+        XCTAssertEqual(ReturnLine.text(.auto, event: nil, why: "", now: now), "On Today now. Later brings it back tomorrow.")
     }
 
     func testChoicesStartInTheMorning() throws {
@@ -45,13 +45,36 @@ final class WritingTests: XCTestCase {
 
     func testADatedSaveSaysWhenItComesBack() throws {
         let event = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: 12, to: now))
-        XCTAssertTrue(ReturnLine.text(.auto, event: event, why: "", now: now).hasSuffix("· 5 days before"))
-        XCTAssertTrue(ReturnLine.text(.auto, event: event, why: "", now: now).hasPrefix("Back "))
+        XCTAssertTrue(ReturnLine.text(.auto, event: event, why: "", now: now).hasSuffix(", 5 days before."))
+        XCTAssertTrue(ReturnLine.text(.auto, event: event, why: "", now: now).hasPrefix("On Today now, then back "))
     }
 
     func testAReasonThatNamesATimeWins() {
         let line = ReturnLine.text(.auto, event: nil, why: "Read this weekend", now: now)
-        XCTAssertEqual(line, "Back this weekend")
+        XCTAssertTrue(line.hasPrefix("Back "), line)
+        XCTAssertTrue(line.hasSuffix(": you said weekend."), line)
+    }
+
+    /// Edit, When, Next week on a post about this week: back on its day, not after it.
+    func testAChosenDayNeverPassesTheDayThePostIsAbout() throws {
+        let cal = Calendar.current
+        let event = try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)))
+        let late = try XCTUnwrap(cal.date(byAdding: .day, value: 9, to: now))
+        let held = try XCTUnwrap(ReturnChoice.day(late).start(now: now, about: event))
+        XCTAssertTrue(cal.isDate(held, inSameDayAs: event))
+        XCTAssertEqual(ReturnChoice.day(late).start(now: now, about: nil), ReturnChoice.day(late).start(now: now))
+        let far = try XCTUnwrap(cal.date(byAdding: .day, value: 20, to: now))
+        XCTAssertEqual(ReturnChoice.day(late).start(now: now, about: far), ReturnChoice.day(late).start(now: now))
+    }
+
+    func testANoteNeverSendsAPostPastItsOwnDay() throws {
+        let cal = Calendar.current
+        let tomorrow = try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: now))
+        let words = "Picture day " + tomorrow.formatted(.dateTime.month(.wide).day())
+        let s = Save(title: words, createdAt: now)
+        Capture.place(s, note: "next week", now: now)
+        XCTAssertNotNil(s.eventDate)
+        XCTAssertEqual(s.status, .today)
     }
 
     func testPhotoTextBecomesATitleAndDetails() throws {

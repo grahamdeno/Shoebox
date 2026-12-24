@@ -143,25 +143,25 @@ struct AddSheet: View {
         }
     }
 
+    /// The day the post itself is about. The note is left out: a day named there is when it comes back, not an event,
+    /// and an event would move to Done on its own the day after.
     private var parsed: ParsedDate? {
-        let words = [text, why].joined(separator: " ")
-        return DateParse.read(words, now: Clock.now) ?? DateReader.read(words, created: Clock.now).map {
+        DateParse.read(text, now: Clock.now) ?? DateReader.read(text, created: Clock.now).map {
             ParsedDate(date: $0.event, hasTime: $0.hasTime, phrase: "", label: DateParse.previewLabel($0.event, now: Clock.now))
         }
     }
 
     private var preview: String? {
         let now = Clock.now
-        let chosen = choice.start(now: now)
-        guard chosen != nil || parsed != nil || canKeep else { return nil }
-        let said = LaterPlanner().match(words: why, now: now)
-        return ReturnWords().fresh(chosen: chosen, said: said?.date, because: said?.reason, event: parsed?.date, now: now)
+        guard choice.start(now: now) != nil || canKeep else { return nil }
+        return ReturnLine.text(choice, event: parsed?.date, why: why, now: now)
     }
 
     /// The first chip under When: the day the note names, or the day the words are about, which it comes back before.
-    private func autoLabel(_ parsed: ParsedDate) -> String {
-        let label = DateParse.previewLabel(parsed.date, now: Clock.now)
-        return LaterPlanner().match(words: why, now: Clock.now) == nil ? "Before \(label)" : label
+    private var autoLabel: String? {
+        let now = Clock.now
+        if let said = LaterPlanner().match(words: why, now: now) { return DateParse.previewLabel(said.date, now: now) }
+        return parsed.map { "Before \(DateParse.previewLabel($0.date, now: now))" }
     }
 
     private var whenChips: some View {
@@ -171,8 +171,8 @@ struct AddSheet: View {
             ("Next week", .nextWeek),
         ]
         return VStack(alignment: .leading, spacing: 8) {
-            if let parsed {
-                chip(autoLabel(parsed), on: choice == .auto) { choice = .auto }
+            if let autoLabel {
+                chip(autoLabel, on: choice == .auto) { choice = .auto }
             }
             HStack {
                 ForEach(chips, id: \.0) { name, value in
