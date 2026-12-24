@@ -1,0 +1,154 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath build "-only-testing:ShoeboxUITests/Journeys/test01b_WelcomePost"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ShoeboxCore: /Users/runner/work/Shoebox/Shoebox/Core
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-24 14:52:52.490153+0000 ShoeboxUITests-Runner[26780:74706] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 14:52:58.044.
+Test Suite 'ShoeboxUITests.xctest' started at 2026-12-24 14:52:58.045.
+Test Suite 'Journeys' started at 2026-12-24 14:52:58.045.
+Test Case '-[ShoeboxUITests.Journeys test01b_WelcomePost]' started.
+    t =     0.01s Start Test at 2026-12-24 14:52:58.051
+    t =     0.16s Set Up
+    t =     0.20s Terminate com.grahamdeno.shoebox:0
+    t =     0.20s Open com.grahamdeno.shoebox
+    t =     0.21s     Launch com.grahamdeno.shoebox
+    t =    12.06s         Setting up automation session
+    t =    13.80s         Wait for com.grahamdeno.shoebox to idle
+    t =    18.58s Waiting 1.2s for "today.comingUp.next" Button to exist
+    t =    19.67s     Checking `Expect predicate `existsNoRetry == 1` for object "today.comingUp.next" Button`
+    t =    19.67s         Checking existence of `"today.comingUp.next" Button`
+    t =    20.06s         Capturing element debug description
+    t =    20.07s     Checking existence of `"today.comingUp.next" Button`
+    t =    20.20s Collecting debug information to assist test failure triage
+    t =    20.20s     Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    25.23s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354384000.10)
+    t =    25.28s Checking existence of `"Later" StaticText`
+    t =    25.31s Find the "Later" StaticText
+    t =    25.38s Find the "Later" StaticText
+    t =    25.41s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4356881392.37)
+    t =    25.44s Checking existence of `"Today" Button`
+    t =    25.49s Find the "Today" Button
+    t =    25.57s Find the "Today" Button
+    t =    25.61s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4357234432.38)
+    t =    25.68s Checking existence of `"Settings" Button`
+    t =    25.81s Find the "Settings" Button
+    t =    25.85s Find the "Settings" Button
+    t =    25.89s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4357176048.39)
+    t =    25.95s Checking existence of `"Shoebox" StaticText`
+    t =    25.98s Find the "Shoebox" StaticText
+    t =    26.02s Find the "Shoebox" StaticText
+    t =    26.06s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354276656.21)
+    t =    26.13s Checking existence of `"Or tap Later and Done below. This one is only for practice." StaticText`
+    t =    26.16s Find the "Or tap Later and Done below. This one is only for practice." StaticText
+    t =    26.21s Find the "Or tap Later and Done below. This one is only for practice." StaticText
+    t =    26.24s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4357234432.38)
+    t =    26.29s Checking existence of `"Settings" Button`
+    t =    26.32s Find the "Settings" Button
+    t =    26.35s Find the "Settings" Button
+    t =    26.38s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354254928.27)
+    t =    26.44s Checking existence of `"Done" StaticText`
+    t =    26.46s Find the "Done" StaticText
+    t =    26.50s Find the "Done" StaticText
+    t =    26.52s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4356881392.37)
+    t =    26.56s Checking existence of `"Today" Button`
+    t =    26.59s Find the "Today" Button
+    t =    26.65s Find the "Today" Button
+    t =    26.70s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354158560.20)
+    t =    26.80s Checking existence of `"Flick up for later. Pull down when it's done." StaticText`
+    t =    26.84s Find the "Flick up for later. Pull down when it's done." StaticText
+    t =    26.89s Find the "Flick up for later. Pull down when it's done." StaticText
+    t =    26.92s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354267856.23)
+    t =    26.98s Checking existence of `"New" StaticText`
+    t =    27.00s Find the "New" StaticText
+    t =    27.03s Find the "New" StaticText
+    t =    27.07s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354253408.25)
+    t =    27.11s Checking existence of `"Later" StaticText`
+    t =    27.14s Find the "Later" StaticText
+    t =    27.19s Find the "Later" StaticText
+    t =    27.23s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354384000.10)
+    t =    27.30s Checking existence of `"Later" StaticText`
+    t =    27.33s Find the "Later" StaticText
+    t =    27.37s Find the "Later" StaticText
+    t =    27.40s Find the Any (Descendant with identity binding to AX element pid: 26938, elementOrHash.elementID: 4354187344.17)
+    t =    27.45s Checking existence of `Other`
+    t =    27.47s Find the Other
+    t =    27.50s Find the Other
+    t =    27.53s Find the Target Application 'com.grahamdeno.shoebox'
+    t =    27.63s Waiting 4.0s for StaticText (First Match) to exist
+    t =    28.64s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    28.65s         Checking existence of `StaticText (First Match)`
+    t =    28.67s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    28.85s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    28.91s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    28.96s Find: Descendants matching type StaticText
+    t =    28.96s Find: Elements matching predicate 'label CONTAINS[c] "Pull down when it"'
+    t =    28.97s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    29.01s Find: Descendants matching type StaticText
+    t =    29.02s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    29.20s Tap Target Application 'com.grahamdeno.shoebox'[0.50, 0.40]
+    t =    29.20s     Wait for com.grahamdeno.shoebox to idle
+    t =    29.20s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    29.23s     Check for interrupting elements affecting "Shoebox" Application
+    t =    29.28s     Synthesize event
+    t =    29.28s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    29.30s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    29.36s         Find the Target Application 'com.grahamdeno.shoebox'
+    t =    29.70s     Wait for com.grahamdeno.shoebox to idle
+    t =    30.52s Checking existence of `"Close" Button`
+    t =    30.86s Swipe left Target Application 'com.grahamdeno.shoebox'
+    t =    30.87s     Wait for com.grahamdeno.shoebox to idle
+    t =    30.87s     Find the Target Application 'com.grahamdeno.shoebox'
+    t =    30.95s     Check for interrupting elements affecting "Shoebox" Application
+    t =    31.01s     Synthesize event
+    t =    31.45s     Wait for com.grahamdeno.shoebox to idle
+    t =    32.06s Checking existence of `"today.delete" Button`
+    t =    32.12s Waiting 4.0s for "Done" Button to exist
+    t =    33.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    33.16s         Checking existence of `"Done" Button`
+    t =    33.23s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    33.35s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    33.41s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    33.46s Find: Descendants matching type Button
+    t =    33.46s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    33.46s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    33.51s Find: Descendants matching type Button
+    t =    33.52s Requesting snapshot of accessibility hierarchy for app with pid 26938
+    t =    33.71s Find the "Done" Button
+    t =    33.78s Tap "Done" Button
+    t =    33.78s     Wait for com.grahamdeno.shoebox to idle
+    t =    33.78s     Find the "Done" Button
+    t =    33.81s     Check for interrupting elements affecting "Done" Button
+    t =    33.85s     Synthesize event
+    t =    34.47s     Wait for com.grahamdeno.shoebox to idle
+    t =    35.77s Waiting 2.0s for "Undo" Button to exist
+    t =    36.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    36.82s         Checking existence of `"Undo" Button`
+    t =    42.37s Checking existence of `StaticText (First Match)`
+    t =    42.48s Checking existence of `"today.settings" Button`
+    t =    42.55s Tear Down
+Test Case '-[ShoeboxUITests.Journeys test01b_WelcomePost]' passed (42.903 seconds).
+Test Suite 'Journeys' passed at 2026-12-24 14:53:40.953.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.903 (42.908) seconds
+Test Suite 'ShoeboxUITests.xctest' passed at 2026-12-24 14:53:40.954.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.903 (42.909) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 14:53:40.954.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.903 (42.910) seconds
+2026-12-24 14:53:42.093 xcodebuild[25439:71534] [MT] IDETestOperationsObserverDebug: 59.258 elapsed -- Testing started completed.
+2026-12-24 14:53:42.093 xcodebuild[25439:71534] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 14:53:42.093 xcodebuild[25439:71534] [MT] IDETestOperationsObserverDebug: 59.258 sec, +59.258 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Shoebox/Shoebox/build/Logs/Test/Test-ShoeboxAudit-2026.12.24_14-52-37-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
