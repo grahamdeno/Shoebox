@@ -72,9 +72,33 @@ final class WritingTests: XCTestCase {
         let tomorrow = try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: now))
         let words = "Picture day " + tomorrow.formatted(.dateTime.month(.wide).day())
         let s = Save(title: words, createdAt: now)
-        Capture.place(s, note: "next week", now: now)
+        // Monday, November 2: the weekend is after a Tuesday event, and before one on the 20th.
+        Capture.place(s, note: "weekend", now: now)
         XCTAssertNotNil(s.eventDate)
         XCTAssertEqual(s.status, .today)
+        let later = Save(title: "Picture day November 20", createdAt: now)
+        Capture.place(later, note: "weekend", now: now)
+        XCTAssertNotNil(later.eventDate)
+        XCTAssertEqual(later.status, .away)
+    }
+
+    /// + New and the share sheet promise what Keep does: a written date in the note is a deadline, "weekend" is not.
+    func testOnlyAWrittenDateInTheNoteMakesAnEvent() throws {
+        for (note, dated) in [("by November 20", true), ("weekend", false), ("Read this Monday", false)] {
+            let s = Save(title: "Passport form", note: note, createdAt: now)
+            Capture.place(s, note: note, now: now)
+            XCTAssertEqual(s.eventDate != nil, dated, note)
+            XCTAssertEqual(DateReader.writtenDate(inNote: note, created: now)?.event, s.eventDate, note)
+        }
+    }
+
+    func testChoosingTheEventsOwnDayKeepsItsDate() throws {
+        let cal = Calendar.current
+        let s = Save(title: "Dentist", createdAt: now)
+        s.eventDate = cal.startOfDay(for: try XCTUnwrap(cal.date(byAdding: .day, value: 1, to: now)))
+        ReturnChoice.tomorrow.apply(to: [s], now: now)
+        XCTAssertEqual(s.status, .away)
+        XCTAssertNotNil(s.eventDate)
     }
 
     func testPhotoTextBecomesATitleAndDetails() throws {

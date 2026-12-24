@@ -227,7 +227,10 @@ struct ShareSheet: View {
         
     }
 
-    private var event: Date? { DateReader.read(model.title, created: Clock.now)?.event }
+    private var event: Date? {
+        DateReader.read(model.title, created: Clock.now)?.event
+            ?? DateReader.writtenDate(inNote: model.why, created: Clock.now)?.event
+    }
 
     /// The same surface as Keep something: what was found is the post, your reason goes under it.
     private var surface: some View {

@@ -285,6 +285,8 @@ struct EditSheet: View {
     }
 
     private func setWhen(_ c: ReturnChoice) {
+        // A date just changed on screen counts now, not a second later.
+        commit()
         let now = Clock.now
         // Held to the day the post is about: no choice stays lit, and the line under them says when it is back.
         choice = c.start(now: now, about: save.eventDate) == c.start(now: now) ? c : .auto

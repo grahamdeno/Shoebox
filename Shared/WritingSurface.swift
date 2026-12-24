@@ -240,7 +240,7 @@ enum ReturnChoice: Equatable {
             s.seenOn = nil
             // A date read from the words that falls before the day you chose would retire the post
             // before it ever shows. The day you chose is the one that counts.
-            if let event = s.eventDate, event < start {
+            if let event = s.eventDate, calendar.startOfDay(for: event) < calendar.startOfDay(for: start) {
                 s.eventDate = nil
                 s.eventHasTime = false
                 s.otherDatesRaw = ""
