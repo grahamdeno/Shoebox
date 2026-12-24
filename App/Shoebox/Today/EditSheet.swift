@@ -180,6 +180,13 @@ struct EditSheet: View {
                 pill("Next week", on: choice == .nextWeek) { setWhen(.nextWeek) }
                 pill("Put away", on: save.status == .kept) { setWhen(.kept) }
             }
+            if let back = save.returnsLine(now: Clock.now) {
+                Text(back)
+                    .scaledFont(size: 15)
+                    .foregroundStyle(Theme.onPhoto.opacity(0.75))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("edit.returns")
+            }
         }
         .padding(.top, 8)
     }
@@ -278,20 +285,22 @@ struct EditSheet: View {
     }
 
     private func setWhen(_ c: ReturnChoice) {
-        choice = c
+        let now = Clock.now
+        // Held to the day the post is about: no choice stays lit, and the line under them says when it is back.
+        choice = c.start(now: now, about: save.eventDate) == c.start(now: now) ? c : .auto
         applyWhen(c)
     }
 
     // MARK: When it comes back
 
     /// A day you chose: the post waits in the Shoebox until that morning, then comes out on Today. Its date, if it
-    /// has one, is kept. "Let my words decide" puts it back where it was.
+    /// has one, is kept, and it never waits past that date. "Let my words decide" puts it back where it was.
     private func applyWhen(_ c: ReturnChoice) {
         guard !deleted, save.deletedAt == nil, save.modelContext != nil else { return }
         let now = Clock.now
-        if let start = c.start(now: now), start > now {
-            save.status = .away
-            save.returnDate = start
+        if let start = c.start(now: now, about: save.eventDate) {
+            save.status = start > now ? .away : .today
+            save.returnDate = start > now ? start : nil
             save.seenOn = nil
         } else {
             save.status = startStatus

@@ -14,6 +14,8 @@ struct PostCard: View {
     var stillWantThis = false
     /// Going through the Shoebox: only looking, so the line leaves out what Later would do.
     var looking = false
+    /// Not among the day's posts: the daily limit holds it until its turn.
+    var waitsItsTurn = false
 
     /// A saved photo, a link preview, or a stock picture when pictures are on.
     private var showsPhoto: Bool {
@@ -88,7 +90,7 @@ struct PostCard: View {
                     .foregroundStyle(quiet)
                     .lineLimit(4)
             }
-            if let back = save.returnsLine(now: now, offersLater: !looking) {
+            if let back = save.returnsLine(now: now, offersLater: !looking, waitsItsTurn: waitsItsTurn) {
                 Label(back, systemImage: "bell")
                     .typeRole(.meta)
                     .foregroundStyle(quiet)
@@ -160,7 +162,8 @@ extension Save {
 
     /// When this post comes back and why, in one line, for every post not Done. `offersLater` adds where Later sends an
     /// undated post; going through the Shoebox leaves it out, because looking changes nothing there.
-    func returnsLine(now: Date, calendar: Calendar = .current, skips: SkipLog = .shared, offersLater: Bool = true) -> String? {
+    func returnsLine(now: Date, calendar: Calendar = .current, skips: SkipLog = .shared, offersLater: Bool = true,
+                     waitsItsTurn: Bool = false) -> String? {
         guard status != .kept, deletedAt == nil else { return nil }
         let planner = LaterPlanner(calendar: calendar)
         let due = status == .away ? returnDate : nil
@@ -177,7 +180,8 @@ extension Save {
             facts.ifLaterBecause = said?.reason
         }
         guard let line = ReturnWords(calendar: calendar).line(facts, now: now) else { return nil }
-        return line.isEmpty ? "On Today now." : line
+        guard line.isEmpty else { return line }
+        return waitsItsTurn ? "On Today when its turn comes: the oldest come out first." : "On Today now."
     }
 
     /// Who this post is for, split into names. Empty when it is personal.

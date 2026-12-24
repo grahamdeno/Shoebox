@@ -69,6 +69,14 @@ struct ReturnWordsTests {
         #expect(words.line(.init(event: at(5), due: at(5), passed: true), now: now) == "Back tomorrow, on the day.")
     }
 
+    /// A day chosen past the event: never "its day is today" on another day, never "every day until".
+    @Test func aDayPastTheEventIsSaidPlainly() {
+        #expect(words.line(.init(event: at(7), due: at(9)), now: now) == "Back Monday, as you asked.")
+        #expect(words.line(.init(event: at(4), due: at(5), passed: true), now: now) == "Its day is today. It moves to Done tomorrow.")
+        #expect(words.fresh(chosen: nil, said: at(7), because: "you said weekend", event: at(5), now: now)
+            == "On Today now, and every day until tomorrow.")
+    }
+
     @Test func postsOnTodaySayWhyTheyAreHere() {
         #expect(words.line(.init(event: at(4, 17)), now: now) == "Here because it's today.")
         #expect(words.line(.init(event: at(5)), now: now) == "Here every day until it's Done: it's tomorrow.")

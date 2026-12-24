@@ -90,6 +90,8 @@ final class AuditFindingsTests: XCTestCase {
         let plain = Save(title: "No date", createdAt: now)
         XCTAssertEqual(plain.returnsLine(now: now), "Later brings it back tomorrow.")
         XCTAssertEqual(plain.returnsLine(now: now, offersLater: false), "On Today now.")
+        XCTAssertEqual(plain.returnsLine(now: now, offersLater: false, waitsItsTurn: true),
+                       "On Today when its turn comes: the oldest come out first.")
         SaveActions().pass(plain, now: now)
         XCTAssertEqual(plain.returnsLine(now: now), "Back tomorrow, because you chose Later.")
 
