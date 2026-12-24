@@ -6,25 +6,24 @@ on:
     branches: ["audit/show-stoppers-1.2"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   walk:
     if: contains(github.event.head_commit.message, '[walk]')
-    runs-on: macos-26-intel
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - group: first-run
-            tests: testN1_StartSavingLinks testN2_SampleNewsletter testN6_WhyItComesBack
-          - group: shoebox
-            tests: testN3_WholeShoebox testN3b_EndOfDay
-          - group: moves
-            tests: testN4_NextPost testN5_LaterTheDayBefore
+          # The same walk on two kinds of Mac: whichever GitHub frees first is enough.
+          - runner: macos-26-intel
+            xcode: /Applications/Xcode_26.6.app
+          - runner: macos-15
+            xcode: /Applications/Xcode_26.3.app
     env:
-      XCODE_APP: /Applications/Xcode_26.6.app
+      XCODE_APP: ${{ matrix.xcode }}
       TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/audit-out
       TEST_RUNNER_AUDIT_CONFIG: pro-light
     steps:
@@ -46,7 +45,7 @@ jobs:
           xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
       - name: Walk
         run: |
-          for t in ${{ matrix.tests }}; do
+          for t in testN4_NextPost testN5_LaterTheDayBefore testN1_StartSavingLinks testN3b_EndOfDay testN2_SampleNewsletter testN3_WholeShoebox; do
             # Each walk starts on a phone that has never had Shoebox.
             xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
             xcrun simctl io "$SIM" recordVideo --codec h264 --force "audit-out/$t.mp4" & REC=$!
@@ -59,6 +58,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: show-stoppers-${{ matrix.group }}
+          name: show-stoppers-${{ matrix.runner }}
           path: audit-out
           retention-days: 14
+      - name: Publish to a results branch, as ux-audit.yml does with ci-audit
+        if: always()
+        run: |
+          cd audit-out
+          # GitHub refuses files over 100 MB; the artifact keeps the full recordings.
+          find . -name '*.mp4' -size +90M -print -delete
+          git init -q && git checkout -q -b ci-show-stoppers-${{ matrix.runner }}
+          git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm "Show stopper walk for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-show-stoppers-${{ matrix.runner }}

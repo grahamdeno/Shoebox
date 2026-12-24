@@ -17,7 +17,12 @@ final class ShowStoppers: XCTestCase {
 
     private let demo = ["-demo", "YES", "-demoDate", "2026-11-07"]
 
-    private func onComingUp(_ a: Audit) -> Bool { a.app.buttons["today.comingUp.next"].exists }
+    /// Found by its words: Coming up's own identifier covers the one on this button, so a search by identifier misses it.
+    private func next(_ a: Audit) -> XCUIElement {
+        a.app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Swipe up for' OR label == 'See Today'")).firstMatch
+    }
+
+    private func onComingUp(_ a: Audit) -> Bool { next(a).exists }
 
     private func drag(_ a: Audit, from: Double, to: Double, x: Double = 0.4) {
         a.app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: from))
@@ -35,7 +40,7 @@ final class ShowStoppers: XCTestCase {
         a.pause(1); a.shot("you-are-in"); a.labels("you-are-in")
         a.tap("Go to Today", a.app.buttons["Go to Today"])
         a.pause(2); a.shot("first-today"); a.labels("first-today")
-        a.tap("Done on the welcome post", a.app.buttons["Done"])
+        a.tap("Done on the welcome post", a.app.buttons["Done"].firstMatch)
         a.pause(6.5); a.shot("nothing-kept"); a.labels("nothing-kept")
         a.tap("Try a sample newsletter free", a.app.buttons["Try a sample newsletter free"])
         a.pause(1.5); a.shot("sample-opens-plus"); a.labels("sample-opens-plus")
@@ -55,7 +60,7 @@ final class ShowStoppers: XCTestCase {
         drag(a, from: 0.6, to: 0.25)
         a.pause(1.2); a.shot("after-swipe-up-on-list")
         a.check("swiping up on the list leaves Coming up, as it says", !onComingUp(a), severity: 4)
-        if onComingUp(a) { a.app.buttons["today.comingUp.next"].tap(); a.pause(1) }
+        if onComingUp(a) { next(a).tap(); a.pause(1) }
         for i in 1...5 {
             a.shot("post-\(i)"); a.labels("post-\(i)")
             let later = a.app.buttons["today.later"]
@@ -76,7 +81,7 @@ final class ShowStoppers: XCTestCase {
             a.shot("coming-up-swipe-\(i)")
             a.check("swipe \(i) up on the list leaves Coming up", !onComingUp(a), severity: 4)
         }
-        if onComingUp(a) { a.app.buttons["today.comingUp.next"].tap(); a.pause(1) }
+        if onComingUp(a) { next(a).tap(); a.pause(1) }
         a.shot("first-post"); a.labels("first-post")
         let go = a.app.buttons["Go through your Shoebox"]
         a.check("a post on Today offers the whole Shoebox", go.exists && go.isHittable, severity: 3)
@@ -92,6 +97,7 @@ final class ShowStoppers: XCTestCase {
         a.check("going through says where you are", a.counter != nil, severity: 3)
         for i in 1...3 { a.flickUp(); a.pause(1.1); a.shot("going-through-flick-\(i)"); a.labels("going-through-flick-\(i)") }
         a.app.buttons["today.box"].tap(); a.pause(1.2)
+        a.shot("shoebox-while-going-through")
         let today = a.app.buttons.matching(NSPredicate(format: "label == 'Today'")).firstMatch
         if today.exists { today.tap(); a.pause(1.2) }
         a.shot("after-tapping-today"); a.labels("after-tapping-today")
@@ -103,7 +109,7 @@ final class ShowStoppers: XCTestCase {
         let a = Audit("N3b-end-of-day")
         defer { a.finish() }
         launch(a, demo + ["-screen", "clear"])
-        if onComingUp(a) { a.shot("coming-up-again"); a.app.buttons["today.comingUp.next"].tap(); a.pause(1) }
+        if onComingUp(a) { a.shot("coming-up-again"); next(a).tap(); a.pause(1) }
         a.shot("end-of-day"); a.labels("end-of-day")
         guard a.tap("Go through your Shoebox", a.app.buttons["Go through your Shoebox"]) else { return }
         a.pause(1.2); a.shot("browse-1"); a.labels("browse-1")
@@ -115,7 +121,7 @@ final class ShowStoppers: XCTestCase {
         let a = Audit("N4-next-post")
         defer { a.finish() }
         launch(a, demo)
-        if onComingUp(a) { a.app.buttons["today.comingUp.next"].tap(); a.pause(1.5) }
+        if onComingUp(a) { next(a).tap(); a.pause(1.5) }
         a.shot("before")
         a.flickUp(); a.pause(2)
         a.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
@@ -138,18 +144,18 @@ final class ShowStoppers: XCTestCase {
         launch(a, base + ["-dayOffset", "0", "-replayReset", "YES"])
         launch(a, base + ["-dayOffset", "9"])
         a.shot("day-before-list"); a.labels("day-before-list")
-        if onComingUp(a) { a.app.buttons["today.comingUp.next"].tap(); a.pause(1) }
+        if onComingUp(a) { next(a).tap(); a.pause(1) }
         for _ in 0..<8 where !a.text(containing: "Picture day").exists { a.app.buttons["today.later"].tap(); a.pause(1.2) }
         a.shot("picture-day-tomorrow"); a.labels("picture-day-tomorrow")
         a.app.buttons["today.later"].tap(); a.pause(0.9)
         a.shot("later-says"); a.labels("later-says")
         launch(a, base + ["-dayOffset", "10"])
         a.shot("on-the-day-list"); a.labels("on-the-day-list")
-        if onComingUp(a) { a.app.buttons["today.comingUp.next"].tap(); a.pause(1) }
+        if onComingUp(a) { next(a).tap(); a.pause(1) }
         a.shot("on-the-day-first-post"); a.labels("on-the-day-first-post")
         launch(a, base + ["-dayOffset", "11"])
         a.tap("the lid", a.app.buttons["today.box"]); a.pause(1.2)
-        let done = a.app.buttons["Done"]
+        let done = a.app.segmentedControls.buttons["Done"].firstMatch
         if done.exists { done.tap(); a.pause(1) }
         a.shot("day-after-done-tab"); a.labels("day-after-done-tab")
     }
