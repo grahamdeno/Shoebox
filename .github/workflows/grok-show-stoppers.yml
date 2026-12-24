@@ -1,0 +1,127 @@
+name: grok-show-stoppers
+on:
+  push:
+    branches:
+      - grok/show-stoppers-1.2
+
+jobs:
+  walk:
+    runs-on: macos-26
+    timeout-minutes: 35
+    env:
+      XCODE_APP: /Applications/Xcode_26.6.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select pinned Xcode
+        run: Scripts/ci-select-xcode.sh
+
+      - name: Generate project and boot iPhone 17 Pro simulator
+        run: |
+          brew install xcodegen && xcodegen generate
+          SIM=$(Scripts/ci-pick-simulator-named.sh "iPhone 17 Pro")
+          echo "SIM=$SIM" >> $GITHUB_ENV
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+
+      - name: Build ShoeboxAudit for testing
+        run: |
+          set -o pipefail
+          mkdir -p grok-out/videos
+          xcodebuild build-for-testing \
+            -project Shoebox.xcodeproj \
+            -scheme ShoeboxAudit \
+            -destination "id=$SIM" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > grok-out/build.log 2>&1 || { tail -80 grok-out/build.log; exit 1; }
+          tail -20 grok-out/build.log
+
+      - name: Run Journey 1a (fresh uninstall, Start saving links)
+        env:
+          TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/grok-out
+        run: |
+          xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
+          xcrun simctl io "$SIM" recordVideo --codec=h264 grok-out/videos/journey1-first-launch.mp4 &
+          REC_PID=$!
+          sleep 1
+          xcodebuild test-without-building \
+            -project Shoebox.xcodeproj \
+            -scheme ShoeboxAudit \
+            -destination "id=$SIM" \
+            -derivedDataPath build \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test01_FirstLaunch_StartSavingLinks \
+            CODE_SIGNING_ALLOWED=NO > grok-out/test-j1a.log 2>&1 || true
+          kill -INT "$REC_PID" || true
+          wait "$REC_PID" || true
+          tail -30 grok-out/test-j1a.log
+
+      - name: Run Journey 1b (fresh uninstall, Try sample newsletter)
+        env:
+          TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/grok-out
+        run: |
+          xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
+          xcodebuild test-without-building \
+            -project Shoebox.xcodeproj \
+            -scheme ShoeboxAudit \
+            -destination "id=$SIM" \
+            -derivedDataPath build \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test01b_FirstLaunch_SampleNewsletter \
+            CODE_SIGNING_ALLOWED=NO > grok-out/test-j1b.log 2>&1 || true
+          tail -30 grok-out/test-j1b.log
+
+      - name: Run Journey 5 (Every move on a post - dedicated motion recording)
+        env:
+          TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/grok-out
+        run: |
+          xcrun simctl io "$SIM" recordVideo --codec=h264 grok-out/videos/journey5-motion.mp4 &
+          REC_PID=$!
+          sleep 1
+          xcodebuild test-without-building \
+            -project Shoebox.xcodeproj \
+            -scheme ShoeboxAudit \
+            -destination "id=$SIM" \
+            -derivedDataPath build \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test05_EveryMoveOnPost \
+            CODE_SIGNING_ALLOWED=NO > grok-out/test-j5.log 2>&1 || true
+          kill -INT "$REC_PID" || true
+          wait "$REC_PID" || true
+          tail -30 grok-out/test-j5.log
+
+      - name: Run Journeys 2, 3, 4, 6, 7, 8
+        env:
+          TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/grok-out
+        run: |
+          xcrun simctl io "$SIM" recordVideo --codec=h264 grok-out/videos/journeys-2-3-4-6-7-8.mp4 &
+          REC_PID=$!
+          sleep 1
+          xcodebuild test-without-building \
+            -project Shoebox.xcodeproj \
+            -scheme ShoeboxAudit \
+            -destination "id=$SIM" \
+            -derivedDataPath build \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test02_SaveSomethingNew \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test03_FullDayOnToday \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test04_TodayToShoeboxAndBack \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test06_FindSavedAndBringBackDone \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test07_DatedEventLifecycle \
+            -only-testing:ShoeboxUITests/GrokShowStoppersAuditTests/test08_PlusAndEmailUnpaid \
+            CODE_SIGNING_ALLOWED=NO > grok-out/test-rest.log 2>&1 || true
+          kill -INT "$REC_PID" || true
+          wait "$REC_PID" || true
+          tail -40 grok-out/test-rest.log
+
+      - name: List collected artifacts
+        if: always()
+        run: |
+          find grok-out -maxdepth 4 -ls || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grok-show-stoppers-artifacts
+          path: grok-out
+          retention-days: 7
