@@ -145,6 +145,13 @@ enum DateReader {
         return true
     }
 
+    /// The day a note makes the post about: written dates only ("by Jan 5"), the same rule `apply` uses. A weekday or
+    /// "weekend" there is when it comes back (`LaterPlanner`).
+    static func writtenDate(inNote note: String, created: Date) -> (event: Date, hasTime: Bool)? {
+        guard !note.isEmpty else { return nil }
+        return read(note, created: created, calendar: .current, allowWeekdays: false).map { ($0.event, $0.hasTime) }
+    }
+
     // MARK: Pieces
 
     private static func make(_ day: Date, _ range: NSRange, _ ns: NSString, _ calendar: Calendar) -> DateMention {

@@ -143,12 +143,14 @@ struct AddSheet: View {
         }
     }
 
-    /// The day the post itself is about. The note is left out: a day named there is when it comes back, not an event,
-    /// and an event would move to Done on its own the day after.
+    /// The day the post itself is about, from its words, else a date written out in the note ("by Jan 5"). A weekday or
+    /// "weekend" in the note is only when it comes back: as an event it would move to Done on its own the day after.
     private var parsed: ParsedDate? {
-        DateParse.read(text, now: Clock.now) ?? DateReader.read(text, created: Clock.now).map {
-            ParsedDate(date: $0.event, hasTime: $0.hasTime, phrase: "", label: DateParse.previewLabel($0.event, now: Clock.now))
-        }
+        let now = Clock.now
+        if let p = DateParse.read(text, now: now) { return p }
+        let found = DateReader.read(text, created: now).map { ($0.event, $0.hasTime) }
+            ?? DateReader.writtenDate(inNote: why, created: now).map { ($0.event, $0.hasTime) }
+        return found.map { ParsedDate(date: $0.0, hasTime: $0.1, phrase: "", label: DateParse.previewLabel($0.0, now: now)) }
     }
 
     private var preview: String? {
@@ -160,7 +162,8 @@ struct AddSheet: View {
     /// The first chip under When: the day the note names, or the day the words are about, which it comes back before.
     private var autoLabel: String? {
         let now = Clock.now
-        if let said = LaterPlanner().match(words: why, now: now) { return DateParse.previewLabel(said.date, now: now) }
+        if let said = LaterPlanner().match(words: why, now: now),
+           parsed.map({ Calendar.current.startOfDay(for: said.date) <= Calendar.current.startOfDay(for: $0.date) }) ?? true { return DateParse.previewLabel(said.date, now: now) }
         return parsed.map { "Before \(DateParse.previewLabel($0.date, now: now))" }
     }
 

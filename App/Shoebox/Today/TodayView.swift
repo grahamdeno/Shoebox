@@ -242,9 +242,11 @@ struct TodayView: View {
         .onChange(of: Router.shared.pending) { _, link in follow(link) }
         .task { follow(Router.shared.pending) }
         // Nothing shows behind a post, so the next one is made ready out of sight.
-        .task(id: queue.dropFirst().first?.id) {
-            guard let next = queue.dropFirst().first, let data = next.imageData else { return }
-            await PhotoCache.warm(id: next.id, data: data)
+        .task(id: queue.prefix(2).map { "\($0.id)-\($0.imageData?.count ?? 0)" }) {
+            for post in queue.prefix(2) {
+                guard !Task.isCancelled, let data = post.imageData else { continue }
+                await PhotoCache.warm(id: post.id, data: data)
+            }
         }
         .fullScreenCover(item: $opened) { item in
             let save = item.save
