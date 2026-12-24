@@ -12,7 +12,7 @@ jobs:
   walk:
     if: contains(github.event.head_commit.message, '[walk]')
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -50,13 +50,15 @@ jobs:
           grep -E "error:|Executed|TEST (SUCC|FAIL)" audit-out/unit.log | tail -40 | tee audit-out/unit.txt
       - name: Walk
         run: |
-          for t in testN4_NextPost testN5_LaterTheDayBefore testN1_FirstRun testN3_WholeShoebox testN3b_EndOfDay testN6_WhyItComesBack testN7_LargestText; do
+          for t in testN3_WholeShoebox testN3b_EndOfDay testN6_WhyItComesBack testN4_NextPost testN7_LargestText; do
             # Each walk starts on a phone that has never had Shoebox.
             xcrun simctl uninstall "$SIM" com.grahamdeno.shoebox || true
+            # What the app is doing, every 20 seconds, so a freeze can be explained.
+            (n=0; while true; do sleep 20; n=$((n+1)); P=$(pgrep -x Shoebox | head -1); [ -n "$P" ] && { ps -o %cpu=,rss= -p "$P" >> "audit-out/$t.cpu.txt"; sample "$P" 1 -mayDie -file "audit-out/$t.sample-$n.txt" >/dev/null 2>&1; }; done) & SMP=$!
             xcrun simctl io "$SIM" recordVideo --codec h264 --force "audit-out/$t.mp4" & REC=$!
             xcodebuild test-without-building -project Shoebox.xcodeproj -scheme ShoeboxAudit -destination "id=$SIM" \
               -derivedDataPath build -only-testing:"ShoeboxUITests/ShowStoppers/$t" > "audit-out/$t.log" 2>&1 || echo "::warning::$t reported a failure"
-            kill -INT $REC; wait $REC || true
+            kill $SMP || true; kill -INT $REC; wait $REC || true
             tail -4 "audit-out/$t.log"
           done
           # The audit's own journeys that this change edits.

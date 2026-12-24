@@ -145,6 +145,23 @@ enum PhotoCache {
         return e.grade
     }
 
+    /// The next post's picture, decoded and framed before it is needed, so the post rises whole and stays still.
+    static func warm(id: UUID, data: Data) async {
+        if entries.object(forKey: key(id, data)) == nil {
+            await Task.detached(priority: .userInitiated) {
+                guard let image = UIImage(data: data) else { return }
+                let ready = image.preparingForDisplay() ?? image
+                entries.setObject(Entry(ready, PhotoGrade.make(from: ready)), forKey: key(id, data))
+            }.value
+        }
+        _ = await focus(id: id, data: data)
+    }
+
+    /// The focus point, if it has been found already.
+    static func knownFocus(id: UUID, data: Data?) -> CGPoint? {
+        data.flatMap { points.object(forKey: key(id, $0))?.value }
+    }
+
     /// The focus point, found once off the main thread.
     static func focus(id: UUID, data: Data) async -> CGPoint? {
         let k = key(id, data)
@@ -167,7 +184,9 @@ struct PostPhoto: View {
     var topClear: CGFloat = 110
     var bottomClear: CGFloat = 330
 
-    @State private var focus = CGPoint(x: 0.5, y: 0.42)
+    /// Set only when the focus point is found after the picture is already showing.
+    @State private var found: CGPoint?
+    private var focus: CGPoint { found ?? PhotoCache.knownFocus(id: id, data: data) ?? CGPoint(x: 0.5, y: 0.42) }
 
     var body: some View {
         let entry = data.flatMap { PhotoCache.entry(id: id, data: $0) }
@@ -202,8 +221,10 @@ struct PostPhoto: View {
                            startPoint: .top, endPoint: .bottom)
         }
         .task(id: "\(id.uuidString)-\(data?.count ?? 0)") {
-            guard let data, let p = await PhotoCache.focus(id: id, data: data) else { return }
-            withAnimation(.easeOut(duration: 0.35)) { focus = p }
+            found = nil
+            guard let data, PhotoCache.knownFocus(id: id, data: data) == nil,
+                  let p = await PhotoCache.focus(id: id, data: data) else { return }
+            withAnimation(.easeOut(duration: 0.35)) { found = p }
         }
         .accessibilityHidden(true)
     }

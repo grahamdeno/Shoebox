@@ -241,6 +241,11 @@ struct TodayView: View {
         .onChange(of: all.count) { _, _ in refreshPick() }
         .onChange(of: Router.shared.pending) { _, link in follow(link) }
         .task { follow(Router.shared.pending) }
+        // Nothing shows behind a post, so the next one is made ready out of sight.
+        .task(id: queue.dropFirst().first?.id) {
+            guard let next = queue.dropFirst().first, let data = next.imageData else { return }
+            await PhotoCache.warm(id: next.id, data: data)
+        }
         .fullScreenCover(item: $opened) { item in
             let save = item.save
             OpenedView(
@@ -845,7 +850,7 @@ struct TodayView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Or tap Later and Done below. This one is only for practice.")
                     .typeRole(.body)
-                    .foregroundStyle(Theme.quiet)
+                    .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
