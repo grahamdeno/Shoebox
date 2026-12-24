@@ -1,0 +1,206 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Settings",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Flick up for later. Pull down when it's done.",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Or tap Later and Done below. This one is only for practice.",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "New",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Later",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Done",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Today",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Later",
+      "screen" : "welcome-post",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "This SwiftUI.AccessibilityNode is missing useful accessibility information.",
+      "element" : "",
+      "screen" : "welcome-post",
+      "summary" : "Element has no description",
+      "type" : "description"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Later",
+      "screen" : "welcome-post",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Today",
+      "screen" : "welcome-post",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Settings",
+      "screen" : "welcome-post",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Shoebox",
+      "screen" : "welcome-post",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    }
+  ],
+  "config" : "pro-light",
+  "journey" : "J1b-welcome-post",
+  "seconds" : 73,
+  "steps" : [
+    {
+      "dt" : 28.670000000000002,
+      "file" : "01-welcome-post.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "welcome-post",
+      "note" : "",
+      "t" : 28.699999999999999
+    },
+    {
+      "buttons" : [
+        "Keep something new",
+        "Settings",
+        "Later",
+        "Done",
+        "Today",
+        "Settings",
+        "Today",
+        "Later",
+        "Done",
+        "All saved",
+        "All",
+        "Close the Shoebox",
+        "Nothing in your Shoebox"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "welcome-post",
+      "texts" : [
+        "Flick up for later. Pull down when it's done., Or tap Later and Done below. This one is only for practice.",
+        "Flick up for later. Pull down when it's done.",
+        "Or tap Later and Done below. This one is only for practice.",
+        "Later",
+        "New",
+        "Later",
+        "Done",
+        "Shoebox",
+        "0 kept",
+        "Nothing here yet."
+      ]
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x108e4d870, {{0.0, 62.0}, {402.0, 778.0}}, identifier: 'today.welcome', label: 'Flick up for later. Pull down when it's done., Or tap Later and Done below. This one is only fo",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "an empty Today shows the welcome post",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "a tap on the welcome post does nothing",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "a swipe left on the welcome post shows no Delete",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x108c3c360, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\nElement subtree:\n →Button, 0x108c3c360, {{207.0, 660.0}, {175.0, 52.0}}, label: 'Done'\n    Image, 0x108c3c000, {{262.3, ",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Done",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 37.100000000000001,
+      "file" : "02-welcome-put-away.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "welcome-put-away",
+      "note" : "",
+      "t" : 65.799999999999997
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Done leaves with Undo",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "after Undo times out it is gone",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the end screen offers Settings",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

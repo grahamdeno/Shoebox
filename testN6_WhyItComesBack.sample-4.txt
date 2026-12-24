@@ -1,0 +1,49 @@
+Analysis of sampling Shoebox (pid 49236) every 1 millisecond
+Process:         Shoebox [49236]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/1D8C9C68-0F86-4D52-B428-06718C85CBBA/Shoebox.app/Shoebox
+Load Address:    0x10db6a000
+Identifier:      Shoebox
+Version:         ???
+Code Type:       X86-64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [18604]
+Target Type:     live task
+
+Date/Time:       2026-12-24 15:10:34.391 +0000
+Launch Time:     2026-12-24 15:10:24.798 +0000
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         8508K
+Physical footprint (peak):  8508K
+Idle exit:                  untracked
+----
+
+Call graph:
+    710 Thread_130842: Main Thread   DispatchQueue_<multiple>
+      710 start  (in dyld) + 3142  [0x11c111176]
+        710 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_0::operator()() const  (in dyld) + 284  [0x11c1114f0]
+          710 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 298  [0x11c11162c]
+            710 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld) + 1513  [0x11c11316d]
+              710 _dyld_sim_prepare  (in dyld_sim) + 886  [0x10dcc0ce4]
+                710 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim) + 2824  [0x10dcc192a]
+                  710 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 492  [0x10dccb832]
+                    710 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld_sim) + 569  [0x10dcce729]
+                      710 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld_sim) + 585  [0x10dcce459]
+                        710 dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 157  [0x11c123051]
+                          710 invocation function for block in dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 2661  [0x11c126014]
+                            710 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 266  [0x11c124080]
+                              710 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 42  [0x11c16435a]
+                                710 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 259  [0x11c16400d]
+                                  710 mach_msg_overwrite  (in dyld) + 335  [0x11c18d23e]
+                                    710 mach_msg2_internal  (in dyld) + 83  [0x11c18cdf2]
+                                      710 mach_msg2_trap  (in dyld) + 10  [0x11c0ff666]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        mach_msg2_trap  (in dyld)        710
+
+Binary images description not available
+
